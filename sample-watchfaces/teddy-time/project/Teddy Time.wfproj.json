@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "name": "Teddy Time",
+  "device": "bip-6",
+  "appId": 29477,
+  "vender": "dialcraft",
+  "description": "Stacked caramel teddy-plush numerals with bear ears on the hour zero.",
+  "font": "Inter",
+  "language": "en-US",
+  "groups": {
+    "clock": "Clock",
+    "date": "Date",
+    "clockAod": "Clock AOD"
+  },
+  "elements": [
+    {
+      "id": "l001",
+      "name": "Chocolate background",
+      "kind": "FILL_RECT",
+      "show": "normal",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 450,
+      "color": "#190e08",
+      "radius": 0,
+      "locked": true
+    },
+    {
+      "id": "l002",
+      "name": "Minute",
+      "kind": "IMG_TIME",
+      "show": "normal",
+      "visible": true,
+      "part": "minute",
+      "images": [
+        "minute-0.png",
+        "minute-1.png",
+        "minute-2.png",
+        "minute-3.png",
+        "minute-4.png",
+        "minute-5.png",
+        "minute-6.png",
+        "minute-7.png",
+        "minute-8.png",
+        "minute-9.png"
+      ],
+      "x": 12,
+      "y": 220,
+      "space": -4,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT",
+      "group": "clock"
+    },
+    {
+      "id": "l003",
+      "name": "Hour",
+      "kind": "IMG_TIME",
+      "show": "normal",
+      "visible": true,
+      "part": "hour",
+      "images": [
+        "hour-0.png",
+        "hour-1.png",
+        "hour-2.png",
+        "hour-3.png",
+        "hour-4.png",
+        "hour-5.png",
+        "hour-6.png",
+        "hour-7.png",
+        "hour-8.png",
+        "hour-9.png"
+      ],
+      "x": 20,
+      "y": 16,
+      "space": -15,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT",
+      "group": "clock"
+    },
+    {
+      "id": "l004",
+      "name": "Ears on hour units zero",
+      "kind": "IMG",
+      "show": "normal",
+      "visible": true,
+      "src": "hour-units-zero-with-ears.png",
+      "x": 193,
+      "y": 16,
+      "w": 164,
+      "h": 199,
+      "group": "clock",
+      "images": [
+        "hour-units-zero-with-ears.png",
+        "hour-units-zero-overlay-clear.png",
+        "hour-units-zero-with-ears.png",
+        "hour-units-zero-overlay-clear.png",
+        "hour-units-zero-with-ears.png",
+        "hour-units-zero-overlay-clear.png"
+      ],
+      "variantHours": [
+        0,
+        1,
+        10,
+        11,
+        20,
+        21
+      ],
+      "variantNames": [
+        "Bear ears",
+        "Clear",
+        "Bear ears",
+        "Clear",
+        "Bear ears",
+        "Clear"
+      ]
+    },
+    {
+      "id": "l005",
+      "name": "Weekday",
+      "kind": "IMG_WEEK",
+      "show": "normal",
+      "visible": true,
+      "images": [
+        "week-mon.png",
+        "week-tue.png",
+        "week-wed.png",
+        "week-thu.png",
+        "week-fri.png",
+        "week-sat.png",
+        "week-sun.png"
+      ],
+      "x": 99,
+      "y": 405,
+      "labelAlign": "right",
+      "group": "date"
+    },
+    {
+      "id": "l006",
+      "name": "Day",
+      "kind": "IMG_DATE",
+      "show": "normal",
+      "visible": true,
+      "part": "day",
+      "images": [
+        "day-0.png",
+        "day-1.png",
+        "day-2.png",
+        "day-3.png",
+        "day-4.png",
+        "day-5.png",
+        "day-6.png",
+        "day-7.png",
+        "day-8.png",
+        "day-9.png"
+      ],
+      "x": 199,
+      "y": 405,
+      "zero": 0,
+      "follow": 0,
+      "space": -1,
+      "alignH": "LEFT",
+      "group": "date"
+    },
+    {
+      "id": "l007",
+      "name": "Minute AOD",
+      "kind": "IMG_TIME",
+      "show": "aod",
+      "visible": true,
+      "part": "minute",
+      "images": [
+        "aod-0.png",
+        "aod-1.png",
+        "aod-2.png",
+        "aod-3.png",
+        "aod-4.png",
+        "aod-5.png",
+        "aod-6.png",
+        "aod-7.png",
+        "aod-8.png",
+        "aod-9.png"
+      ],
+      "x": 146,
+      "y": 232,
+      "space": 8,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT",
+      "group": "clockAod"
+    },
+    {
+      "id": "l008",
+      "name": "Hour AOD",
+      "kind": "IMG_TIME",
+      "show": "aod",
+      "visible": true,
+      "part": "hour",
+      "images": [
+        "aod-0.png",
+        "aod-1.png",
+        "aod-2.png",
+        "aod-3.png",
+        "aod-4.png",
+        "aod-5.png",
+        "aod-6.png",
+        "aod-7.png",
+        "aod-8.png",
+        "aod-9.png"
+      ],
+      "x": 146,
+      "y": 148,
+      "space": 8,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT",
+      "group": "clockAod"
+    }
+  ],
+  "images": [
+    {
+      "name": "minute-0.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-1.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-2.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-3.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-4.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-5.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-6.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-7.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-8.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "minute-9.png",
+      "width": 188,
+      "height": 183
+    },
+    {
+      "name": "hour-0.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-1.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-2.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-3.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-4.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-5.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-6.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-7.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-8.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-9.png",
+      "width": 180,
+      "height": 203
+    },
+    {
+      "name": "hour-units-zero-with-ears.png",
+      "width": 164,
+      "height": 199
+    },
+    {
+      "name": "day-0.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-1.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-2.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-3.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-4.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-5.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-6.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-7.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-8.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "day-9.png",
+      "width": 27,
+      "height": 30
+    },
+    {
+      "name": "week-mon.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "week-tue.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "week-wed.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "week-thu.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "week-fri.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "week-sat.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "week-sun.png",
+      "width": 91,
+      "height": 30
+    },
+    {
+      "name": "aod-0.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-1.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-2.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-3.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-4.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-5.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-6.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-7.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-8.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "aod-9.png",
+      "width": 45,
+      "height": 70
+    },
+    {
+      "name": "hour-units-zero-overlay-clear.png",
+      "width": 164,
+      "height": 199
+    }
+  ]
+}

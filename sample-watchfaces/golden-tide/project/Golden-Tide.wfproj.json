@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "name": "Golden Tide",
+  "device": "bip-6",
+  "appId": 582731,
+  "vender": "dialcraft",
+  "description": "Tropical shore with a sand-carved clock and live daily readings.",
+  "font": "Lato",
+  "language": "en-US",
+  "optimizePng": "lossless",
+  "groups": {
+    "clock": "Clock",
+    "clockAod": "Clock AOD",
+    "date": "Date",
+    "battery": "Battery"
+  },
+  "elements": [
+    {
+      "id": "l001",
+      "name": "Shore artwork",
+      "kind": "IMG",
+      "show": "normal",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "src": "beach/shore.png",
+      "w": 390,
+      "h": 450,
+      "locked": true
+    },
+    {
+      "id": "l002",
+      "name": "Minute",
+      "kind": "IMG_TIME",
+      "show": "normal",
+      "visible": true,
+      "x": 207,
+      "y": 156,
+      "group": "clock",
+      "part": "minute",
+      "images": [
+        "sand/0.png",
+        "sand/1.png",
+        "sand/2.png",
+        "sand/3.png",
+        "sand/4.png",
+        "sand/5.png",
+        "sand/6.png",
+        "sand/7.png",
+        "sand/8.png",
+        "sand/9.png"
+      ],
+      "space": 2,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT"
+    },
+    {
+      "id": "l003",
+      "name": "Colon",
+      "kind": "IMG",
+      "show": "normal",
+      "visible": true,
+      "x": 176,
+      "y": 168,
+      "group": "clock",
+      "src": "sand/colon.png",
+      "w": 27,
+      "h": 59
+    },
+    {
+      "id": "l004",
+      "name": "Hour",
+      "kind": "IMG_TIME",
+      "show": "normal",
+      "visible": true,
+      "x": 25,
+      "y": 156,
+      "group": "clock",
+      "part": "hour",
+      "images": [
+        "sand/0.png",
+        "sand/1.png",
+        "sand/2.png",
+        "sand/3.png",
+        "sand/4.png",
+        "sand/5.png",
+        "sand/6.png",
+        "sand/7.png",
+        "sand/8.png",
+        "sand/9.png"
+      ],
+      "space": 2,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT"
+    },
+    {
+      "id": "l005",
+      "name": "Minute AOD",
+      "kind": "IMG_TIME",
+      "show": "aod",
+      "visible": true,
+      "x": 213,
+      "y": 190,
+      "group": "clockAod",
+      "part": "minute",
+      "images": [
+        "amber/0.png",
+        "amber/1.png",
+        "amber/2.png",
+        "amber/3.png",
+        "amber/4.png",
+        "amber/5.png",
+        "amber/6.png",
+        "amber/7.png",
+        "amber/8.png",
+        "amber/9.png"
+      ],
+      "space": 2,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT"
+    },
+    {
+      "id": "l006",
+      "name": "Colon AOD",
+      "kind": "IMG",
+      "show": "aod",
+      "visible": true,
+      "x": 183,
+      "y": 200,
+      "group": "clockAod",
+      "src": "amber/colon.png",
+      "w": 23,
+      "h": 49
+    },
+    {
+      "id": "l007",
+      "name": "Hour AOD",
+      "kind": "IMG_TIME",
+      "show": "aod",
+      "visible": true,
+      "x": 55,
+      "y": 190,
+      "group": "clockAod",
+      "part": "hour",
+      "images": [
+        "amber/0.png",
+        "amber/1.png",
+        "amber/2.png",
+        "amber/3.png",
+        "amber/4.png",
+        "amber/5.png",
+        "amber/6.png",
+        "amber/7.png",
+        "amber/8.png",
+        "amber/9.png"
+      ],
+      "space": 2,
+      "zero": 1,
+      "follow": 0,
+      "alignH": "LEFT"
+    },
+    {
+      "id": "l008",
+      "name": "Weekday",
+      "kind": "IMG_WEEK",
+      "show": "normal",
+      "visible": true,
+      "x": 103,
+      "y": 87,
+      "group": "date",
+      "images": [
+        "date/weekday/0.png",
+        "date/weekday/1.png",
+        "date/weekday/2.png",
+        "date/weekday/3.png",
+        "date/weekday/4.png",
+        "date/weekday/5.png",
+        "date/weekday/6.png"
+      ],
+      "labelAlign": "right",
+      "labelCase": ""
+    },
+    {
+      "id": "l009",
+      "name": "Month",
+      "kind": "IMG_DATE",
+      "show": "normal",
+      "visible": true,
+      "x": 172,
+      "y": 87,
+      "group": "date",
+      "images": [
+        "date/month/0.png",
+        "date/month/1.png",
+        "date/month/2.png",
+        "date/month/3.png",
+        "date/month/4.png",
+        "date/month/5.png",
+        "date/month/6.png",
+        "date/month/7.png",
+        "date/month/8.png",
+        "date/month/9.png",
+        "date/month/10.png",
+        "date/month/11.png"
+      ],
+      "part": "month",
+      "isCharacter": 1,
+      "follow": 0,
+      "alignH": "LEFT",
+      "labelCase": ""
+    },
+    {
+      "id": "l010",
+      "name": "Day",
+      "kind": "IMG_DATE",
+      "show": "normal",
+      "visible": true,
+      "x": 235,
+      "y": 87,
+      "group": "date",
+      "images": [
+        "date/day/0.png",
+        "date/day/1.png",
+        "date/day/2.png",
+        "date/day/3.png",
+        "date/day/4.png",
+        "date/day/5.png",
+        "date/day/6.png",
+        "date/day/7.png",
+        "date/day/8.png",
+        "date/day/9.png"
+      ],
+      "part": "day",
+      "zero": 0,
+      "follow": 0,
+      "space": -1,
+      "alignH": "LEFT"
+    },
+    {
+      "id": "l011",
+      "name": "Steps",
+      "kind": "TEXT_IMG",
+      "show": "normal",
+      "visible": true,
+      "x": 43,
+      "y": 291,
+      "dataType": "STEP",
+      "images": [
+        "reading/0.png",
+        "reading/1.png",
+        "reading/2.png",
+        "reading/3.png",
+        "reading/4.png",
+        "reading/5.png",
+        "reading/6.png",
+        "reading/7.png",
+        "reading/8.png",
+        "reading/9.png"
+      ],
+      "hSpace": -1,
+      "w": 86,
+      "alignH": "CENTER_H"
+    },
+    {
+      "id": "l012",
+      "name": "Heart rate",
+      "kind": "TEXT_IMG",
+      "show": "normal",
+      "visible": true,
+      "x": 168,
+      "y": 291,
+      "dataType": "HEART",
+      "images": [
+        "reading/0.png",
+        "reading/1.png",
+        "reading/2.png",
+        "reading/3.png",
+        "reading/4.png",
+        "reading/5.png",
+        "reading/6.png",
+        "reading/7.png",
+        "reading/8.png",
+        "reading/9.png"
+      ],
+      "hSpace": -1,
+      "w": 52,
+      "alignH": "CENTER_H"
+    },
+    {
+      "id": "l013",
+      "name": "Battery level",
+      "kind": "IMG_LEVEL",
+      "show": "normal",
+      "visible": true,
+      "x": 282,
+      "y": 263,
+      "group": "battery",
+      "images": [
+        "battery/0.png",
+        "battery/1.png",
+        "battery/2.png",
+        "battery/3.png",
+        "battery/4.png",
+        "battery/5.png",
+        "battery/6.png",
+        "battery/7.png",
+        "battery/8.png",
+        "battery/9.png",
+        "battery/10.png"
+      ],
+      "dataType": "BATTERY",
+      "w": 38,
+      "h": 22
+    },
+    {
+      "id": "l014",
+      "name": "Battery",
+      "kind": "TEXT_IMG",
+      "show": "normal",
+      "visible": true,
+      "x": 264,
+      "y": 291,
+      "dataType": "BATTERY",
+      "images": [
+        "reading/0.png",
+        "reading/1.png",
+        "reading/2.png",
+        "reading/3.png",
+        "reading/4.png",
+        "reading/5.png",
+        "reading/6.png",
+        "reading/7.png",
+        "reading/8.png",
+        "reading/9.png"
+      ],
+      "hSpace": -1,
+      "w": 77,
+      "alignH": "CENTER_H",
+      "group": "battery",
+      "unit": "percent/0.png"
+    }
+  ],
+  "images": [
+    {
+      "name": "beach/shore.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sand/0.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/1.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/2.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/3.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/4.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/5.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/6.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/7.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/8.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/9.png",
+      "width": 73,
+      "height": 83
+    },
+    {
+      "name": "sand/colon.png",
+      "width": 27,
+      "height": 59
+    },
+    {
+      "name": "amber/0.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/1.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/2.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/3.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/4.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/5.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/6.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/7.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/8.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/9.png",
+      "width": 60,
+      "height": 69
+    },
+    {
+      "name": "amber/colon.png",
+      "width": 23,
+      "height": 49
+    },
+    {
+      "name": "battery/0.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/1.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/2.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/3.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/4.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/5.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/6.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/7.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/8.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/9.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "battery/10.png",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "name": "date/weekday/0.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/weekday/1.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/weekday/2.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/weekday/3.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/weekday/4.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/weekday/5.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/weekday/6.png",
+      "width": 67,
+      "height": 36
+    },
+    {
+      "name": "date/month/0.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/1.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/2.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/3.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/4.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/5.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/6.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/7.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/8.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/9.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/10.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/month/11.png",
+      "width": 61,
+      "height": 36
+    },
+    {
+      "name": "date/day/0.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/1.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/2.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/3.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/4.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/5.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/6.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/7.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/8.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "date/day/9.png",
+      "width": 20,
+      "height": 36
+    },
+    {
+      "name": "reading/0.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/1.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/2.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/3.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/4.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/5.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/6.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/7.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/8.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "reading/9.png",
+      "width": 18,
+      "height": 26
+    },
+    {
+      "name": "percent/0.png",
+      "width": 23,
+      "height": 26
+    }
+  ]
+}

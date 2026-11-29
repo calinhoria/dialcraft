@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "name": "Donut Shop",
+  "device": "bip-6",
+  "appId": 29478,
+  "vender": "dialcraft",
+  "description": "Pink-glazed hour digits and blue-glazed minute digits with colorful sprinkles.",
+  "font": "Inter",
+  "language": "en-US",
+  "groups": {
+    "clock": "Clock",
+    "clockAod": "Clock AOD"
+  },
+  "elements": [
+    {
+      "id": "l001",
+      "name": "Espresso background",
+      "kind": "FILL_RECT",
+      "show": "normal",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 450,
+      "color": "#210d07",
+      "radius": 0,
+      "locked": true
+    },
+    {
+      "id": "l002",
+      "name": "Minute",
+      "kind": "IMG_TIME",
+      "show": "normal",
+      "visible": true,
+      "part": "minute",
+      "images": [
+        "blue-0.png",
+        "blue-1.png",
+        "blue-2.png",
+        "blue-3.png",
+        "blue-4.png",
+        "blue-5.png",
+        "blue-6.png",
+        "blue-7.png",
+        "blue-8.png",
+        "blue-9.png"
+      ],
+      "x": 18,
+      "y": 234,
+      "zero": 1,
+      "follow": 0,
+      "space": 6,
+      "alignH": "LEFT",
+      "group": "clock"
+    },
+    {
+      "id": "l003",
+      "name": "Hour",
+      "kind": "IMG_TIME",
+      "show": "normal",
+      "visible": true,
+      "part": "hour",
+      "images": [
+        "pink-0.png",
+        "pink-1.png",
+        "pink-2.png",
+        "pink-3.png",
+        "pink-4.png",
+        "pink-5.png",
+        "pink-6.png",
+        "pink-7.png",
+        "pink-8.png",
+        "pink-9.png"
+      ],
+      "x": 18,
+      "y": 24,
+      "zero": 1,
+      "follow": 0,
+      "space": 6,
+      "alignH": "LEFT",
+      "group": "clock"
+    },
+    {
+      "id": "l004",
+      "name": "Minute AOD",
+      "kind": "IMG_TIME",
+      "show": "aod",
+      "visible": true,
+      "part": "minute",
+      "images": [
+        "aod-0.png",
+        "aod-1.png",
+        "aod-2.png",
+        "aod-3.png",
+        "aod-4.png",
+        "aod-5.png",
+        "aod-6.png",
+        "aod-7.png",
+        "aod-8.png",
+        "aod-9.png"
+      ],
+      "x": 137,
+      "y": 235,
+      "zero": 1,
+      "follow": 0,
+      "space": 8,
+      "alignH": "LEFT",
+      "group": "clockAod"
+    },
+    {
+      "id": "l005",
+      "name": "Hour AOD",
+      "kind": "IMG_TIME",
+      "show": "aod",
+      "visible": true,
+      "part": "hour",
+      "images": [
+        "aod-0.png",
+        "aod-1.png",
+        "aod-2.png",
+        "aod-3.png",
+        "aod-4.png",
+        "aod-5.png",
+        "aod-6.png",
+        "aod-7.png",
+        "aod-8.png",
+        "aod-9.png"
+      ],
+      "x": 137,
+      "y": 142,
+      "zero": 1,
+      "follow": 0,
+      "space": 8,
+      "alignH": "LEFT",
+      "group": "clockAod"
+    }
+  ],
+  "images": [
+    {
+      "name": "blue-0.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-1.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-2.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-3.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-4.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-5.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-6.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-7.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-8.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "blue-9.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-0.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-1.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-2.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-3.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-4.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-5.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-6.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-7.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-8.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "pink-9.png",
+      "width": 174,
+      "height": 192
+    },
+    {
+      "name": "aod-0.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-1.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-2.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-3.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-4.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-5.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-6.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-7.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-8.png",
+      "width": 54,
+      "height": 73
+    },
+    {
+      "name": "aod-9.png",
+      "width": 54,
+      "height": 73
+    }
+  ]
+}

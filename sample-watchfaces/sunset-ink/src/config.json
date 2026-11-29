@@ -1,0 +1,187 @@
+{
+ "consts": {
+  "HIB": [
+   199,
+   70
+  ],
+  "ROSEL": [
+   98,
+   246
+  ],
+  "ROSER": [
+   294,
+   246
+  ],
+  "THERMO": [
+   52.9,
+   308.0
+  ],
+  "BATI": [
+   335.6,
+   311.0
+  ],
+  "FEET": [
+   126.9,
+   385.8
+  ],
+  "HEART": [
+   250.6,
+   383.4
+  ],
+  "SW_T": [
+   56,
+   367
+  ],
+  "SW_B": [
+   328,
+   367
+  ],
+  "SW_S": [
+   111.0,
+   435.1
+  ],
+  "SW_H": [
+   259.6,
+   433.1
+  ],
+  "DIV1": [
+   163.7,
+   394.1
+  ],
+  "DIV2": [
+   214.4,
+   394.1
+  ],
+  "HOUR_SPACE": 0,
+  "MIN_SPACE": 0,
+  "HOUR_L": 102,
+  "HOUR_CY": 219,
+  "MIN_L": 228,
+  "MIN_CY": 219,
+  "COLON_C": [
+   167,
+   219
+  ],
+  "DATE_WD_R": 184.1,
+  "DATE_MO_L": 192.0,
+  "DATE_DAY_L": 240.7,
+  "DATE_BASE": 106.9,
+  "DAY_SPACE": -5,
+  "READ_SPACE": -1,
+  "TEMP_C": [
+   62.3,
+   338.2
+  ],
+  "BAT_C": [
+   336.6,
+   336.3
+  ],
+  "STEP_C": [
+   117,
+   410.1
+  ],
+  "HR_C": [
+   251.2,
+   408.2
+  ],
+  "INK_ALPHA": 225
+ },
+ "scene": {
+  "clock": {
+   "h": 16,
+   "m": 25,
+   "s": 0
+  },
+  "date": {
+   "day": 21,
+   "month": 1,
+   "year": 2025,
+   "weekday": 2
+  },
+  "data": {
+   "HEART": 72,
+   "STEP": 6843,
+   "BATTERY": 92,
+   "WEATHER_CURRENT": 28,
+   "WEATHER_HIGH": 31,
+   "WEATHER_LOW": 24,
+   "WEATHER": 0,
+   "CAL": 390,
+   "FAT_BURNING": 63,
+   "STAND": 8
+  }
+ },
+ "styles": [
+  [
+   "Weekday",
+   {
+    "font": "Libre Baskerville Italic",
+    "size": 23,
+    "color": "#14100d"
+   },
+   null
+  ],
+  [
+   "Month",
+   {
+    "font": "Libre Baskerville Italic",
+    "size": 23,
+    "color": "#14100d"
+   },
+   null
+  ],
+  [
+   "Day",
+   {
+    "font": "Libre Baskerville Italic",
+    "size": 21,
+    "color": "#14100d"
+   },
+   null
+  ],
+  [
+   "Temperature",
+   {
+    "font": "Libre Caslon Text",
+    "size": 22,
+    "color": "#14100d"
+   },
+   {
+    "hSpace": 0
+   }
+  ],
+  [
+   "Battery",
+   {
+    "font": "Libre Caslon Text",
+    "size": 22,
+    "color": "#14100d"
+   },
+   {
+    "hSpace": 0
+   }
+  ],
+  [
+   "Steps",
+   {
+    "font": "Libre Caslon Text",
+    "size": 22,
+    "color": "#14100d"
+   },
+   {
+    "hSpace": 0
+   }
+  ],
+  [
+   "Heart rate",
+   {
+    "font": "Libre Caslon Text",
+    "size": 22,
+    "color": "#14100d"
+   },
+   {
+    "hSpace": 0
+   }
+  ]
+ ]
+}
