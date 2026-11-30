@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Generate an image via Codex's image_generation tool (GPT Image 2.5).
+# Codex selects the image backend; this wrapper does not pin a model.
+# The gpt-image-2 executable name is retained for existing callers.
+# Uses the logged-in ChatGPT subscription — no API key required.
+#
+# Usage: gpt-image-2 "<prompt>" <output.png> [--size WxH]
+#
+# If --size is omitted, the model picks its own dimensions.
+# Works on macOS, Linux, and Windows (Git Bash or WSL).
+
+set -euo pipefail
+
+if [[ $# -lt 2 ]]; then
+  echo "usage: gpt-image-2 \"<prompt>\" <output.png> [--size WxH]" >&2
+  exit 2
+fi
+
+prompt="$1"
+out="$2"
+shift 2
+
+size=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --size) size="$2"; shift 2 ;;
+    *) echo "gpt-image-2: unknown arg: $1" >&2; exit 2 ;;
+  esac
+done
+
+if ! command -v codex >/dev/null 2>&1; then
+  echo "gpt-image-2: codex CLI not found on PATH. Install it ('brew install codex' or 'npm install -g @openai/codex') and run 'codex login'." >&2
+  exit 127
+fi
+
+out_dir="$(cd "$(dirname "$out")" 2>/dev/null && pwd)" || {
+  echo "gpt-image-2: output dir does not exist: $(dirname "$out")" >&2
+  exit 2
+}
+out="$out_dir/$(basename "$out")"
+
+size_line=""
+if [[ -n "$size" ]]; then
+  size_line="
+SIZE: ${size}"
+fi
+
+# Codex runs under a workspace-write sandbox: it can only write inside its own
+# working directory, so it must not be handed the final output path (which may
+# be outside the workspace, or in a path format its shell doesn't parse).
+# Instead it saves the image into a private temp workdir and the wrapper does
+# the final copy, which no sandbox restricts.
+workdir="$(mktemp -d "${TMPDIR:-/tmp}/gpt-image-2.XXXXXX")"
+# The log lives beside the workdir, not inside it: background scanners can pin
+# an open log file on Windows, and that must not block removing the workdir.
+log="${workdir}.log"
+
+# On Windows (Git Bash), codex is a native binary that can't resolve POSIX
+# paths like /tmp/... — hand it a C:/-style path instead.
+codex_workdir="$workdir"
+if command -v cygpath >/dev/null 2>&1; then
+  codex_workdir="$(cygpath -m "$workdir")"
+fi
+
+full_prompt="Use your image_generation tool to create an image.
+
+PROMPT: ${prompt}${size_line}
+
+Requirements:
+- You MUST call the image_generation tool.
+- Do NOT write a Python script, shell out to curl, or fabricate a PNG any other way.
+- After the tool produces the image, save the PNG as out.png in your current working directory. Use the relative path out.png, not an absolute path.
+- Reply with only the file name of the saved PNG, nothing else."
+
+if ! codex exec -i "$REF" --skip-git-repo-check -s workspace-write -C "$codex_workdir" "$full_prompt" </dev/null >"$log" 2>&1; then
+  echo "gpt-image-2: codex exec failed. Last 30 lines of log:" >&2
+  tail -n 30 "$log" >&2
+  echo "(full log: $log)" >&2
+  exit 1
+fi
+
+img="$workdir/out.png"
+if [[ ! -f "$img" ]]; then
+  # Codex occasionally picks its own file name; fall back to the newest PNG.
+  img="$(ls -t "$workdir"/*.png 2>/dev/null | head -n 1 || true)"
+fi
+
+if [[ -z "$img" || ! -f "$img" ]]; then
+  echo "gpt-image-2: codex finished but produced no PNG in $workdir. Last 30 lines of log:" >&2
+  tail -n 30 "$log" >&2
+  echo "(full log: $log)" >&2
+  exit 1
+fi
+
+cp "$img" "$out"
+# Cleanup is best-effort: a pinned temp file must never turn a successful
+# generation into a reported failure.
+rm -rf "$workdir" "$log" 2>/dev/null || true
+echo "$out"
