@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "name": "Rose Curve",
+  "device": "bip-6",
+  "appId": 2024152,
+  "vender": "dialcraft",
+  "description": "The rose curve r = a cos(kθ) in rose pink: every wake or tap the pen picks a new random k and draws the rose slowly, with the running formula in the box below it.",
+  "font": "Outfit Regular",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [
+    {
+      "name": "outfit-400.ttf",
+      "family": "Outfit Regular"
+    }
+  ],
+  "groups": {
+    "gmx2i6l2kpx": "Clock",
+    "gCanvas": "Canvas"
+  },
+  "elements": [
+    {
+      "id": "elmx2i6kxd5sm",
+      "kind": "IMG",
+      "name": "Grid, axes and title",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "rc/scene.png"
+    },
+    {
+      "id": "elmx2i6kyv3rv",
+      "kind": "IMG",
+      "name": "Axes and rose (always-on)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "rc/scene_aod.png"
+    },
+    {
+      "id": "elmx2i6kzt1bg",
+      "kind": "IMG",
+      "name": "Rose k=10 (preview)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "rc/still.png",
+      "previewOnly": true
+    },
+    {
+      "id": "elmx2i6l053e7",
+      "kind": "CANVAS",
+      "name": "Rose glow",
+      "x": 85,
+      "y": 60,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gCanvas",
+      "alpha": 95,
+      "w": 220,
+      "h": 220,
+      "handle": "k1"
+    },
+    {
+      "id": "elmx2i6l0c3n3",
+      "kind": "CANVAS",
+      "name": "Rose line",
+      "x": 85,
+      "y": 60,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gCanvas",
+      "alpha": 255,
+      "w": 220,
+      "h": 220,
+      "handle": "k2"
+    },
+    {
+      "id": "elmx2i6l0j3z3",
+      "kind": "CANVAS",
+      "name": "Formula text",
+      "x": 86,
+      "y": 303,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gCanvas",
+      "alpha": 255,
+      "w": 218,
+      "h": 38,
+      "handle": "k3"
+    },
+    {
+      "id": "elmx2i6l1u631",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 206,
+      "y": 355,
+      "show": "both",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2i6l2kpx",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_1_0.png",
+        "font_1_1.png",
+        "font_1_2.png",
+        "font_1_3.png",
+        "font_1_4.png",
+        "font_1_5.png",
+        "font_1_6.png",
+        "font_1_7.png",
+        "font_1_8.png",
+        "font_1_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Outfit Regular",
+        "size": 88,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx2i6l1u562",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 182,
+      "y": 367,
+      "show": "both",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2i6l2kpx",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "symbol_u003a.png",
+      "glyph": {
+        "font": "Outfit Regular",
+        "size": 88,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ff5aa5",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "link": {
+        "kind": "between",
+        "a": "elmx2i6l1ui",
+        "b": "elmx2i6l1u631",
+        "gap": 13,
+        "x": 210,
+        "y": 216
+      },
+      "symbol": {
+        "char": ":",
+        "name": "symbol_u003a.png"
+      }
+    },
+    {
+      "id": "elmx2i6l1ui",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 62,
+      "y": 355,
+      "show": "both",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2i6l2kpx",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_2_0.png",
+        "font_2_1.png",
+        "font_2_2.png",
+        "font_2_3.png",
+        "font_2_4.png",
+        "font_2_5.png",
+        "font_2_6.png",
+        "font_2_7.png",
+        "font_2_8.png",
+        "font_2_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Outfit Regular",
+        "size": 88,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx2i6l313h3",
+      "kind": "TEXT",
+      "name": "Tap for a new rose",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "text": "",
+      "color": "#ffffff",
+      "size": 32,
+      "alignH": "CENTER_H",
+      "alignV": "CENTER_V",
+      "lineSpace": 0,
+      "charSpace": 0,
+      "fontFile": "",
+      "weight": 400,
+      "fillType": "solid",
+      "color2": "#f0f",
+      "gradAngle": 90,
+      "cssGradient": "linear-gradient(90deg, #ffffff 0%, #7c3aed 100%)",
+      "outlineColor": "#000000",
+      "outlineWidth": 2,
+      "bold": false,
+      "italic": false,
+      "w": 390,
+      "h": 450,
+      "handle": "tap"
+    }
+  ],
+  "images": [
+    {
+      "name": "rc/scene.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "rc/scene_aod.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "rc/still.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "font_1_0.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_1.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_2.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_3.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_4.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_5.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_6.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_7.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_8.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_1_9.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "colon.png",
+      "width": 15,
+      "height": 42
+    },
+    {
+      "name": "font_2_0.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_1.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_2.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_3.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_4.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_5.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_6.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_7.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_8.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "font_2_9.png",
+      "width": 56,
+      "height": 70
+    },
+    {
+      "name": "symbol_u003a.png",
+      "width": 18,
+      "height": 46
+    }
+  ],
+  "savePath": null,
+  "userCode": "\nconst DEBUG = false\nconst say = (m) => { if (DEBUG) console.log('[rose] ' + m) }\nconst K1 = W.k1, K2 = W.k2, K3 = W.k3                         // soft glow, bright line, formula text\nconst O = 110, R = 108, CLR = { x: 0, y: 0, w: 220, h: 220 }, TCLR = { x: 0, y: 0, w: 218, h: 38 }\nconst PINK = 0xff5aa5, GLOW = 0xd2285f, CREAM = 0xffe2bd\nconst LN = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, PG = { color: GLOW, line_width: 6 }, PL = { color: PINK, line_width: 2 }\nconst TX = { x: 0, y: 2, text: '', text_size: 26, color: CREAM }\nconst KS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 2.5, 3.5, 4.5, 5.5, 6.5]\nconst DUR = 9000\nlet k = 10, span = Math.PI * 2, P = 900, done = 0, last = null, timer = null, t0 = 0\nconst pt = (i) => { const th = span * i / P, r = R * Math.cos(k * th); return [Math.round(O + r * Math.cos(th)), Math.round(O - r * Math.sin(th))] }\nconst formula = () => {\n  const txt = 'r = a cos(' + k + 'θ)'\n  let w = txt.length * 13, h = 34\n  try { const m = ui.getTextLayout(txt, { text_size: 26, text_width: 400 }); if (m && m.width) { w = m.width; if (m.height) h = m.height } } catch (e) {}\n  TX.text = txt; TX.x = Math.max(2, Math.round((218 - w) / 2)); TX.y = Math.max(0, Math.round((38 - h) / 2) - 1)   // centred on the measured text box\n  K3.clear(TCLR); K3.drawText(TX)\n}\nconst tick = () => {\n  timer = null\n  const prog = Math.min(1, (Date.now() - t0) / DUR), tgt = Math.floor(prog * P)\n  try {\n    if (tgt > done) {\n      K1.setPaint(PG); K2.setPaint(PL)\n      while (done < tgt) {\n        done++; const p = pt(done)\n        LN.x1 = last[0]; LN.y1 = last[1]; LN.x2 = p[0]; LN.y2 = p[1]\n        LN.color = GLOW; K1.drawLine(LN); LN.color = PINK; K2.drawLine(LN); last = p\n      }\n    }\n  } catch (e) { say('draw: ' + e); return }\n  if (prog < 1) timer = setTimeout(tick, 40)\n}\n// pause / resume like the other canvas faces: a short absence carries on, a real wake-up (>= 8 s) draws a new rose\nconst WAKE_GAP = 8000\nlet pausedAt = 0, startedAt = 0\nconst stop = () => { if (timer) { try { clearTimeout(timer) } catch (e) {} timer = null } }\nconst start = () => {\n  stop(); startedAt = Date.now()\n  try {\n    let n = k; while (n === k) n = KS[Math.floor(Math.random() * KS.length)]\n    k = n; const half = k !== Math.floor(k)\n    span = half ? Math.PI * 4 : (k % 2 ? Math.PI : Math.PI * 2); P = half ? 1800 : (k % 2 ? 450 : 900)   // where the curve closes\n    K1.clear(CLR); K2.clear(CLR); done = 0; last = pt(0); formula()\n    say('k ' + k)\n  } catch (e) { say('start: ' + e); return }\n  t0 = Date.now(); tick()\n}\ntry { W.tap.addEventListener(ui.event.CLICK_UP, start) } catch (e) { say('tap: ' + e) }\nconst onPause = () => { if (Date.now() - startedAt < 1500) return; pausedAt = Date.now(); stop() }\nconst onResume = () => {\n  const n = Date.now()\n  if (n - startedAt < 1500) return\n  if (n - pausedAt >= WAKE_GAP) { start(); return }\n  t0 += n - pausedAt; if (done < P) tick()\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { pause_call: onPause, resume_call: onResume })\nstart()",
+  "optimizePng": "lossless"
+}
