@@ -1,0 +1,2502 @@
+{
+  "version": 1,
+  "name": "Country Weather",
+  "device": "bip-6",
+  "appId": 2355116,
+  "vender": "dialcraft",
+  "description": "One photographed countryside (a dirt road through fields, an oak and a wooden fence) in six weathers (clear, cloudy, snow, fog, rain, thunderstorm) and through the day (dawn, day, dusk, night); each weather has its own sprites and follows the forecast and the sunrise and sunset times.",
+  "font": "Jost",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [
+    {
+      "name": "jost-300.ttf",
+      "family": "Jost"
+    },
+    {
+      "name": "jost-500.ttf",
+      "family": "Jost Medium"
+    },
+    {
+      "name": "montserrat-700.ttf",
+      "family": "Montserrat"
+    }
+  ],
+  "groups": {
+    "gmx2owjetgz": "Clock",
+    "gmx2ownff5f": "Clock AOD",
+    "gDate": "Date",
+    "gTemperature": "Temperature"
+  },
+  "elements": [
+    {
+      "id": "elmx2owjcb3ny",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 390,
+      "h": 450,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "elmx2owksh7gx",
+      "kind": "IMG",
+      "name": "Scene",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/scn_000.png",
+      "images": [
+        "sp/scn_000.png",
+        "sp/scn_001.png",
+        "sp/scn_002.png",
+        "sp/scn_003.png",
+        "sp/scn_004.png",
+        "sp/scn_005.png",
+        "sp/scn_006.png",
+        "sp/scn_007.png",
+        "sp/scn_008.png",
+        "sp/scn_009.png",
+        "sp/scn_010.png",
+        "sp/scn_011.png",
+        "sp/scn_012.png"
+      ],
+      "handle": "scenery"
+    },
+    {
+      "id": "elmx2owkua4sx",
+      "kind": "IMG",
+      "name": "Scene fade",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/scn_012.png",
+      "images": [
+        "sp/scn_012.png",
+        "sp/scn_001.png",
+        "sp/scn_002.png",
+        "sp/scn_003.png",
+        "sp/scn_004.png",
+        "sp/scn_005.png",
+        "sp/scn_006.png",
+        "sp/scn_007.png",
+        "sp/scn_008.png",
+        "sp/scn_009.png",
+        "sp/scn_010.png",
+        "sp/scn_011.png",
+        "sp/scn_000.png"
+      ],
+      "handle": "scenery2"
+    },
+    {
+      "id": "elmx2owkvs27b",
+      "kind": "IMG",
+      "name": "Star 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sa2_014.png",
+      "images": [
+        "sp/sa2_014.png",
+        "sp/sa2_013.png"
+      ],
+      "handle": "star0"
+    },
+    {
+      "id": "elmx2owkx0g",
+      "kind": "IMG",
+      "name": "Star 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sb1_016.png",
+      "images": [
+        "sp/sb1_016.png",
+        "sp/sb1_015.png"
+      ],
+      "handle": "star1"
+    },
+    {
+      "id": "elmx2owky754z",
+      "kind": "IMG",
+      "name": "Star 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sa1_018.png",
+      "images": [
+        "sp/sa1_018.png",
+        "sp/sa1_017.png"
+      ],
+      "handle": "star2"
+    },
+    {
+      "id": "elmx2owkze47g",
+      "kind": "IMG",
+      "name": "Star 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sb3_020.png",
+      "images": [
+        "sp/sb3_020.png",
+        "sp/sb3_019.png"
+      ],
+      "handle": "star3"
+    },
+    {
+      "id": "elmx2owl0p22b",
+      "kind": "IMG",
+      "name": "Star 5",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sa3_022.png",
+      "images": [
+        "sp/sa3_022.png",
+        "sp/sa3_021.png"
+      ],
+      "handle": "star4"
+    },
+    {
+      "id": "elmx2owl2164t",
+      "kind": "IMG",
+      "name": "Star 6",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sb2_024.png",
+      "images": [
+        "sp/sb2_024.png",
+        "sp/sb2_023.png"
+      ],
+      "handle": "star5"
+    },
+    {
+      "id": "elmx2owl3a3p9",
+      "kind": "IMG",
+      "name": "Star 7",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sa0_026.png",
+      "images": [
+        "sp/sa0_026.png",
+        "sp/sa0_025.png"
+      ],
+      "handle": "star6"
+    },
+    {
+      "id": "elmx2owl4iug",
+      "kind": "IMG",
+      "name": "Star 8",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sb0_028.png",
+      "images": [
+        "sp/sb0_028.png",
+        "sp/sb0_027.png"
+      ],
+      "handle": "star7"
+    },
+    {
+      "id": "elmx2owl5o4j0",
+      "kind": "IMG",
+      "name": "Star 9",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/sa1_018.png",
+      "images": [
+        "sp/sa1_018.png",
+        "sp/sa1_017.png"
+      ],
+      "handle": "star8"
+    },
+    {
+      "id": "elmx2owl741to",
+      "kind": "IMG",
+      "name": "Shooting star 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/m0+m1+m2+m3_033.png",
+      "images": [
+        "sp/m0+m1+m2+m3_033.png",
+        "sp/m0+m1+m2+m3_030.png",
+        "sp/m0+m1+m2+m3_031.png",
+        "sp/m0+m1+m2+m3_032.png",
+        "sp/m0+m1+m2+m3_029.png"
+      ],
+      "handle": "met0"
+    },
+    {
+      "id": "elmx2owl8f54j",
+      "kind": "IMG",
+      "name": "Shooting star 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/m0+m1+m2+m3_033.png",
+      "images": [
+        "sp/m0+m1+m2+m3_033.png",
+        "sp/m0+m1+m2+m3_030.png",
+        "sp/m0+m1+m2+m3_031.png",
+        "sp/m0+m1+m2+m3_032.png",
+        "sp/m0+m1+m2+m3_029.png"
+      ],
+      "handle": "met1"
+    },
+    {
+      "id": "elmx2owl9q4di",
+      "kind": "IMG",
+      "name": "Cloud 1",
+      "x": 10,
+      "y": 66,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/cl0+dk0_034.png",
+      "images": [
+        "sp/cl0+dk0_034.png",
+        "sp/cl0+dk0_035.png",
+        "sp/cl0+dk0_036.png"
+      ],
+      "handle": "cld0"
+    },
+    {
+      "id": "elmx2owlay1uy",
+      "kind": "IMG",
+      "name": "Cloud 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/cl0+dk0_036.png",
+      "images": [
+        "sp/cl0+dk0_036.png",
+        "sp/cl0+dk0_035.png",
+        "sp/cl0+dk0_034.png"
+      ],
+      "handle": "cld1"
+    },
+    {
+      "id": "elmx2owlcb5wh",
+      "kind": "IMG",
+      "name": "Cloud 3",
+      "x": 113,
+      "y": 18,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/cl1+dk1_037.png",
+      "images": [
+        "sp/cl1+dk1_037.png",
+        "sp/cl1+dk1_038.png",
+        "sp/cl1+dk1_039.png"
+      ],
+      "handle": "cld2"
+    },
+    {
+      "id": "elmx2owldj7nm",
+      "kind": "IMG",
+      "name": "Cloud 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/cl1+dk1_039.png",
+      "images": [
+        "sp/cl1+dk1_039.png",
+        "sp/cl1+dk1_038.png",
+        "sp/cl1+dk1_037.png"
+      ],
+      "handle": "cld3"
+    },
+    {
+      "id": "elmx2owlex4w",
+      "kind": "IMG",
+      "name": "Cloud 5",
+      "x": 40,
+      "y": 2,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/cl2+dk2_040.png",
+      "images": [
+        "sp/cl2+dk2_040.png",
+        "sp/cl2+dk2_041.png",
+        "sp/cl2+dk2_042.png"
+      ],
+      "handle": "cld4"
+    },
+    {
+      "id": "elmx2owlg73sj",
+      "kind": "IMG",
+      "name": "Cloud 6",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/cl2+dk2_042.png",
+      "images": [
+        "sp/cl2+dk2_042.png",
+        "sp/cl2+dk2_041.png",
+        "sp/cl2+dk2_040.png"
+      ],
+      "handle": "cld5"
+    },
+    {
+      "id": "elmx2owlhj4am",
+      "kind": "IMG",
+      "name": "Mist 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fg0_044.png",
+      "images": [
+        "sp/fg0_044.png",
+        "sp/fg0_043.png"
+      ],
+      "handle": "fog0"
+    },
+    {
+      "id": "elmx2owliw2sn",
+      "kind": "IMG",
+      "name": "Mist 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fg2_046.png",
+      "images": [
+        "sp/fg2_046.png",
+        "sp/fg2_045.png"
+      ],
+      "handle": "fog1"
+    },
+    {
+      "id": "elmx2owlki6uh",
+      "kind": "IMG",
+      "name": "Mist 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fg3_048.png",
+      "images": [
+        "sp/fg3_048.png",
+        "sp/fg3_047.png"
+      ],
+      "handle": "fog2"
+    },
+    {
+      "id": "elmx2owllx2iy",
+      "kind": "IMG",
+      "name": "Mist 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fg5_050.png",
+      "images": [
+        "sp/fg5_050.png",
+        "sp/fg5_049.png"
+      ],
+      "handle": "fog3"
+    },
+    {
+      "id": "elmx2owlnf2k",
+      "kind": "IMG",
+      "name": "Snow layer 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/snowf_052.png",
+      "images": [
+        "sp/snowf_052.png",
+        "sp/snowf_051.png"
+      ],
+      "handle": "st0"
+    },
+    {
+      "id": "elmx2owlor6pc",
+      "kind": "IMG",
+      "name": "Snow layer 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/snowf_052.png",
+      "images": [
+        "sp/snowf_052.png",
+        "sp/snowf_051.png"
+      ],
+      "handle": "st1"
+    },
+    {
+      "id": "elmx2owlq7lj",
+      "kind": "IMG",
+      "name": "Snow 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fb0_054.png",
+      "images": [
+        "sp/fb0_054.png",
+        "sp/fb0_053.png"
+      ],
+      "handle": "sn0"
+    },
+    {
+      "id": "elmx2owlrljl",
+      "kind": "IMG",
+      "name": "Snow 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fb1_056.png",
+      "images": [
+        "sp/fb1_056.png",
+        "sp/fb1_055.png"
+      ],
+      "handle": "sn1"
+    },
+    {
+      "id": "elmx2owlt06jl",
+      "kind": "IMG",
+      "name": "Snow 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fb2_058.png",
+      "images": [
+        "sp/fb2_058.png",
+        "sp/fb2_057.png"
+      ],
+      "handle": "sn2"
+    },
+    {
+      "id": "elmx2owluf695",
+      "kind": "IMG",
+      "name": "Snow 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fb3_060.png",
+      "images": [
+        "sp/fb3_060.png",
+        "sp/fb3_059.png"
+      ],
+      "handle": "sn3"
+    },
+    {
+      "id": "elmx2owlvr354",
+      "kind": "IMG",
+      "name": "Snow 5",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fb0_054.png",
+      "images": [
+        "sp/fb0_054.png",
+        "sp/fb0_053.png"
+      ],
+      "handle": "sn4"
+    },
+    {
+      "id": "elmx2owlx4im",
+      "kind": "IMG",
+      "name": "Snow 6",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fb1_056.png",
+      "images": [
+        "sp/fb1_056.png",
+        "sp/fb1_055.png"
+      ],
+      "handle": "sn5"
+    },
+    {
+      "id": "elmx2owlyj5i",
+      "kind": "IMG",
+      "name": "Snow 7",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fc2_062.png",
+      "images": [
+        "sp/fc2_062.png",
+        "sp/fc2_061.png"
+      ],
+      "handle": "sn6"
+    },
+    {
+      "id": "elmx2owlzz1lh",
+      "kind": "IMG",
+      "name": "Snow 8",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fc3_064.png",
+      "images": [
+        "sp/fc3_064.png",
+        "sp/fc3_063.png"
+      ],
+      "handle": "sn7"
+    },
+    {
+      "id": "elmx2owm1f76r",
+      "kind": "IMG",
+      "name": "Snow 9",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fc0_066.png",
+      "images": [
+        "sp/fc0_066.png",
+        "sp/fc0_065.png"
+      ],
+      "handle": "sn8"
+    },
+    {
+      "id": "elmx2owm326x3",
+      "kind": "IMG",
+      "name": "Snow 10",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/fc1_068.png",
+      "images": [
+        "sp/fc1_068.png",
+        "sp/fc1_067.png"
+      ],
+      "handle": "sn9"
+    },
+    {
+      "id": "elmx2owm4n46t",
+      "kind": "IMG",
+      "name": "Rain layer 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/rainf_070.png",
+      "images": [
+        "sp/rainf_070.png",
+        "sp/rainf_069.png"
+      ],
+      "handle": "rt0"
+    },
+    {
+      "id": "elmx2owm625c7",
+      "kind": "IMG",
+      "name": "Rain layer 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/rainf_070.png",
+      "images": [
+        "sp/rainf_070.png",
+        "sp/rainf_069.png"
+      ],
+      "handle": "rt1"
+    },
+    {
+      "id": "elmx2owm7l2ad",
+      "kind": "IMG",
+      "name": "Rain layer 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/rainn_072.png",
+      "images": [
+        "sp/rainn_072.png",
+        "sp/rainn_071.png"
+      ],
+      "handle": "rt2"
+    },
+    {
+      "id": "elmx2owm8z6ub",
+      "kind": "IMG",
+      "name": "Rain layer 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/rainn_072.png",
+      "images": [
+        "sp/rainn_072.png",
+        "sp/rainn_071.png"
+      ],
+      "handle": "rt3"
+    },
+    {
+      "id": "elmx2owmal1zq",
+      "kind": "IMG",
+      "name": "Splash 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/p0+p1+p2+p3_077.png",
+      "images": [
+        "sp/p0+p1+p2+p3_077.png",
+        "sp/p0+p1+p2+p3_074.png",
+        "sp/p0+p1+p2+p3_075.png",
+        "sp/p0+p1+p2+p3_076.png",
+        "sp/p0+p1+p2+p3_073.png"
+      ],
+      "handle": "sp0"
+    },
+    {
+      "id": "elmx2owmc02g",
+      "kind": "IMG",
+      "name": "Splash 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/p0+p1+p2+p3_077.png",
+      "images": [
+        "sp/p0+p1+p2+p3_077.png",
+        "sp/p0+p1+p2+p3_074.png",
+        "sp/p0+p1+p2+p3_075.png",
+        "sp/p0+p1+p2+p3_076.png",
+        "sp/p0+p1+p2+p3_073.png"
+      ],
+      "handle": "sp1"
+    },
+    {
+      "id": "elmx2owmdg2qs",
+      "kind": "IMG",
+      "name": "Splash 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/p0+p1+p2+p3_077.png",
+      "images": [
+        "sp/p0+p1+p2+p3_077.png",
+        "sp/p0+p1+p2+p3_074.png",
+        "sp/p0+p1+p2+p3_075.png",
+        "sp/p0+p1+p2+p3_076.png",
+        "sp/p0+p1+p2+p3_073.png"
+      ],
+      "handle": "sp2"
+    },
+    {
+      "id": "elmx2owmevi3",
+      "kind": "IMG",
+      "name": "Splash 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/p0+p1+p2+p3_077.png",
+      "images": [
+        "sp/p0+p1+p2+p3_077.png",
+        "sp/p0+p1+p2+p3_074.png",
+        "sp/p0+p1+p2+p3_075.png",
+        "sp/p0+p1+p2+p3_076.png",
+        "sp/p0+p1+p2+p3_073.png"
+      ],
+      "handle": "sp3"
+    },
+    {
+      "id": "elmx2owmga4zb",
+      "kind": "IMG",
+      "name": "Splash 5",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/p0+p1+p2+p3_077.png",
+      "images": [
+        "sp/p0+p1+p2+p3_077.png",
+        "sp/p0+p1+p2+p3_074.png",
+        "sp/p0+p1+p2+p3_075.png",
+        "sp/p0+p1+p2+p3_076.png",
+        "sp/p0+p1+p2+p3_073.png"
+      ],
+      "handle": "sp4"
+    },
+    {
+      "id": "elmx2owmhq3c4",
+      "kind": "IMG",
+      "name": "Splash 6",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/p0+p1+p2+p3_077.png",
+      "images": [
+        "sp/p0+p1+p2+p3_077.png",
+        "sp/p0+p1+p2+p3_074.png",
+        "sp/p0+p1+p2+p3_075.png",
+        "sp/p0+p1+p2+p3_076.png",
+        "sp/p0+p1+p2+p3_073.png"
+      ],
+      "handle": "sp5"
+    },
+    {
+      "id": "elmx2owmjg176",
+      "kind": "IMG",
+      "name": "Lightning 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/l0+l1+l2+l3_082.png",
+      "images": [
+        "sp/l0+l1+l2+l3_082.png",
+        "sp/l0+l1+l2+l3_079.png",
+        "sp/l0+l1+l2+l3_080.png",
+        "sp/l0+l1+l2+l3_081.png",
+        "sp/l0+l1+l2+l3_078.png"
+      ],
+      "handle": "bolt0"
+    },
+    {
+      "id": "elmx2owmkx1zf",
+      "kind": "IMG",
+      "name": "Lightning 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/l0+l1+l2+l3_082.png",
+      "images": [
+        "sp/l0+l1+l2+l3_082.png",
+        "sp/l0+l1+l2+l3_079.png",
+        "sp/l0+l1+l2+l3_080.png",
+        "sp/l0+l1+l2+l3_081.png",
+        "sp/l0+l1+l2+l3_078.png"
+      ],
+      "handle": "bolt1"
+    },
+    {
+      "id": "elmx2owmmh68b",
+      "kind": "IMG",
+      "name": "Flash",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sp/flash_084.png",
+      "images": [
+        "sp/flash_084.png",
+        "sp/flash_083.png"
+      ],
+      "handle": "flash"
+    },
+    {
+      "id": "elmx2owje01aq",
+      "kind": "IMG_TIME",
+      "name": "Minute Main",
+      "x": 185,
+      "y": 172,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2owjetgz",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": -28,
+      "images": [
+        "font_1_0.png",
+        "font_1_1.png",
+        "font_1_2.png",
+        "font_1_3.png",
+        "font_1_4.png",
+        "font_1_5.png",
+        "font_1_6.png",
+        "font_1_7.png",
+        "font_1_8.png",
+        "font_1_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Montserrat",
+        "size": 98,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 2,
+        "shadowBlur": 10
+      },
+      "aidPad": 14
+    },
+    {
+      "id": "elmx2owje091",
+      "kind": "IMG",
+      "name": "Colon Main",
+      "x": 161,
+      "y": 180,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2owjetgz",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "symbol_u003a.png",
+      "glyph": {
+        "font": "Montserrat",
+        "size": 98,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 2,
+        "shadowBlur": 10
+      },
+      "link": {
+        "kind": "between",
+        "a": "elmx2owje06z5",
+        "b": "elmx2owje01aq",
+        "gap": 10,
+        "x": null,
+        "y": 209
+      },
+      "symbol": {
+        "char": ":",
+        "name": "symbol_u003a.png"
+      },
+      "aidPad": 14
+    },
+    {
+      "id": "elmx2owje06z5",
+      "kind": "IMG_TIME",
+      "name": "Hour Main",
+      "x": 21,
+      "y": 172,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2owjetgz",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": -28,
+      "images": [
+        "font_3_0.png",
+        "font_3_1.png",
+        "font_3_2.png",
+        "font_3_3.png",
+        "font_3_4.png",
+        "font_3_5.png",
+        "font_3_6.png",
+        "font_3_7.png",
+        "font_3_8.png",
+        "font_3_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Montserrat",
+        "size": 98,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 2,
+        "shadowBlur": 10
+      },
+      "aidPad": 14
+    },
+    {
+      "id": "elmx2owne746y",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 195,
+      "y": 178,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2ownff5f",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_6_0.png",
+        "font_6_1.png",
+        "font_6_2.png",
+        "font_6_3.png",
+        "font_6_4.png",
+        "font_6_5.png",
+        "font_6_6.png",
+        "font_6_7.png",
+        "font_6_8.png",
+        "font_6_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Montserrat",
+        "size": 90,
+        "weight": 400,
+        "variations": "",
+        "fill": "outline",
+        "color": "#cfd6e0",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#cfd6e0",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 1,
+        "shadowBlur": 8
+      }
+    },
+    {
+      "id": "elmx2owne773q",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 166,
+      "y": 186,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2ownff5f",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "symbol_u003a_2.png",
+      "glyph": {
+        "font": "Montserrat",
+        "size": 90,
+        "weight": 400,
+        "variations": "",
+        "fill": "outline",
+        "color": "#cfd6e0",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#cfd6e0",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 1,
+        "shadowBlur": 8
+      },
+      "link": {
+        "kind": "between",
+        "a": "elmx2owne74od",
+        "b": "elmx2owne746y",
+        "gap": 40,
+        "x": 84,
+        "y": 28
+      },
+      "symbol": {
+        "char": ":",
+        "name": "symbol_u003a_2.png"
+      }
+    },
+    {
+      "id": "elmx2owne74od",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 10,
+      "y": 178,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gmx2ownff5f",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_5_0.png",
+        "font_5_1.png",
+        "font_5_2.png",
+        "font_5_3.png",
+        "font_5_4.png",
+        "font_5_5.png",
+        "font_5_6.png",
+        "font_5_7.png",
+        "font_5_8.png",
+        "font_5_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Montserrat",
+        "size": 90,
+        "weight": 400,
+        "variations": "",
+        "fill": "outline",
+        "color": "#cfd6e0",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#cfd6e0",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 1,
+        "shadowBlur": 8
+      }
+    },
+    {
+      "id": "elmx2owjfb6aa",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 91,
+      "y": 261,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_w1.png",
+        "week_w2.png",
+        "week_w3.png",
+        "week_w4.png",
+        "week_w5.png",
+        "week_w6.png",
+        "week_w7.png"
+      ],
+      "glyph": {
+        "font": "Jost Medium",
+        "size": 42,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 1,
+        "shadowBlur": 8
+      },
+      "labelAlign": "right",
+      "labelForm": "short",
+      "labelCase": "upper",
+      "aidPad": 11
+    },
+    {
+      "id": "elmx2owjg92h",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 209,
+      "y": 261,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "font_4_0.png",
+        "font_4_1.png",
+        "font_4_2.png",
+        "font_4_3.png",
+        "font_4_4.png",
+        "font_4_5.png",
+        "font_4_6.png",
+        "font_4_7.png",
+        "font_4_8.png",
+        "font_4_9.png"
+      ],
+      "part": "day",
+      "zero": 0,
+      "follow": 0,
+      "space": -22,
+      "unit": "",
+      "isCharacter": false,
+      "glyph": {
+        "font": "Jost Medium",
+        "size": 42,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 1,
+        "shadowBlur": 8
+      },
+      "alignH": "LEFT",
+      "aidPad": 11
+    },
+    {
+      "id": "elmx2owjjf1z0",
+      "kind": "TEXT_IMG",
+      "name": "Temperature",
+      "x": 126,
+      "y": 327,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTemperature",
+      "alpha": 255,
+      "dataType": "WEATHER_CURRENT",
+      "images": [
+        "font_2_0.png",
+        "font_2_1.png",
+        "font_2_2.png",
+        "font_2_3.png",
+        "font_2_4.png",
+        "font_2_5.png",
+        "font_2_6.png",
+        "font_2_7.png",
+        "font_2_8.png",
+        "font_2_9.png"
+      ],
+      "hSpace": -20,
+      "alignH": "CENTER_H",
+      "unit": "degree.png",
+      "dot": "",
+      "negative": "negative.png",
+      "glyph": {
+        "font": "Jost Medium",
+        "size": 42,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffffff",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 1,
+        "shadowBlur": 8
+      },
+      "aidPad": 11
+    }
+  ],
+  "images": [
+    {
+      "name": "font_1_0.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_1.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_2.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_3.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_4.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_5.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_6.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_7.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_8.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_1_9.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "colon.png",
+      "width": 8,
+      "height": 20
+    },
+    {
+      "name": "week_w1.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "week_w2.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "week_w3.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "week_w4.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "week_w5.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "week_w6.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "week_w7.png",
+      "width": 126,
+      "height": 84
+    },
+    {
+      "name": "font_2_0.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_1.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_2.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_3.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_4.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_5.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_6.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_7.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_8.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "font_2_9.png",
+      "width": 53,
+      "height": 59
+    },
+    {
+      "name": "degree.png",
+      "width": 39,
+      "height": 60
+    },
+    {
+      "name": "negative.png",
+      "width": 37,
+      "height": 59
+    },
+    {
+      "name": "font_3_0.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_1.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_2.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_3.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_4.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_5.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_6.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_7.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_8.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "font_3_9.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "symbol_u003a.png",
+      "width": 56,
+      "height": 91
+    },
+    {
+      "name": "font_4_0.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_1.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_2.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_3.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_4.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_5.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_6.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_7.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_8.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "font_4_9.png",
+      "width": 53,
+      "height": 84
+    },
+    {
+      "name": "sp/scn_000.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_001.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_002.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_003.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_004.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_005.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_006.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_007.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_008.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_009.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_010.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_011.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/scn_012.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/sa2_013.png",
+      "width": 24,
+      "height": 22
+    },
+    {
+      "name": "sp/sa2_014.png",
+      "width": 24,
+      "height": 22
+    },
+    {
+      "name": "sp/sb1_015.png",
+      "width": 14,
+      "height": 13
+    },
+    {
+      "name": "sp/sb1_016.png",
+      "width": 14,
+      "height": 13
+    },
+    {
+      "name": "sp/sa1_017.png",
+      "width": 14,
+      "height": 12
+    },
+    {
+      "name": "sp/sa1_018.png",
+      "width": 14,
+      "height": 12
+    },
+    {
+      "name": "sp/sb3_019.png",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "name": "sp/sb3_020.png",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "name": "sp/sa3_021.png",
+      "width": 40,
+      "height": 39
+    },
+    {
+      "name": "sp/sa3_022.png",
+      "width": 40,
+      "height": 39
+    },
+    {
+      "name": "sp/sb2_023.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "name": "sp/sb2_024.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "name": "sp/sa0_025.png",
+      "width": 7,
+      "height": 6
+    },
+    {
+      "name": "sp/sa0_026.png",
+      "width": 7,
+      "height": 6
+    },
+    {
+      "name": "sp/sb0_027.png",
+      "width": 7,
+      "height": 7
+    },
+    {
+      "name": "sp/sb0_028.png",
+      "width": 7,
+      "height": 7
+    },
+    {
+      "name": "sp/m0+m1+m2+m3_029.png",
+      "width": 116,
+      "height": 80
+    },
+    {
+      "name": "sp/m0+m1+m2+m3_030.png",
+      "width": 116,
+      "height": 80
+    },
+    {
+      "name": "sp/m0+m1+m2+m3_031.png",
+      "width": 116,
+      "height": 80
+    },
+    {
+      "name": "sp/m0+m1+m2+m3_032.png",
+      "width": 116,
+      "height": 80
+    },
+    {
+      "name": "sp/m0+m1+m2+m3_033.png",
+      "width": 116,
+      "height": 80
+    },
+    {
+      "name": "sp/cl0+dk0_034.png",
+      "width": 110,
+      "height": 71
+    },
+    {
+      "name": "sp/cl0+dk0_035.png",
+      "width": 110,
+      "height": 71
+    },
+    {
+      "name": "sp/cl0+dk0_036.png",
+      "width": 110,
+      "height": 71
+    },
+    {
+      "name": "sp/cl1+dk1_037.png",
+      "width": 170,
+      "height": 98
+    },
+    {
+      "name": "sp/cl1+dk1_038.png",
+      "width": 170,
+      "height": 98
+    },
+    {
+      "name": "sp/cl1+dk1_039.png",
+      "width": 170,
+      "height": 98
+    },
+    {
+      "name": "sp/cl2+dk2_040.png",
+      "width": 230,
+      "height": 95
+    },
+    {
+      "name": "sp/cl2+dk2_041.png",
+      "width": 230,
+      "height": 95
+    },
+    {
+      "name": "sp/cl2+dk2_042.png",
+      "width": 230,
+      "height": 95
+    },
+    {
+      "name": "sp/fg0_043.png",
+      "width": 350,
+      "height": 84
+    },
+    {
+      "name": "sp/fg0_044.png",
+      "width": 350,
+      "height": 84
+    },
+    {
+      "name": "sp/fg2_045.png",
+      "width": 340,
+      "height": 98
+    },
+    {
+      "name": "sp/fg2_046.png",
+      "width": 340,
+      "height": 98
+    },
+    {
+      "name": "sp/fg3_047.png",
+      "width": 360,
+      "height": 83
+    },
+    {
+      "name": "sp/fg3_048.png",
+      "width": 360,
+      "height": 83
+    },
+    {
+      "name": "sp/fg5_049.png",
+      "width": 360,
+      "height": 102
+    },
+    {
+      "name": "sp/fg5_050.png",
+      "width": 360,
+      "height": 102
+    },
+    {
+      "name": "sp/snowf_051.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/snowf_052.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/fb0_053.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "sp/fb0_054.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "sp/fb1_055.png",
+      "width": 17,
+      "height": 17
+    },
+    {
+      "name": "sp/fb1_056.png",
+      "width": 17,
+      "height": 17
+    },
+    {
+      "name": "sp/fb2_057.png",
+      "width": 20,
+      "height": 20
+    },
+    {
+      "name": "sp/fb2_058.png",
+      "width": 20,
+      "height": 20
+    },
+    {
+      "name": "sp/fb3_059.png",
+      "width": 23,
+      "height": 23
+    },
+    {
+      "name": "sp/fb3_060.png",
+      "width": 23,
+      "height": 23
+    },
+    {
+      "name": "sp/fc2_061.png",
+      "width": 38,
+      "height": 38
+    },
+    {
+      "name": "sp/fc2_062.png",
+      "width": 38,
+      "height": 38
+    },
+    {
+      "name": "sp/fc3_063.png",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "sp/fc3_064.png",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "sp/fc0_065.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "name": "sp/fc0_066.png",
+      "width": 28,
+      "height": 28
+    },
+    {
+      "name": "sp/fc1_067.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "name": "sp/fc1_068.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "name": "sp/rainf_069.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/rainf_070.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/rainn_071.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/rainn_072.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/p0+p1+p2+p3_073.png",
+      "width": 33,
+      "height": 25
+    },
+    {
+      "name": "sp/p0+p1+p2+p3_074.png",
+      "width": 33,
+      "height": 25
+    },
+    {
+      "name": "sp/p0+p1+p2+p3_075.png",
+      "width": 33,
+      "height": 25
+    },
+    {
+      "name": "sp/p0+p1+p2+p3_076.png",
+      "width": 33,
+      "height": 25
+    },
+    {
+      "name": "sp/p0+p1+p2+p3_077.png",
+      "width": 33,
+      "height": 25
+    },
+    {
+      "name": "sp/l0+l1+l2+l3_078.png",
+      "width": 81,
+      "height": 230
+    },
+    {
+      "name": "sp/l0+l1+l2+l3_079.png",
+      "width": 81,
+      "height": 230
+    },
+    {
+      "name": "sp/l0+l1+l2+l3_080.png",
+      "width": 81,
+      "height": 230
+    },
+    {
+      "name": "sp/l0+l1+l2+l3_081.png",
+      "width": 81,
+      "height": 230
+    },
+    {
+      "name": "sp/l0+l1+l2+l3_082.png",
+      "width": 81,
+      "height": 230
+    },
+    {
+      "name": "sp/flash_083.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "sp/flash_084.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "colon_2.png",
+      "width": 34,
+      "height": 59
+    },
+    {
+      "name": "font_5_0.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_1.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_2.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_3.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_4.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_5.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_6.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_7.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_8.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_5_9.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_0.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_1.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_2.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_3.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_4.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_5.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_6.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_7.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_8.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "font_6_9.png",
+      "width": 87,
+      "height": 95
+    },
+    {
+      "name": "symbol_u003a_2.png",
+      "width": 46,
+      "height": 79
+    }
+  ],
+  "savePath": null,
+  "optimizePng": "lossless",
+  "userCode": "{\n  // Country Weather: the scene follows the weather forecast; each weather runs its own sprites, all time-based (Date.now)\n  const MS = 100, T0 = Date.now();\n  const V = {\"scenery\":{\"sunny\":0,\"dawn\":1,\"dusk\":2,\"night\":3,\"cloudy\":4,\"cloudyN\":5,\"snow\":6,\"snowN\":7,\"fog\":8,\"fogN\":9,\"storm\":10,\"stormN\":11,\"__blank\":12},\"scenery2\":{\"__blank\":0,\"dawn\":1,\"dusk\":2,\"night\":3,\"cloudy\":4,\"cloudyN\":5,\"snow\":6,\"snowN\":7,\"fog\":8,\"fogN\":9,\"storm\":10,\"stormN\":11,\"sunny\":12},\"star0\":{\"__blank\":0,\"sa2\":1},\"star1\":{\"__blank\":0,\"sb1\":1},\"star2\":{\"__blank\":0,\"sa1\":1},\"star3\":{\"__blank\":0,\"sb3\":1},\"star4\":{\"__blank\":0,\"sa3\":1},\"star5\":{\"__blank\":0,\"sb2\":1},\"star6\":{\"__blank\":0,\"sa0\":1},\"star7\":{\"__blank\":0,\"sb0\":1},\"star8\":{\"__blank\":0,\"sa1\":1},\"met0\":{\"__blank\":0,\"m1\":1,\"m2\":2,\"m3\":3,\"m0\":4},\"met1\":{\"__blank\":0,\"m1\":1,\"m2\":2,\"m3\":3,\"m0\":4},\"cld0\":{\"cl\":0,\"dk\":1,\"__blank\":2},\"cld1\":{\"__blank\":0,\"dk\":1,\"cl\":2},\"cld2\":{\"cl\":0,\"dk\":1,\"__blank\":2},\"cld3\":{\"__blank\":0,\"dk\":1,\"cl\":2},\"cld4\":{\"cl\":0,\"dk\":1,\"__blank\":2},\"cld5\":{\"__blank\":0,\"dk\":1,\"cl\":2},\"fog0\":{\"__blank\":0,\"fg0\":1},\"fog1\":{\"__blank\":0,\"fg2\":1},\"fog2\":{\"__blank\":0,\"fg3\":1},\"fog3\":{\"__blank\":0,\"fg5\":1},\"st0\":{\"__blank\":0,\"t\":1},\"st1\":{\"__blank\":0,\"t\":1},\"sn0\":{\"__blank\":0,\"fb0\":1},\"sn1\":{\"__blank\":0,\"fb1\":1},\"sn2\":{\"__blank\":0,\"fb2\":1},\"sn3\":{\"__blank\":0,\"fb3\":1},\"sn4\":{\"__blank\":0,\"fb0\":1},\"sn5\":{\"__blank\":0,\"fb1\":1},\"sn6\":{\"__blank\":0,\"fc2\":1},\"sn7\":{\"__blank\":0,\"fc3\":1},\"sn8\":{\"__blank\":0,\"fc0\":1},\"sn9\":{\"__blank\":0,\"fc1\":1},\"rt0\":{\"__blank\":0,\"t\":1},\"rt1\":{\"__blank\":0,\"t\":1},\"rt2\":{\"__blank\":0,\"t\":1},\"rt3\":{\"__blank\":0,\"t\":1},\"sp0\":{\"__blank\":0,\"p1\":1,\"p2\":2,\"p3\":3,\"p0\":4},\"sp1\":{\"__blank\":0,\"p1\":1,\"p2\":2,\"p3\":3,\"p0\":4},\"sp2\":{\"__blank\":0,\"p1\":1,\"p2\":2,\"p3\":3,\"p0\":4},\"sp3\":{\"__blank\":0,\"p1\":1,\"p2\":2,\"p3\":3,\"p0\":4},\"sp4\":{\"__blank\":0,\"p1\":1,\"p2\":2,\"p3\":3,\"p0\":4},\"sp5\":{\"__blank\":0,\"p1\":1,\"p2\":2,\"p3\":3,\"p0\":4},\"bolt0\":{\"__blank\":0,\"l1\":1,\"l2\":2,\"l3\":3,\"l0\":4},\"bolt1\":{\"__blank\":0,\"l1\":1,\"l2\":2,\"l3\":3,\"l0\":4},\"flash\":{\"__blank\":0,\"flash\":1}};\n  // editor / capture only: window.__FORCE = weather kind 0..6, window.__FORCEM = minute of day\n  const FORCE = (typeof window !== 'undefined' && window.__FORCE !== undefined) ? window.__FORCE : -1;\n  const FORCEM = (typeof window !== 'undefined' && window.__FORCEM !== undefined) ? window.__FORCEM : -1;\n  // forecast index (29 icons) -> 0 clear 2 cloudy 3 snow 4 fog 5 thunderstorm 6 rain\n  const CAT = [2,6,3,0,2,6,3,6,3,3,6,2,6,4,4,5,3,2,6,6,5,6,2,2,6,2,2,6,0];\n  const DAYK = ['sunny', '', 'cloudy', 'snow', 'fog', 'storm', 'cloudy'];\n  const NITK = ['night', '', 'cloudyN', 'snowN', 'fogN', 'stormN', 'cloudyN'];\n  let sensor; try { sensor = new WeatherSensors.Weather(); } catch (e) {}\n  const mins = (e) => (e && Number.isInteger(e.hour) && Number.isInteger(e.minute)) ? e.hour * 60 + e.minute : -1;\n  let kind = 0, rise = 360, set = 1110, lastRead = -1e9;\n  const read = (now) => {\n    if (FORCE >= 0) { kind = FORCE; rise = 390; set = 1110; return; }\n    if (now - lastRead < 60000) return;\n    lastRead = now;\n    let idx = -1, r = -1, s = -1;\n    try {\n      const f = sensor && sensor.getForecast();\n      const d0 = f && f.forecastData && f.forecastData.data && f.forecastData.data[0];\n      const t0 = f && f.tideData && f.tideData.data && f.tideData.data[0];\n      if (d0 && Number.isInteger(d0.index)) idx = d0.index;\n      r = mins(t0 && t0.sunrise); s = mins(t0 && t0.sunset);\n    } catch (e) {}\n    if (r >= 0 && s > r) { rise = r; set = s; }\n    kind = (idx >= 0 && CAT[idx] !== undefined) ? CAT[idx] : (typeof document !== 'undefined' ? 0 : 2);\n  };\n  // time of day: pictures cross-fade around sunrise and sunset (clear weather has its own dawn and dusk picture)\n  const TW = 45;\n  const keyframes = (k) => {\n    const D = DAYK[k], N = NITK[k];\n    return k === 0 ? [[rise - TW, N], [rise, 'dawn'], [rise + TW, D], [set - TW, D], [set, 'dusk'], [set + TW, N]]\n                   : [[rise - TW, N], [rise + TW, D], [set - TW, D], [set + TW, N]];\n  };\n  const pick = (k, m) => {\n    const f = keyframes(k), n = f.length;\n    if (m <= f[0][0] || m >= f[n - 1][0]) return [f[0][1], f[0][1], 0];\n    for (let i = 0; i < n - 1; i++) if (m < f[i + 1][0]) return [f[i][1], f[i + 1][1], (m - f[i][0]) / (f[i + 1][0] - f[i][0])];\n    return [f[0][1], f[0][1], 0];\n  };\n  const R = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };\n  const AL = {};\n  const al = (h, a) => { a = Math.max(0, Math.min(255, Math.round(a / 8) * 8)); if (AL[h] === a) return; AL[h] = a; W[h].setProperty(ui.prop.ALPHA, a); };\n  const put = (h, x, y, pic, a) => { slot(h)(Math.round(x), Math.round(y), V[h][pic]); if (a !== undefined) al(h, a); };\n  const off = (h) => slot(h).hide();\n  const STAR = [[30,24,'sa2'],[96,60,'sb1'],[160,18,'sa1'],[222,44,'sb3'],[292,22,'sa3'],[342,70,'sb2'],[58,112,'sa0'],[262,104,'sb0'],[330,96,'sa1']];\n  const MET = [[11, 3, 0], [17, 8.5, 1]];\n  const CL = [[0,66,2.2,40,150],[0,36,2.6,250,140],[1,18,4.5,120,200],[1,70,4,320,190],[2,2,8,0,235],[2,34,7,200,225]];\n  const LW = [96, 142, 200], DW = [110, 170, 230];\n  const SNH = [12, 31, 34], SNV = [16, 34, 60], SNS = [5, 9, 15], SNA = [170, 220, 250];\n  const FOGY = [236, 268, 300, 330], FOGW = [350, 340, 360, 360], FOGA = [40, 34, 44, 30], FOGP = [47, 61, 38, 70], FOGAL = [170, 200, 185, 160];\n\n  const tick = () => {\n    const now = Date.now(), t = 30 + (now - T0) / 1000;   // starts at 30 s so every cloud begins on screen\n    read(now);\n    const dd = new Date(now), m = FORCEM >= 0 ? FORCEM : dd.getHours() * 60 + dd.getMinutes() + dd.getSeconds() / 60;\n    const [sa, sb, fa] = pick(kind, m);\n    slot('scenery')(0, 0, V.scenery[sa]);\n    if (fa > 0.03 && sa !== sb) put('scenery2', 0, 0, sb, 255 * fa); else off('scenery2');\n    const nk = NITK[kind], nt = (sa === nk ? 1 - fa : 0) + (sb === nk && sa !== sb ? fa : 0);   // how dark it is: 0 day .. 1 night\n    const nt1 = sa === sb ? (sa === nk ? 1 : 0) : nt;\n\n    // clear night: stars flicker slowly, a shooting star crosses now and then\n    STAR.forEach(([x, y, p], i) => {\n      const h = 'star' + i;\n      if (kind !== 0 || nt1 < 0.3) { off(h); return; }\n      const tw = 0.5 + 0.5 * Math.sin(t * (0.9 + R(i, 2) * 1.6) + i * 2.1);\n      put(h, x, y, p, (60 + 195 * tw * tw) * nt1);\n    });\n    MET.forEach(([P, o, j]) => {\n      const h = 'met' + j;\n      const c = Math.floor((t + o) / P), ph = (t + o) - c * P;\n      if (kind !== 0 || nt1 < 0.6 || ph >= 1.25) { off(h); return; }\n      const u = ph / 1.25;\n      put(h, 150 + R(c, j + 5) * 220 - 150 * u, 4 + R(c, j + 9) * 70 + 95 * u, 'm' + ((c + j) % 4), 255 * Math.sin(Math.PI * u));\n    });\n\n    // clouds drift at three depths: far ones slow and small, near ones fast and big\n    const cm = kind === 0 ? 1 : kind === 2 ? 2 : (kind === 5 || kind === 6) ? 3 : 0;\n    CL.forEach(([k, y, v, x0, a], i) => {\n      const h = 'cld' + i;\n      if (!cm || (cm === 1 && i % 2)) { off(h); return; }\n      const dark = cm === 3, w = (dark ? DW : LW)[k], P = 390 + w + 60;\n      put(h, ((x0 + v * t) % P) - w, y, dark ? 'dk' : 'cl', dark ? a * (1 - 0.5 * nt1) : a * (cm === 1 ? 0.7 : 0.85) * (1 - 0.75 * nt1));\n    });\n\n    // fog: wide banks sway slowly over the water\n    for (let i = 0; i < 4; i++) {\n      const h = 'fog' + i;\n      if (kind !== 4) { off(h); continue; }\n      put(h, (390 - FOGW[i]) / 2 + FOGA[i] * Math.sin(t * 6.2832 / FOGP[i] + i * 1.7), FOGY[i], ['fg0', 'fg2', 'fg3', 'fg5'][i], FOGAL[i] * (1 - 0.5 * nt1));\n    }\n\n    // snow: a far layer of tiny flakes scrolls slowly; mid and near flakes fall one by one at their own speed and sway\n    for (let j = 0; j < 2; j++) {\n      const h = 'st' + j;\n      if (kind !== 3) { off(h); continue; }\n      const ph = (16 * t) % 450;\n      put(h, 0, j ? ph : ph - 450, 't', 170);\n    }\n    for (let i = 0; i < 10; i++) {\n      const h = 'sn' + i, L = i < 6 ? 1 : 2;\n      if (kind !== 3) { off(h); continue; }\n      const hh = SNH[L], P = 450 + hh + 30;\n      const y = ((R(i, 3) * P + SNV[L] * t * (0.85 + R(i, 4) * 0.3)) % P) - hh;\n      const x = 6 + R(i, 1) * 360 + SNS[L] * Math.sin(t * (0.5 + R(i, 5)) + i);\n      put(h, x, y, (L === 1 ? 'fb' : 'fc') + (i % 4), SNA[L]);\n    }\n\n    // rain: two scrolling curtains (far slow and faint, near fast and bright), splashes on the water\n    const nr = kind === 5 || kind === 6;\n    for (let j = 0; j < 4; j++) {\n      const h = 'rt' + j, near = j >> 1;\n      if (!nr) { off(h); continue; }\n      const ph = ((near ? 620 : 380) * t) % 450;\n      put(h, 0, (j % 2) ? ph : ph - 450, 't', near ? (kind === 5 ? 235 : 190) : (kind === 5 ? 170 : 130));\n    }\n    for (let i = 0; i < 6; i++) {\n      const h = 'sp' + i, P = 0.7 + 0.19 * i, c = Math.floor((t + i * 0.43) / P), ph = ((t + i * 0.43) - c * P) / 0.4;\n      if (!nr || ph >= 1) { off(h); continue; }\n      // splashes land on the dirt road (it widens toward the bottom of the frame)\n      const y = 318 + R(c, i + 7) * 112, rl = 90 + (440 - y) * 1.2, rr = Math.min(386, 350 + (y - 300) * 0.4);\n      put(h, rl + R(c, i) * Math.max(10, rr - rl - 34), y, 'p' + ((c + i) % 4), 230 * (1 - ph));\n    }\n\n    // thunderstorm: forked bolts strike twice in quick succession, the whole scene flashes\n    let fl = 0;\n    [[9, 2, 0], [13, 7, 1]].forEach(([P, o, j]) => {\n      const h = 'bolt' + j, c = Math.floor((t + o) / P), ph = (t + o) - c * P;\n      const a = ph < 0.14 ? 1 : (ph > 0.22 && ph < 0.34) ? 0.6 : 0;\n      if (kind !== 5 || !a) { off(h); return; }\n      fl = Math.max(fl, a);\n      put(h, 30 + R(c, j + 3) * 270, R(c, j + 8) * 25, 'l' + ((c + j * 2) % 4), 255 * a);\n    });\n    if (fl) put('flash', 0, 0, 'flash', 50 * fl); else off('flash');\n  };\n    // ---- shared runtime: slot setter that skips unchanged calls, and a loop that runs only while the face is on screen ----\n  const SL = {};\n  const slot = (h) => {\n    if (SL[h]) return SL[h];\n    const w = W[h], f = F[h]; let key = '';\n    const s = (x, y, i, ww, hh) => {\n      const k = x + '|' + y + '|' + i + '|' + ww + '|' + hh;\n      if (k === key) return;\n      key = k;\n      const p = { x: pxv(x), y: pxv(y) };\n      if (i !== undefined) p.src = f[i];\n      if (ww !== undefined) { p.w = pxv(ww); p.h = pxv(hh); }\n      w.setProperty(ui.prop.MORE, p);\n    };\n    s.hide = () => { if (key === 'hide') return; key = 'hide'; w.setProperty(ui.prop.MORE, { src: f[V[h].__blank] }); };\n    return (SL[h] = s);\n  };\n  let gen = 0, running = false;\n  const safe = () => { try { tick(); } catch (e) { /* a bad frame must not stop the loop */ } };\n  const loop = (g) => {\n    if (!running || g !== gen) return;\n    safe();\n    if (running && g === gen) { try { setTimeout(() => loop(g), MS); } catch (e) {} }\n  };\n  const start = () => {\n    gen++; running = true; const g = gen;\n    try { setTimeout(() => loop(g), MS); } catch (e) {}\n    safe();\n  };\n  const stop = () => { running = false; gen++; };\n  ui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: start, pause_call: stop });\n  start();\n\n}\n",
+  "userImports": "import * as WeatherSensors from '@zos/sensor'"
+}
