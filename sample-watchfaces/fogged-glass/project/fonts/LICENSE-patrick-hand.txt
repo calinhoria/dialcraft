@@ -1,0 +1,1 @@
+Patrick Hand (patrick-hand-400.ttf) - SIL Open Font License 1.1, from Fontsource (fonts.google.com). Used to draw the digit / weekday pictures and, as centre lines, the wiped digits; no font is shipped in the watchface.

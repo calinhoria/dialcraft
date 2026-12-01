@@ -1,0 +1,3 @@
+# exploration mocks (concept GIFs, hundreds of MB); the face does not need them
+concepts/
+build/sim.json

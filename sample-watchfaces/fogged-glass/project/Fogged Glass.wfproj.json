@@ -1,0 +1,1318 @@
+{
+  "version": 1,
+  "name": "Fogged Glass",
+  "device": "bip-6",
+  "appId": 2024160,
+  "vender": "dialcraft",
+  "description": "The time is wiped through fog by a finger, in handwriting, over a rainy night street; headlights drive behind the glass. The wipe plays when the screen wakes and for the digits that change.",
+  "font": "Patrick Hand Regular",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [
+    {
+      "name": "patrick-hand-400.ttf",
+      "family": "Patrick Hand Regular"
+    }
+  ],
+  "groups": {
+    "gmx4pslhqeg": "Clock",
+    "gDate": "Date",
+    "gRead": "Readings",
+    "gAod": "Always-on clock"
+  },
+  "elements": [
+    {
+      "id": "elmx4pskw34b",
+      "kind": "IMG",
+      "name": "Fog tiles (paths for the code)",
+      "x": 7,
+      "y": 136,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/tile0.png",
+      "images": [
+        "fg/tile0.png",
+        "fg/tile1.png",
+        "fg/tile2.png",
+        "fg/tile3.png"
+      ],
+      "handle": "tiles"
+    },
+    {
+      "id": "elmx4pskxr78l",
+      "kind": "IMG",
+      "name": "Scene (clear glass)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/clear.png"
+    },
+    {
+      "id": "elmx4psl2k1fs",
+      "kind": "IMG",
+      "name": "Light 1",
+      "x": 40,
+      "y": 260,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-red-s.png",
+      "images": [
+        "fg/hl-red-s.png",
+        "fg/hl-red-m.png",
+        "fg/hl-red-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c0"
+    },
+    {
+      "id": "elmx4psl2u7fn",
+      "kind": "IMG",
+      "name": "Light 2",
+      "x": 70,
+      "y": 270,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-cool-s.png",
+      "images": [
+        "fg/hl-cool-s.png",
+        "fg/hl-cool-m.png",
+        "fg/hl-cool-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c1"
+    },
+    {
+      "id": "elmx4psl322cn",
+      "kind": "IMG",
+      "name": "Light 3",
+      "x": 100,
+      "y": 280,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-red-s.png",
+      "images": [
+        "fg/hl-red-s.png",
+        "fg/hl-red-m.png",
+        "fg/hl-red-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c2"
+    },
+    {
+      "id": "elmx4psl3b2xa",
+      "kind": "IMG",
+      "name": "Light 4",
+      "x": 130,
+      "y": 260,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-amber-s.png",
+      "images": [
+        "fg/hl-amber-s.png",
+        "fg/hl-amber-m.png",
+        "fg/hl-amber-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c3"
+    },
+    {
+      "id": "elmx4psl3k4qz",
+      "kind": "IMG",
+      "name": "Light 5",
+      "x": 160,
+      "y": 270,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-cool-s.png",
+      "images": [
+        "fg/hl-cool-s.png",
+        "fg/hl-cool-m.png",
+        "fg/hl-cool-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c4"
+    },
+    {
+      "id": "elmx4psl3sq3",
+      "kind": "IMG",
+      "name": "Light 6",
+      "x": 190,
+      "y": 280,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-cool-s.png",
+      "images": [
+        "fg/hl-cool-s.png",
+        "fg/hl-cool-m.png",
+        "fg/hl-cool-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c5"
+    },
+    {
+      "id": "elmx4psl4169o",
+      "kind": "IMG",
+      "name": "Light 7",
+      "x": 220,
+      "y": 260,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/hl-amber-s.png",
+      "images": [
+        "fg/hl-amber-s.png",
+        "fg/hl-amber-m.png",
+        "fg/hl-amber-l.png",
+        "fg/blank.png"
+      ],
+      "handle": "c6"
+    },
+    {
+      "id": "elmx4psl571wr",
+      "kind": "IMG",
+      "name": "Fog (digit cells cut out)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/fogwin.png"
+    },
+    {
+      "id": "elmx4psl5n248",
+      "kind": "CANVAS",
+      "name": "Digit 1 (wipe canvas)",
+      "x": 7,
+      "y": 136,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 88,
+      "h": 178,
+      "handle": "d0"
+    },
+    {
+      "id": "elmx4psl5y3y8",
+      "kind": "CANVAS",
+      "name": "Digit 2 (wipe canvas)",
+      "x": 95,
+      "y": 136,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 88,
+      "h": 178,
+      "handle": "d1"
+    },
+    {
+      "id": "elmx4psl693jq",
+      "kind": "CANVAS",
+      "name": "Digit 3 (wipe canvas)",
+      "x": 207,
+      "y": 136,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 88,
+      "h": 178,
+      "handle": "d2"
+    },
+    {
+      "id": "elmx4psl6k7ov",
+      "kind": "CANVAS",
+      "name": "Digit 4 (wipe canvas)",
+      "x": 295,
+      "y": 136,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 88,
+      "h": 178,
+      "handle": "d3"
+    },
+    {
+      "id": "elmx4psl8l22u",
+      "kind": "IMG",
+      "name": "Preview (final look)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "fg/still.png",
+      "previewOnly": true
+    },
+    {
+      "id": "elmx4psl977od",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 136,
+      "y": 46,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_w1.png",
+        "week_w2.png",
+        "week_w3.png",
+        "week_w4.png",
+        "week_w5.png",
+        "week_w6.png",
+        "week_w7.png"
+      ],
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 36,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#e6efec",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "labelAlign": "right"
+    },
+    {
+      "id": "elmx4pslbm3lq",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 205,
+      "y": 46,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "font_2_0.png",
+        "font_2_1.png",
+        "font_2_2.png",
+        "font_2_3.png",
+        "font_2_4.png",
+        "font_2_5.png",
+        "font_2_6.png",
+        "font_2_7.png",
+        "font_2_8.png",
+        "font_2_9.png"
+      ],
+      "part": "day",
+      "zero": 0,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false,
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 36,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#e6efec",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "alignH": "LEFT",
+      "link": {
+        "kind": "beside",
+        "id": "elmx4psl977od",
+        "side": "after",
+        "gap": 10,
+        "x": 213,
+        "y": 90
+      }
+    },
+    {
+      "id": "elmx4psleo2rf",
+      "kind": "TEXT_IMG",
+      "name": "Steps",
+      "x": 58,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "dataType": "STEP",
+      "images": [
+        "font_3_0.png",
+        "font_3_1.png",
+        "font_3_2.png",
+        "font_3_3.png",
+        "font_3_4.png",
+        "font_3_5.png",
+        "font_3_6.png",
+        "font_3_7.png",
+        "font_3_8.png",
+        "font_3_9.png"
+      ],
+      "hSpace": -5,
+      "alignH": "LEFT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 32,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#e6efec",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx4pslfl1ap",
+      "kind": "TEXT_IMG",
+      "name": "Heart rate",
+      "x": 192,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "dataType": "HEART",
+      "images": [
+        "font_4_0.png",
+        "font_4_1.png",
+        "font_4_2.png",
+        "font_4_3.png",
+        "font_4_4.png",
+        "font_4_5.png",
+        "font_4_6.png",
+        "font_4_7.png",
+        "font_4_8.png",
+        "font_4_9.png"
+      ],
+      "hSpace": -5,
+      "alignH": "LEFT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 32,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#e6efec",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx4pslgj42p",
+      "kind": "TEXT_IMG",
+      "name": "Battery",
+      "x": 295,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "dataType": "BATTERY",
+      "images": [
+        "font_5_0.png",
+        "font_5_1.png",
+        "font_5_2.png",
+        "font_5_3.png",
+        "font_5_4.png",
+        "font_5_5.png",
+        "font_5_6.png",
+        "font_5_7.png",
+        "font_5_8.png",
+        "font_5_9.png"
+      ],
+      "hSpace": -5,
+      "alignH": "LEFT",
+      "unit": "percent.png",
+      "dot": "",
+      "negative": "",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 32,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#e6efec",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx4pslhh1r0",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 205,
+      "y": 191,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_1_0.png",
+        "font_1_1.png",
+        "font_1_2.png",
+        "font_1_3.png",
+        "font_1_4.png",
+        "font_1_5.png",
+        "font_1_6.png",
+        "font_1_7.png",
+        "font_1_8.png",
+        "font_1_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 92,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#8d9a97",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx4pslhh5i9",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 186,
+      "y": 203,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "symbol_u003a.png",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 92,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#8d9a97",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "link": {
+        "kind": "between",
+        "a": "elmx4pslhh73v",
+        "b": "elmx4pslhh1r0",
+        "gap": 16,
+        "x": 205,
+        "y": 210
+      },
+      "symbol": {
+        "char": ":",
+        "name": "symbol_u003a.png"
+      }
+    },
+    {
+      "id": "elmx4pslhh73v",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 90,
+      "y": 191,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_6_0.png",
+        "font_6_1.png",
+        "font_6_2.png",
+        "font_6_3.png",
+        "font_6_4.png",
+        "font_6_5.png",
+        "font_6_6.png",
+        "font_6_7.png",
+        "font_6_8.png",
+        "font_6_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 92,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#8d9a97",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmx4pslyd1b1",
+      "kind": "IMG",
+      "name": "Steps icon",
+      "x": 20,
+      "y": 363,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "ic_steps_e6efec.png"
+    },
+    {
+      "id": "elmx4psm0gyz",
+      "kind": "IMG",
+      "name": "Heart rate icon",
+      "x": 154,
+      "y": 363,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "ic_heart_e6efec.png"
+    },
+    {
+      "id": "elmx4psm2o6s2",
+      "kind": "IMG",
+      "name": "Battery icon",
+      "x": 257,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "ic_bolt_e6efec.png"
+    },
+    {
+      "id": "elmx4psm8vmy",
+      "kind": "TEXT",
+      "name": "Tap to wipe again",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "text": "",
+      "color": "#ffffff",
+      "size": 32,
+      "alignH": "CENTER_H",
+      "alignV": "CENTER_V",
+      "lineSpace": 0,
+      "charSpace": 0,
+      "fontFile": "",
+      "weight": 400,
+      "fillType": "solid",
+      "color2": "#f0f",
+      "gradAngle": 90,
+      "cssGradient": "linear-gradient(90deg, #ffffff 0%, #7c3aed 100%)",
+      "outlineColor": "#000000",
+      "outlineWidth": 2,
+      "bold": false,
+      "italic": false,
+      "w": 390,
+      "h": 450,
+      "handle": "tap"
+    }
+  ],
+  "images": [
+    {
+      "name": "fg/tile0.png",
+      "width": 88,
+      "height": 178
+    },
+    {
+      "name": "fg/tile1.png",
+      "width": 88,
+      "height": 178
+    },
+    {
+      "name": "fg/tile2.png",
+      "width": 88,
+      "height": 178
+    },
+    {
+      "name": "fg/tile3.png",
+      "width": 88,
+      "height": 178
+    },
+    {
+      "name": "fg/clear.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "fg/hl-cool-s.png",
+      "width": 45,
+      "height": 15
+    },
+    {
+      "name": "fg/hl-cool-m.png",
+      "width": 97,
+      "height": 33
+    },
+    {
+      "name": "fg/hl-cool-l.png",
+      "width": 172,
+      "height": 59
+    },
+    {
+      "name": "fg/hl-amber-s.png",
+      "width": 45,
+      "height": 15
+    },
+    {
+      "name": "fg/hl-amber-m.png",
+      "width": 97,
+      "height": 33
+    },
+    {
+      "name": "fg/hl-amber-l.png",
+      "width": 172,
+      "height": 59
+    },
+    {
+      "name": "fg/hl-red-s.png",
+      "width": 36,
+      "height": 13
+    },
+    {
+      "name": "fg/hl-red-m.png",
+      "width": 78,
+      "height": 28
+    },
+    {
+      "name": "fg/hl-red-l.png",
+      "width": 138,
+      "height": 50
+    },
+    {
+      "name": "fg/blank.png",
+      "width": 4,
+      "height": 4
+    },
+    {
+      "name": "fg/fogwin.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "fg/still.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "week_w1.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "week_w2.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "week_w3.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "week_w4.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "week_w5.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "week_w6.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "week_w7.png",
+      "width": 64,
+      "height": 50
+    },
+    {
+      "name": "font_1_0.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_1.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_2.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_3.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_4.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_5.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_6.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_7.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_8.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_1_9.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "bpm.png",
+      "width": 90,
+      "height": 47
+    },
+    {
+      "name": "percent.png",
+      "width": 25,
+      "height": 29
+    },
+    {
+      "name": "colon.png",
+      "width": 13,
+      "height": 37
+    },
+    {
+      "name": "font_2_0.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_1.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_2.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_3.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_4.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_5.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_6.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_7.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_8.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_2_9.png",
+      "width": 22,
+      "height": 50
+    },
+    {
+      "name": "font_3_0.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_1.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_2.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_3.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_4.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_5.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_6.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_7.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_8.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_3_9.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_0.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_1.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_2.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_3.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_4.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_5.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_6.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_7.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_8.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_4_9.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_0.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_1.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_2.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_3.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_4.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_5.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_6.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_7.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_8.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_5_9.png",
+      "width": 20,
+      "height": 29
+    },
+    {
+      "name": "font_6_0.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_1.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_2.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_3.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_4.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_5.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_6.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_7.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_8.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "font_6_9.png",
+      "width": 47,
+      "height": 69
+    },
+    {
+      "name": "symbol_u003a.png",
+      "width": 17,
+      "height": 45
+    },
+    {
+      "name": "ic_steps_e6efec.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "name": "ic_heart_e6efec.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "name": "ic_bolt_e6efec.png",
+      "width": 30,
+      "height": 30
+    }
+  ],
+  "savePath": null,
+  "userCode": "\nconst DEBUG = false                    // true (test build): shows how fast the loop really runs\nconst say = (m) => { if (DEBUG) console.log('[fg] ' + m) }\nconst CW = 88, CH = 178, FOGA = 219, TICK = 66, SPEED = 0.10, STAGGER = 450          // SPEED: path points per ms (a digit takes about a second), STAGGER: ms between digits\nconst FLAT = {\"0\":[[42,19],[45,19],[49,19],[52,21],[54,23],[56,26],[58,29],[59,33],[60,36],[61,39],[62,43],[62,46],[63,50],[64,53],[64,57],[65,60],[65,63],[66,67],[66,70],[66,74],[66,77],[67,81],[67,84],[67,88],[67,91],[67,95],[67,98],[67,102],[66,105],[66,109],[66,112],[66,116],[65,119],[65,123],[64,126],[64,130],[63,133],[62,136],[61,140],[59,143],[58,146],[56,149],[54,152],[51,154],[47,155],[44,155],[40,154],[37,153],[34,151],[32,148],[30,145],[29,142],[27,139],[26,136],[25,132],[24,129],[23,126],[23,122],[22,119],[21,115],[21,112],[21,108],[21,105],[21,101],[21,98],[20,94],[20,91],[21,87],[21,84],[21,80],[21,77],[21,73],[21,70],[22,66],[22,63],[23,59],[23,56],[24,53],[25,49],[25,46],[26,42],[27,39],[29,36],[30,32],[31,29],[33,26],[35,23],[38,21],[41,20],[54,23],[56,26],[57,26],[30,145],[32,148],[32,149]],\"1\":[[59,27],[59,31],[60,34],[60,38],[60,41],[60,45],[60,48],[60,52],[60,55],[60,59],[60,62],[60,66],[59,69],[59,73],[59,76],[59,80],[59,83],[59,87],[59,90],[59,94],[59,97],[59,101],[59,104],[60,108],[60,111],[60,115],[60,118],[60,122],[60,125],[60,129],[60,132],[60,136],[60,139],[60,143],[60,146],[60,150],[60,152],[27,69],[29,66],[31,64],[33,61],[35,57],[36,54],[38,52],[40,48],[41,45],[43,42],[45,39],[47,37],[50,34],[53,33],[56,31],[58,30],[48,36],[46,39],[44,42],[42,45]],\"2\":[[24,28],[27,26],[30,24],[33,22],[36,21],[39,20],[43,20],[46,20],[50,21],[53,23],[55,25],[57,28],[59,31],[60,34],[61,38],[62,41],[62,45],[62,48],[63,52],[63,55],[62,59],[62,62],[62,66],[61,69],[61,73],[60,76],[58,79],[57,82],[56,86],[54,89],[52,92],[51,95],[49,98],[47,101],[45,104],[43,107],[41,110],[39,113],[37,115],[35,118],[33,121],[32,124],[30,127],[28,130],[26,133],[25,136],[24,140],[23,143],[22,147],[22,150],[22,153],[25,155],[28,156],[32,156],[35,156],[39,156],[42,156],[46,156],[49,156],[53,156],[56,156],[60,156],[63,155],[67,155],[68,154],[30,128],[28,131],[27,132]],\"3\":[[21,33],[22,30],[25,27],[27,25],[30,23],[33,21],[36,20],[40,19],[43,19],[47,20],[50,21],[53,23],[55,26],[57,29],[59,32],[60,35],[60,39],[61,42],[61,45],[61,49],[60,52],[60,56],[60,59],[59,63],[58,66],[56,69],[54,72],[53,75],[52,79],[50,82],[47,83],[43,83],[40,83],[21,142],[23,145],[25,148],[28,150],[30,152],[33,154],[37,156],[40,157],[43,157],[47,157],[50,156],[53,154],[56,152],[58,150],[60,147],[62,143],[63,140],[64,137],[65,133],[65,130],[66,126],[66,123],[66,120],[66,116],[66,113],[66,109],[65,106],[64,102],[63,99],[61,96],[59,93],[57,91],[54,88],[52,85],[51,83]],\"4\":[[33,19],[32,22],[32,26],[31,29],[30,33],[30,36],[30,40],[29,43],[29,47],[29,50],[28,54],[28,57],[28,61],[28,64],[27,68],[27,71],[27,75],[27,78],[27,82],[27,85],[27,89],[27,92],[28,96],[28,99],[29,102],[32,104],[36,105],[39,105],[43,105],[46,105],[50,105],[53,105],[57,104],[60,103],[60,100],[60,96],[60,93],[60,89],[60,86],[60,82],[60,79],[61,75],[61,72],[61,68],[61,67],[60,154],[60,151],[60,147],[60,144],[60,140],[60,137],[60,133],[60,130],[60,126],[60,123],[60,119],[60,116],[60,112],[60,109],[60,105]],\"5\":[[60,23],[57,22],[54,21],[50,21],[47,20],[43,20],[40,20],[36,19],[33,20],[29,20],[26,20],[23,22],[22,26],[22,29],[22,33],[22,36],[22,40],[22,43],[22,47],[22,50],[22,54],[22,57],[22,61],[22,64],[22,68],[23,71],[25,74],[28,74],[31,73],[35,73],[38,73],[42,72],[45,73],[49,74],[52,76],[55,78],[57,80],[59,83],[61,86],[62,89],[63,93],[64,96],[64,100],[65,103],[65,106],[65,110],[65,113],[65,117],[65,120],[65,124],[64,127],[64,131],[63,134],[62,138],[61,141],[59,144],[57,147],[55,150],[53,152],[50,154],[46,155],[43,156],[39,155],[36,155],[33,154],[30,152],[27,149],[25,147],[23,144],[22,142]],\"6\":[[49,20],[48,23],[46,26],[45,30],[44,33],[43,36],[41,40],[40,43],[39,46],[38,49],[37,53],[36,56],[34,59],[34,63],[33,66],[32,69],[31,73],[30,76],[29,80],[29,83],[29,87],[28,90],[28,94],[27,97],[26,100],[25,104],[25,107],[24,111],[24,114],[24,118],[24,121],[24,125],[24,128],[24,132],[25,135],[25,139],[26,142],[27,145],[28,148],[30,151],[33,154],[36,155],[40,155],[43,155],[46,155],[50,153],[53,152],[55,149],[57,146],[59,143],[61,140],[61,137],[62,134],[63,130],[63,127],[63,123],[63,120],[63,116],[63,113],[62,109],[62,106],[60,103],[58,99],[56,97],[54,94],[50,93],[47,92],[44,93],[40,93],[37,93],[33,93],[30,94],[29,94],[57,97],[59,100],[60,101]],\"7\":[[17,19],[21,20],[24,21],[27,21],[31,22],[34,23],[38,24],[41,25],[44,26],[48,27],[51,28],[54,29],[56,32],[56,36],[56,39],[56,43],[56,46],[56,50],[56,53],[55,57],[55,60],[55,64],[55,67],[55,71],[54,74],[54,78],[54,81],[54,84],[54,88],[54,91],[54,95],[54,98],[54,102],[54,105],[54,109],[53,112],[53,116],[53,119],[53,123],[53,126],[53,130],[53,133],[53,137],[53,140],[53,144],[53,147],[53,151],[53,154],[52,155],[71,73],[68,73],[64,73],[61,74],[58,74],[57,74],[35,75],[38,74],[42,74],[45,74],[49,74],[52,74]],\"8\":[[38,18],[41,18],[45,18],[48,19],[51,20],[55,21],[57,24],[59,26],[61,29],[62,33],[63,36],[63,40],[63,43],[63,47],[63,50],[62,53],[61,57],[59,60],[58,63],[56,66],[53,69],[51,71],[50,74],[48,77],[45,79],[42,79],[39,76],[37,73],[35,71],[33,68],[31,65],[29,62],[27,59],[26,56],[25,53],[24,49],[23,46],[23,42],[23,39],[24,35],[24,32],[26,29],[28,26],[30,23],[33,21],[36,20],[36,19],[49,77],[48,80],[49,83],[50,87],[52,90],[54,93],[55,96],[57,99],[59,102],[60,105],[61,108],[62,112],[63,115],[64,119],[64,122],[64,125],[64,129],[64,132],[64,136],[63,139],[63,143],[62,146],[60,149],[58,152],[55,154],[52,156],[49,157],[45,158],[42,158],[38,157],[35,156],[32,154],[29,152],[27,149],[25,147],[24,143],[23,140],[22,137],[22,133],[22,130],[22,126],[22,123],[23,119],[23,116],[24,112],[25,109],[26,106],[28,102],[29,99],[31,96],[33,93],[35,90],[37,88],[39,85],[40,82],[39,82],[50,87],[52,90],[53,90],[24,146],[26,149],[28,152]],\"9\":[[62,155],[62,152],[62,148],[62,145],[62,141],[62,138],[61,134],[61,131],[61,127],[61,124],[61,120],[61,117],[61,113],[61,110],[61,106],[61,103],[61,99],[61,96],[61,92],[61,89],[61,85],[61,82],[61,78],[61,75],[61,71],[61,68],[61,64],[61,61],[61,57],[61,54],[61,50],[61,47],[61,43],[61,40],[61,36],[61,33],[60,29],[59,26],[58,23],[55,20],[52,19],[49,19],[45,19],[42,20],[39,22],[36,24],[34,26],[31,29],[30,32],[28,35],[27,39],[26,42],[26,46],[26,49],[25,53],[26,56],[26,60],[26,63],[27,66],[28,70],[29,73],[30,76],[32,79],[35,82],[38,83],[41,84],[45,83],[48,82],[51,80],[55,79],[58,79],[60,78],[34,26],[32,29],[31,31]]}                      // each digit: one list of points (cell pixels), one point every 3 px\nconst CARS = [{\"lane\":2,\"ph\":0.948,\"per\":8.6},{\"lane\":0,\"ph\":0.072,\"per\":9.1},{\"lane\":2,\"ph\":0.583,\"per\":10.6},{\"lane\":1,\"ph\":0.037,\"per\":8.7},{\"lane\":0,\"ph\":0.241,\"per\":9.2},{\"lane\":0,\"ph\":0.827,\"per\":7.5},{\"lane\":1,\"ph\":0.631,\"per\":9.3}]              // lane, phase, period (s)\nconst LANES = [[-0.62,0,1],[-0.28,1,1],[0.42,2,-1],[1,2,-1]]                    // slope, picture kind (0 cool, 1 amber, 2 red), +1 comes toward you / -1 drives away\nconst SIZES = [[{\"w\":45,\"h\":15},{\"w\":97,\"h\":33},{\"w\":172,\"h\":59}],[{\"w\":45,\"h\":15},{\"w\":97,\"h\":33},{\"w\":172,\"h\":59}],[{\"w\":36,\"h\":13},{\"w\":78,\"h\":28},{\"w\":138,\"h\":50}]] // [kind][s, m, l] -> {w, h}\nconst VX = 235, VY = 251, SCW = 390, SCH = 450\nconst CV = [W.d0, W.d1, W.d2, W.d3], TILE = F.tiles\nconst RC = { x: 0, y: 0, w: 0, h: 0 }, FP = { x: 0, y: 0, w: CW, h: CH, image: '', alpha: FOGA }\n// clear() takes a rectangle: wipe = a few rectangles per finger position (a rounded brush of radius 10)\nconst clr = (cv, x, y, w, h) => {\n  if (x < 0) { w += x; x = 0 } if (y < 0) { h += y; y = 0 }\n  if (x + w > CW) w = CW - x; if (y + h > CH) h = CH - y\n  if (w <= 0 || h <= 0) return\n  RC.x = x; RC.y = y; RC.w = w; RC.h = h; cv.clear(RC)\n}\nconst stamp = (cv, x, y) => { clr(cv, x - 10, y - 5, 20, 10); clr(cv, x - 8, y - 8, 16, 16); clr(cv, x - 5, y - 10, 10, 20) }\nconst refog = (i) => { clr(CV[i], 0, 0, CW, CH); FP.image = TILE[i]; CV[i].drawImage(FP) }   // fog back over the cell\nconst digits = () => { const n = new Date(), h = n.getHours(), m = n.getMinutes(); return [Math.floor(h / 10), h % 10, Math.floor(m / 10), m % 10] }\nlet shown = [-1, -1, -1, -1], jobs = []\nconst startDigit = (i, d, delay) => {\n  refog(i); shown[i] = d\n  jobs = jobs.filter((j) => j.i !== i); jobs.push({ i: i, pts: FLAT[d], t0: Date.now() + delay, k: 0 })\n}\nconst wake = () => { const d = digits(); for (let i = 0; i < 4; i++) startDigit(i, d[i], i * STAGGER) }\nconst stepJobs = (now) => {\n  for (let j = 0; j < jobs.length; j++) {\n    const b = jobs[j]; if (now < b.t0) continue\n    const to = Math.min(b.pts.length, Math.floor((now - b.t0) * SPEED))\n    while (b.k < to) { const p = b.pts[b.k++]; stamp(CV[b.i], p[0], p[1]) }\n  }\n  jobs = jobs.filter((b) => b.k < b.pts.length)\n}\nconst checkTime = () => {\n  const d = digits(); let n = 0\n  for (let i = 0; i < 4; i++) if (d[i] !== shown[i]) startDigit(i, d[i], 120 * (n++))          // only the digits that changed\n}\n// headlights: ground-plane perspective from the street's vanishing point; z falls (toward you) or rises (away), size and speed follow\nconst LS = [], LV = []\nfor (let c = 0; c < CARS.length; c++) { LS.push(W['c' + c]); LV.push({ x: -1, y: -1, v: -1 }) }\nconst SM = { x: 0, y: 0, w: 0, h: 0, src: '' }\nconst T0 = Date.now()\nconst moveLights = (now) => {\n  const t = (now - T0) / 1000 + 2\n  for (let c = 0; c < CARS.length; c++) {\n    const car = CARS[c], ln = LANES[car.lane], ph = (t / car.per + car.ph) % 1\n    const z = ln[2] > 0 ? 1 - ph * 0.88 : 0.12 + ph * 0.88, u = 0.12 / z\n    const y = Math.round(VY + u * (SCH - VY + 30)), v = u < 0.38 ? 0 : u < 0.7 ? 1 : 2, sz = SIZES[ln[1]][v]\n    const x = Math.round(VX + ln[0] * (y - VY) - sz.w / 2), yy = y - Math.round(sz.h / 2)\n    const out = x < 0 || x + sz.w > SCW || yy < 0 || yy + sz.h > SCH\n    const L = LV[c], vv = out ? 3 : v, px = out ? 0 : x, py = out ? 0 : yy\n    if (L.x === px && L.y === py && L.v === vv) continue\n    L.x = px; L.y = py; L.v = vv\n    SM.x = px; SM.y = py; SM.src = F['c' + c][vv]; SM.w = out ? 4 : sz.w; SM.h = out ? 4 : sz.h\n    LS[c].setProperty(ui.prop.MORE, SM)\n  }\n}\n// loop + pause / resume\nlet dbg = null, nT = 0, tW = Date.now(), maxJ = 0\nif (DEBUG) { try { dbg = ui.createWidget(ui.widget.TEXT, { x: 0, y: 0, w: 390, h: 26, text: 'fg ...', text_size: 20, color: 0xffff00 }) } catch (e) {} }\nlet timer = null, pausedAt = 0, startedAt = 0\nconst WAKE_GAP = 3500\nconst stop = () => { if (timer) { try { clearTimeout(timer) } catch (e) {} timer = null } }\nconst tick = () => {\n  timer = null\n  try { const now = Date.now(); checkTime(); stepJobs(now); moveLights(now)\n    if (DEBUG && dbg) { nT++; if (jobs.length > maxJ) maxJ = jobs.length; if (now - tW >= 2000) { dbg.setProperty(ui.prop.TEXT, 'loop ' + (nT * 1000 / (now - tW)).toFixed(1) + '/s  jobs ' + maxJ + '  tick ' + TICK + 'ms'); nT = 0; tW = now; maxJ = jobs.length } }\n  } catch (e) { say('tick: ' + e) }\n  timer = setTimeout(tick, TICK)\n}\nconst start = () => { stop(); startedAt = Date.now(); wake(); tick() }\ntry { W.tap.addEventListener(ui.event.CLICK_UP, wake) } catch (e) { say('tap: ' + e) }       // a tap plays the wipe again\nconst onPause = () => { if (Date.now() - startedAt < 1500) return; pausedAt = Date.now(); stop() }\nconst onResume = () => {\n  const n = Date.now()\n  if (n - startedAt < 1500) return\n  if (n - pausedAt >= WAKE_GAP) wake()\n  if (!timer) tick()\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { pause_call: onPause, resume_call: onResume })\nstart()",
+  "optimizePng": "lossless"
+}
