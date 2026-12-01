@@ -1961,7 +1961,9 @@ function drawElement(c, e) {
     case 'IMG': {
       const b = elBox(e);
       if (e.solarDial?.role === 'marker') drawSolarTrack(c, e.solarDial);
-      if (e.angle) putRot(c, pictureOf(e), b.x, b.y, b.w, b.h, +e.angle, +e.centerX || b.x + b.w / 2, +e.centerY || b.y + b.h / 2);
+      // A turned picture's pivot (center_x / center_y) is counted from the PICTURE's own top-left corner, not from the screen: measured on a Bip 6, a test disc
+      // given its centre in screen coordinates swung away from its place, one given its half size (35, 35 for a 70-px disc) turned in place. Empty = the middle.
+      if (e.angle) putRot(c, pictureOf(e), b.x, b.y, b.w, b.h, +e.angle, +e.centerX ? b.x + (+e.centerX) : b.x + b.w / 2, +e.centerY ? b.y + (+e.centerY) : b.y + b.h / 2);
       else {
         // the watch draws the picture at its own pixel size and clips it to the
         // widget box — a 400-px background in a 390-px box loses its right edge
@@ -5414,6 +5416,8 @@ function propsKind(e) {
       add('Angle', ctlNum(e, 'angle', { min: -360, max: 360 }));
       add('Pos X', ctlNum(e, 'posX'));
       add('Pos Y', ctlNum(e, 'posY'));
+      add('Pivot X', ctlNum(e, 'centerX'), 'Where the picture turns (the Angle, or setProperty(ANGLE) from your code), counted from the picture’s own top-left corner as the watch does: half the picture’s width to turn around its middle. Use an Angle other than 0 (for example 1) as the starting angle. Left at 0 the watch picks its own pivot, which is not the middle.');
+      add('Pivot Y', ctlNum(e, 'centerY'), 'Counted from the picture’s own top-left corner: half the picture’s height to turn around its middle');
       // every image layer gets the helper: the Symbol field is how an image is
       // generated from a font (the font rows follow it, see glyphStyleRows)
       glyphStyleRows(frag, add, e);
