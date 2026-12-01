@@ -1,0 +1,1097 @@
+{
+  "version": 1,
+  "name": "Latte Clock",
+  "device": "bip-6",
+  "appId": 2024170,
+  "vender": "dialcraft",
+  "description": "The time as hand-poured latte-art foam on a swirled cup of coffee; date on top, steps, heart rate and battery below, and a dim always-on clock.",
+  "font": "Patrick Hand Regular",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [
+    {
+      "name": "patrick-hand-400.ttf",
+      "family": "Patrick Hand Regular"
+    }
+  ],
+  "groups": {
+    "gClock": "Clock",
+    "gAod": "Always-on clock",
+    "gDate": "Date",
+    "gRead": "Readings"
+  },
+  "elements": [
+    {
+      "id": "elmx4uk94m101",
+      "kind": "IMG",
+      "name": "Latte (swirls)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lc/scene.png"
+    },
+    {
+      "id": "elmx4uk95d1pa",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 21,
+      "y": 156,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 2,
+      "images": [
+        "lc/d0.png",
+        "lc/d1.png",
+        "lc/d2.png",
+        "lc/d3.png",
+        "lc/d4.png",
+        "lc/d5.png",
+        "lc/d6.png",
+        "lc/d7.png",
+        "lc/d8.png",
+        "lc/d9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      }
+    },
+    {
+      "id": "elmx4uk9725f1",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 171,
+      "y": 156,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lc/colon.png"
+    },
+    {
+      "id": "elmx4uk97f1x",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 203,
+      "y": 156,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 2,
+      "images": [
+        "lc/d0.png",
+        "lc/d1.png",
+        "lc/d2.png",
+        "lc/d3.png",
+        "lc/d4.png",
+        "lc/d5.png",
+        "lc/d6.png",
+        "lc/d7.png",
+        "lc/d8.png",
+        "lc/d9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      }
+    },
+    {
+      "id": "elmx4uk98f4yf",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 22,
+      "y": 156,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 2,
+      "images": [
+        "lc/dim0.png",
+        "lc/dim1.png",
+        "lc/dim2.png",
+        "lc/dim3.png",
+        "lc/dim4.png",
+        "lc/dim5.png",
+        "lc/dim6.png",
+        "lc/dim7.png",
+        "lc/dim8.png",
+        "lc/dim9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      }
+    },
+    {
+      "id": "elmx4uk99b7on",
+      "kind": "IMG",
+      "name": "Colon AOD",
+      "x": 171,
+      "y": 156,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lc/colon-dim.png"
+    },
+    {
+      "id": "elmx4uk99oq5",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 203,
+      "y": 156,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 2,
+      "images": [
+        "lc/dim0.png",
+        "lc/dim1.png",
+        "lc/dim2.png",
+        "lc/dim3.png",
+        "lc/dim4.png",
+        "lc/dim5.png",
+        "lc/dim6.png",
+        "lc/dim7.png",
+        "lc/dim8.png",
+        "lc/dim9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      }
+    },
+    {
+      "id": "elmx4uk9at665",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 132,
+      "y": 48,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_w1.png",
+        "week_w2.png",
+        "week_w3.png",
+        "week_w4.png",
+        "week_w5.png",
+        "week_w6.png",
+        "week_w7.png"
+      ],
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 36,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#f6ecdc",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#2b1407",
+        "borderWidth": 3,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "labelAlign": "right",
+      "aidPad": 1
+    },
+    {
+      "id": "elmx4uk9c1ug",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 207,
+      "y": 48,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "font_5_0.png",
+        "font_5_1.png",
+        "font_5_2.png",
+        "font_5_3.png",
+        "font_5_4.png",
+        "font_5_5.png",
+        "font_5_6.png",
+        "font_5_7.png",
+        "font_5_8.png",
+        "font_5_9.png"
+      ],
+      "part": "day",
+      "zero": 0,
+      "follow": 0,
+      "space": -2,
+      "unit": "",
+      "isCharacter": false,
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 36,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#f6ecdc",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#2b1407",
+        "borderWidth": 3,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "alignH": "LEFT",
+      "aidPad": 1
+    },
+    {
+      "id": "elmx4uk9fa65k",
+      "kind": "TEXT_IMG",
+      "name": "Steps",
+      "x": 78,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "dataType": "STEP",
+      "images": [
+        "font_6_0.png",
+        "font_6_1.png",
+        "font_6_2.png",
+        "font_6_3.png",
+        "font_6_4.png",
+        "font_6_5.png",
+        "font_6_6.png",
+        "font_6_7.png",
+        "font_6_8.png",
+        "font_6_9.png"
+      ],
+      "hSpace": -7,
+      "alignH": "LEFT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 32,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#f6ecdc",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#2b1407",
+        "borderWidth": 3,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "aidPad": 1
+    },
+    {
+      "id": "elmx4uk9g15k7",
+      "kind": "TEXT_IMG",
+      "name": "Heart rate",
+      "x": 201,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "dataType": "HEART",
+      "images": [
+        "font_7_0.png",
+        "font_7_1.png",
+        "font_7_2.png",
+        "font_7_3.png",
+        "font_7_4.png",
+        "font_7_5.png",
+        "font_7_6.png",
+        "font_7_7.png",
+        "font_7_8.png",
+        "font_7_9.png"
+      ],
+      "hSpace": -7,
+      "alignH": "LEFT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 32,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#f6ecdc",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#2b1407",
+        "borderWidth": 3,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "aidPad": 1
+    },
+    {
+      "id": "elmx4uk9gt2rj",
+      "kind": "TEXT_IMG",
+      "name": "Battery",
+      "x": 289,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "dataType": "BATTERY",
+      "images": [
+        "font_4_0.png",
+        "font_4_1.png",
+        "font_4_2.png",
+        "font_4_3.png",
+        "font_4_4.png",
+        "font_4_5.png",
+        "font_4_6.png",
+        "font_4_7.png",
+        "font_4_8.png",
+        "font_4_9.png"
+      ],
+      "hSpace": -7,
+      "alignH": "LEFT",
+      "unit": "percent.png",
+      "dot": "",
+      "negative": "",
+      "glyph": {
+        "font": "Patrick Hand Regular",
+        "size": 32,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#f6ecdc",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#2b1407",
+        "borderWidth": 3,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "aidPad": 1
+    },
+    {
+      "id": "elmx4uk9z15hd",
+      "kind": "IMG",
+      "name": "Steps icon",
+      "x": 40,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "ic_steps_f6ecdc.png"
+    },
+    {
+      "id": "elmx4uka0q591",
+      "kind": "IMG",
+      "name": "Heart rate icon",
+      "x": 163,
+      "y": 364,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "ic_heart_f6ecdc.png"
+    },
+    {
+      "id": "elmx4uka2g69w",
+      "kind": "IMG",
+      "name": "Battery icon",
+      "x": 251,
+      "y": 365,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gRead",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "ic_bolt_f6ecdc.png"
+    }
+  ],
+  "images": [
+    {
+      "name": "lc/d0.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim0.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d1.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim1.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d2.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim2.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d3.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim3.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d4.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim4.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d5.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim5.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d6.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim6.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d7.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim7.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d8.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim8.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/d9.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/dim9.png",
+      "width": 78,
+      "height": 140
+    },
+    {
+      "name": "lc/colon.png",
+      "width": 42,
+      "height": 140
+    },
+    {
+      "name": "lc/colon-dim.png",
+      "width": 42,
+      "height": 140
+    },
+    {
+      "name": "lc/scene.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "font_1_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_0.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_1.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_2.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_3.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_4.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_5.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_6.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_7.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_8.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_4_9.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "week_w1.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "week_w2.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "week_w3.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "week_w4.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "week_w5.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "week_w6.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "week_w7.png",
+      "width": 66,
+      "height": 52
+    },
+    {
+      "name": "bpm.png",
+      "width": 90,
+      "height": 47
+    },
+    {
+      "name": "percent.png",
+      "width": 27,
+      "height": 31
+    },
+    {
+      "name": "font_5_0.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_1.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_2.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_3.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_4.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_5.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_6.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_7.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_8.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_5_9.png",
+      "width": 24,
+      "height": 52
+    },
+    {
+      "name": "font_6_0.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_1.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_2.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_3.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_4.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_5.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_6.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_7.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_8.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_6_9.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_0.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_1.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_2.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_3.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_4.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_5.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_6.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_7.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_8.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "font_7_9.png",
+      "width": 22,
+      "height": 31
+    },
+    {
+      "name": "ic_steps_f6ecdc.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "name": "ic_heart_f6ecdc.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "name": "ic_bolt_f6ecdc.png",
+      "width": 30,
+      "height": 30
+    }
+  ],
+  "savePath": null,
+  "optimizePng": "lossless"
+}
