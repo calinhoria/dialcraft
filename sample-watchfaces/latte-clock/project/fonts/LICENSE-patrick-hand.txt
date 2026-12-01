@@ -1,1 +1,0 @@
-Patrick Hand (patrick-hand-400.ttf) - SIL Open Font License 1.1, from Fontsource (fonts.google.com). Used to draw the date and readings pictures; no font is shipped in the watchface.

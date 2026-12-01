@@ -1,7 +1,7 @@
 {
   "configVersion": "v3",
   "app": {
-    "appId": 2024170,
+    "appId": 2605956,
     "appName": "Latte Clock",
     "appType": "watchface",
     "version": {
@@ -13,7 +13,7 @@
       "images/preview.png"
     ],
     "vender": "dialcraft",
-    "description": "The time as hand-poured latte-art foam on a swirled cup of coffee; date on top, steps, heart rate and battery below, and"
+    "description": "The time poured into the coffee: each digit is part of the latte photo, foam, halo and swirls in one picture. Clock only"
   },
   "permissions": [],
   "runtime": {

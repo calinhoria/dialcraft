@@ -10,139 +10,97 @@
 // the pixel budget under 10% with a black background and no second hand.
 // ---------------------------------------------------------------------------
 import ui from '@zos/ui'
+import * as zosFs from '@zos/fs'
 
 const A = (p) => `images/${p}`
 
 // ---- image arrays (frame order matters: digits 0-9, week 1-7) ----
-const img_Hour_b7ga = [
-  A('lc/d0.png'),
-  A('lc/d1.png'),
-  A('lc/d2.png'),
-  A('lc/d3.png'),
-  A('lc/d4.png'),
-  A('lc/d5.png'),
-  A('lc/d6.png'),
-  A('lc/d7.png'),
-  A('lc/d8.png'),
-  A('lc/d9.png'),
+const img_Hour_AOD_33ty = [
+  A('lb/dim0.png'),
+  A('lb/dim1.png'),
+  A('lb/dim2.png'),
+  A('lb/dim3.png'),
+  A('lb/dim4.png'),
+  A('lb/dim5.png'),
+  A('lb/dim6.png'),
+  A('lb/dim7.png'),
+  A('lb/dim8.png'),
+  A('lb/dim9.png'),
 ]
 
-const img_Hour_AOD_f6zi = [
-  A('lc/dim0.png'),
-  A('lc/dim1.png'),
-  A('lc/dim2.png'),
-  A('lc/dim3.png'),
-  A('lc/dim4.png'),
-  A('lc/dim5.png'),
-  A('lc/dim6.png'),
-  A('lc/dim7.png'),
-  A('lc/dim8.png'),
-  A('lc/dim9.png'),
-]
-
-const img_Weekday_u4lg = [
-  A('week_w1.png'),
-  A('week_w2.png'),
-  A('week_w3.png'),
-  A('week_w4.png'),
-  A('week_w5.png'),
-  A('week_w6.png'),
-  A('week_w7.png'),
-]
-
-const img_Day_x3ml = [
-  A('font_5_0.png'),
-  A('font_5_1.png'),
-  A('font_5_2.png'),
-  A('font_5_3.png'),
-  A('font_5_4.png'),
-  A('font_5_5.png'),
-  A('font_5_6.png'),
-  A('font_5_7.png'),
-  A('font_5_8.png'),
-  A('font_5_9.png'),
-]
-
-const img_Steps_t478 = [
-  A('font_6_0.png'),
-  A('font_6_1.png'),
-  A('font_6_2.png'),
-  A('font_6_3.png'),
-  A('font_6_4.png'),
-  A('font_6_5.png'),
-  A('font_6_6.png'),
-  A('font_6_7.png'),
-  A('font_6_8.png'),
-  A('font_6_9.png'),
-]
-
-const img_Heart_rate_l4a5 = [
-  A('font_7_0.png'),
-  A('font_7_1.png'),
-  A('font_7_2.png'),
-  A('font_7_3.png'),
-  A('font_7_4.png'),
-  A('font_7_5.png'),
-  A('font_7_6.png'),
-  A('font_7_7.png'),
-  A('font_7_8.png'),
-  A('font_7_9.png'),
-]
-
-const img_Battery_e2mg = [
-  A('font_4_0.png'),
-  A('font_4_1.png'),
-  A('font_4_2.png'),
-  A('font_4_3.png'),
-  A('font_4_4.png'),
-  A('font_4_5.png'),
-  A('font_4_6.png'),
-  A('font_4_7.png'),
-  A('font_4_8.png'),
-  A('font_4_9.png'),
-]
+// ---- saved choices (theme / variant): survive a restart and reach the always-on screen ----
+const dcGet = (k) => {
+  try { const v = Number(zosFs.readFileSync({ path: 'dc_' + k + '.txt', options: { encoding: 'utf8' } })); if (v) return v } catch (e) {}
+  try { if (typeof hmFS !== 'undefined') return Number(hmFS.SysProGetInt(k)) || 0 } catch (e) {}
+  return 0
+}
+const dcSet = (k, v) => {
+  try { zosFs.writeFileSync({ path: 'dc_' + k + '.txt', data: String(v), options: { encoding: 'utf8' } }) } catch (e) {}
+  try { if (typeof hmFS !== 'undefined') hmFS.SysProSetInt(k, v) } catch (e) {}
+}
 
 WatchFace({
   initView() {
-    // Latte (swirls) (IMG)
+    // px() only takes a literal number (the build replaces it, there is no px at run time); pxv() scales a computed one
+    const pxv = (n) => Math.round(n * px(1000) / 1000)
+    // the picked variant survives a restart (when the watch offers storage)
+    let variantIdx = 0
+    variantIdx = dcGet('dialcraft_variant')
+
+    // layers with a code handle: W.<handle> is the widget, F.<handle> the picture list of a variants layer
+    const W = {}
+    const F = {}
+    // Latte (swirls, colon) (IMG)
     ui.createWidget(ui.widget.IMG, {
       x: px(0),
       y: px(0),
-      src: A('lc/scene.png'),
+      src: A('lb/scene.png'),
       show_level: ui.show_level.ONLY_NORMAL
     })
 
-    // Hour (IMG_TIME)
-    ui.createWidget(ui.widget.IMG_TIME, {
-      hour_startX: px(21),
-      hour_startY: px(156),
-      hour_zero: 1,
-      hour_space: px(2),
-      hour_align: ui.align.LEFT,
-      hour_array: img_Hour_b7ga,
-      hour_follow: 0,
-      show_level: ui.show_level.ONLY_NORMAL,
-    })
-
-    // Colon (IMG)
-    ui.createWidget(ui.widget.IMG, {
-      x: px(171),
-      y: px(156),
-      src: A('lc/colon.png'),
+    // Digit 1 (IMG)
+    const variants_0 = [A('lb/p0_1.png'), A('lb/p0_2.png'), A('lb/p0_3.png'), A('lb/p0_4.png'), A('lb/p0_5.png'), A('lb/p0_6.png'), A('lb/p0_7.png'), A('lb/p0_8.png'), A('lb/p0_9.png'), A('lb/p0_0.png')]
+    const variant_0 = ui.createWidget(ui.widget.IMG, {
+      x: px(14),
+      y: px(136),
+      src: variants_0[variantIdx % variants_0.length],
       show_level: ui.show_level.ONLY_NORMAL
     })
+    W.p0 = variant_0
+    F.p0 = variants_0
 
-    // Minute (IMG_TIME)
-    ui.createWidget(ui.widget.IMG_TIME, {
-      minute_startX: px(203),
-      minute_startY: px(156),
-      minute_zero: 1,
-      minute_space: px(2),
-      minute_align: ui.align.LEFT,
-      minute_array: img_Hour_b7ga,
-      minute_follow: 0,
-      show_level: ui.show_level.ONLY_NORMAL,
+    // Digit 2 (IMG)
+    const variants_1 = [A('lb/p1_0.png'), A('lb/p1_1.png'), A('lb/p1_2.png'), A('lb/p1_3.png'), A('lb/p1_4.png'), A('lb/p1_5.png'), A('lb/p1_6.png'), A('lb/p1_7.png'), A('lb/p1_8.png'), A('lb/p1_9.png')]
+    const variant_1 = ui.createWidget(ui.widget.IMG, {
+      x: px(97),
+      y: px(136),
+      src: variants_1[variantIdx % variants_1.length],
+      show_level: ui.show_level.ONLY_NORMAL
     })
+    W.p1 = variant_1
+    F.p1 = variants_1
+
+    // Digit 3 (IMG)
+    const variants_2 = [A('lb/p2_0.png'), A('lb/p2_1.png'), A('lb/p2_2.png'), A('lb/p2_3.png'), A('lb/p2_4.png'), A('lb/p2_5.png'), A('lb/p2_6.png'), A('lb/p2_7.png'), A('lb/p2_8.png'), A('lb/p2_9.png')]
+    const variant_2 = ui.createWidget(ui.widget.IMG, {
+      x: px(197),
+      y: px(136),
+      src: variants_2[variantIdx % variants_2.length],
+      show_level: ui.show_level.ONLY_NORMAL
+    })
+    W.p2 = variant_2
+    F.p2 = variants_2
+
+    // Digit 4 (IMG)
+    const variants_3 = [A('lb/p3_9.png'), A('lb/p3_0.png'), A('lb/p3_1.png'), A('lb/p3_2.png'), A('lb/p3_3.png'), A('lb/p3_4.png'), A('lb/p3_5.png'), A('lb/p3_6.png'), A('lb/p3_7.png'), A('lb/p3_8.png')]
+    const variant_3 = ui.createWidget(ui.widget.IMG, {
+      x: px(280),
+      y: px(136),
+      src: variants_3[variantIdx % variants_3.length],
+      show_level: ui.show_level.ONLY_NORMAL
+    })
+    W.p3 = variant_3
+    F.p3 = variants_3
 
     // Hour AOD (IMG_TIME)
     ui.createWidget(ui.widget.IMG_TIME, {
@@ -151,7 +109,7 @@ WatchFace({
       hour_zero: 1,
       hour_space: px(2),
       hour_align: ui.align.LEFT,
-      hour_array: img_Hour_AOD_f6zi,
+      hour_array: img_Hour_AOD_33ty,
       hour_follow: 0,
       show_level: ui.show_level.ONLY_AOD,
     })
@@ -160,7 +118,7 @@ WatchFace({
     ui.createWidget(ui.widget.IMG, {
       x: px(171),
       y: px(156),
-      src: A('lc/colon-dim.png'),
+      src: A('lb/colon-dim.png'),
       show_level: ui.show_level.ONLY_AOD
     })
 
@@ -171,95 +129,40 @@ WatchFace({
       minute_zero: 1,
       minute_space: px(2),
       minute_align: ui.align.LEFT,
-      minute_array: img_Hour_AOD_f6zi,
+      minute_array: img_Hour_AOD_33ty,
       minute_follow: 0,
       show_level: ui.show_level.ONLY_AOD,
     })
 
-    // Weekday (IMG_WEEK)
-    ui.createWidget(ui.widget.IMG_WEEK, {
-      x: px(132),
-      y: px(48),
-      week_en: img_Weekday_u4lg,
-      week_sc: img_Weekday_u4lg,
-      week_tc: img_Weekday_u4lg,
-      show_level: ui.show_level.ONLY_NORMAL,
-    })
+    // a Tap zone set to "Cycle variants" calls this
+    const cycleVariants = () => {
+      variantIdx = (variantIdx + 1) % Math.max(variants_0.length, variants_1.length, variants_2.length, variants_3.length)
+      dcSet('dialcraft_variant', variantIdx)
+      variant_0.setProperty(ui.prop.SRC, variants_0[variantIdx % variants_0.length])
+      variant_1.setProperty(ui.prop.SRC, variants_1[variantIdx % variants_1.length])
+      variant_2.setProperty(ui.prop.SRC, variants_2[variantIdx % variants_2.length])
+      variant_3.setProperty(ui.prop.SRC, variants_3[variantIdx % variants_3.length])
+    }
 
-    // Day (IMG_DATE)
-    ui.createWidget(ui.widget.IMG_DATE, {
-      day_startX: px(207),
-      day_startY: px(48),
-      day_zero: 0,
-      day_space: px(-2),
-      day_align: ui.align.LEFT,
-      day_follow: 0,
-      day_en_array: img_Day_x3ml,
-      day_sc_array: img_Day_x3ml,
-      day_tc_array: img_Day_x3ml,
-      show_level: ui.show_level.ONLY_NORMAL,
-    })
-
-    // Steps (TEXT_IMG)
-    ui.createWidget(ui.widget.TEXT_IMG, {
-      x: px(78),
-      y: px(364),
-      type: ui.data_type.STEP,
-      font_array: img_Steps_t478,
-      h_space: px(-7),
-      align_h: ui.align.LEFT,
-      show_level: ui.show_level.ONLY_NORMAL,
-    })
-
-    // Heart rate (TEXT_IMG)
-    ui.createWidget(ui.widget.TEXT_IMG, {
-      x: px(201),
-      y: px(364),
-      type: ui.data_type.HEART,
-      font_array: img_Heart_rate_l4a5,
-      h_space: px(-7),
-      align_h: ui.align.LEFT,
-      show_level: ui.show_level.ONLY_NORMAL,
-    })
-
-    // Battery (TEXT_IMG)
-    ui.createWidget(ui.widget.TEXT_IMG, {
-      x: px(289),
-      y: px(364),
-      type: ui.data_type.BATTERY,
-      font_array: img_Battery_e2mg,
-      h_space: px(-7),
-      align_h: ui.align.LEFT,
-      unit_en: A('percent.png'),
-      unit_sc: A('percent.png'),
-      unit_tc: A('percent.png'),
-      show_level: ui.show_level.ONLY_NORMAL,
-    })
-
-    // Steps icon (IMG)
-    ui.createWidget(ui.widget.IMG, {
-      x: px(40),
-      y: px(364),
-      src: A('ic_steps_f6ecdc.png'),
-      show_level: ui.show_level.ONLY_NORMAL
-    })
-
-    // Heart rate icon (IMG)
-    ui.createWidget(ui.widget.IMG, {
-      x: px(163),
-      y: px(364),
-      src: A('ic_heart_f6ecdc.png'),
-      show_level: ui.show_level.ONLY_NORMAL
-    })
-
-    // Battery icon (IMG)
-    ui.createWidget(ui.widget.IMG, {
-      x: px(251),
-      y: px(365),
-      src: A('ic_bolt_f6ecdc.png'),
-      show_level: ui.show_level.ONLY_NORMAL
-    })
-
+    // ---- user code (project.userCode) ----
+    const POS = [[14,136],[97,136],[197,136],[280,136]], PRE = [1,0,0,9]
+    const PL = [W.p0, W.p1, W.p2, W.p3], LS = [F.p0, F.p1, F.p2, F.p3]
+    const M = { x: 0, y: 0, src: '' }
+    let cur = [PRE[0], PRE[1], PRE[2], PRE[3]], timer = null, startedAt = Date.now()
+    const upd = () => {
+      const n = new Date(), h = n.getHours(), m = n.getMinutes(), d = [Math.floor(h / 10), h % 10, Math.floor(m / 10), m % 10]
+      for (let i = 0; i < 4; i++) {
+        if (d[i] === cur[i]) continue
+        cur[i] = d[i]; M.x = POS[i][0]; M.y = POS[i][1]; M.src = LS[i][(d[i] - PRE[i] + 10) % 10]     // the pictures of a place are listed from its starting digit
+        PL[i].setProperty(ui.prop.MORE, M)
+      }
+    }
+    const stop = () => { if (timer) { try { clearTimeout(timer) } catch (e) {} timer = null } }
+    const tick = () => { timer = null; try { upd() } catch (e) {} timer = setTimeout(tick, 1000) }
+    const onPause = () => { if (Date.now() - startedAt < 1500) return; stop() }
+    const onResume = () => { if (Date.now() - startedAt < 1500) return; stop(); tick() }
+    ui.createWidget(ui.widget.WIDGET_DELEGATE, { pause_call: onPause, resume_call: onResume })
+    tick()
 
     // ---- screen corners (the face switcher draws the live face square) ----
     ui.createWidget(ui.widget.IMG, { x: px(0), y: px(0), w: px(86), h: px(86), src: A('corner_tl.png'), show_level: ui.show_level.ONLY_NORMAL | ui.show_level.ONLY_AOD })
