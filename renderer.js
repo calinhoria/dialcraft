@@ -8079,6 +8079,12 @@ function codeRunCanvas(run, opts, guard) {
     strokeArc: done((o) => { g.strokeStyle = fillCol(o); g.lineWidth = paint.line_width; arc(o, false); g.stroke(); }),
     // the watch draws a text line from its top-left corner in its sans-serif; the editor uses the computer's
     drawText: done((o) => { const sz = +o.text_size || 16; g.fillStyle = fillCol(o, 0xffffff); g.font = `${sz}px system-ui, sans-serif`; g.textBaseline = 'top'; g.fillText(String(o.text == null ? '' : o.text), o.x, o.y); }),
+    // a picture from the project (the code reads its path from F.<handle>, `images/<name>`), scaled to w x h, with the optional alpha 0-255 (as on the watch)
+    drawImage: done((o) => {
+      const im = imgFor(String(o.image == null ? '' : o.image).replace(/^images\//, '')); if (!im) return;
+      g.save(); g.globalAlpha = o.alpha == null ? 1 : Math.max(0, Math.min(255, +o.alpha || 0)) / 255;
+      g.drawImage(im, +o.x || 0, +o.y || 0, +o.w || im.naturalWidth || im.width, +o.h || im.naturalHeight || im.height); g.restore();
+    }),
     drawFill: done((o) => { g.fillStyle = fillCol(o); g.fillRect(0, 0, ov.w, ov.h); }),
     strokePoly: done((o) => { g.strokeStyle = codeRunHex(o.color != null ? o.color : paint.color); g.lineWidth = paint.line_width; poly(o); g.stroke(); }),
     clear: done((o) => { g.clearRect(o.x || 0, o.y || 0, o.w || ov.w, o.h || ov.h); }),
