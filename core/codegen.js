@@ -347,7 +347,7 @@ function emitElement(el, ctx, out) {
           const off = el.mirror ? `Math.round((${total} - fill) / 2)` : el.inversion ? `${total} - fill` : '0';
           place.push(`x: px(${x0}) + ${off}`, `y: px(${y0})`, 'w: fill', `h: px(${lw})`);
         }
-        lines.push(`  const ${upd} = () => {`, `    const fill = ${fill}`, `    ${v}.setProperty(ui.prop.MORE, { ${place.join(', ')} })`, '  }', `  ${sv}.onChange(${upd})`, `  refreshers.push(${upd})`, `  ${upd}()`);
+        lines.push(`  const ${upd} = () => {`, `    const fill = ${fill}`, `    ${v}.setProperty(ui.prop.MORE, { ${place.join(', ')} })`, '  }', ...onSensorChange(cls, sv, upd), `  refreshers.push(${upd})`, `  ${upd}()`);
       } else ctx.warnings.push(`${el.name}: ${el.dataType || 'no reading'} has no automatic reader — the bar stays empty on the watch`);
       for (const l of lines) out.push(l);
       break;
@@ -787,6 +787,14 @@ function emitElement(el, ctx, out) {
 
 // Hand-written updater for widgets that have no framework `type` binding
 // (ARC_PROGRESS): read the matching @zos/sensor class and push the level.
+// The line that makes a ring / bar follow its sensor. The classes do not share one event (docs.zepp.com, checked for every class with a reader): HeartRate
+// has onCurrentChange and Pai has none. Calling a missing one threw while the face was being built: a black screen (Terminal ASCII on a Bip Max, Dec 2026).
+// Without an event the reading is refreshed on wake-up and every 30 s with the others.
+const SENSOR_EVENT = { HeartRate: 'onCurrentChange', Pai: null };
+function onSensorChange(cls, sensorVar, fn) {
+  const ev = cls in SENSOR_EVENT ? SENSOR_EVENT[cls] : 'onChange';
+  return ev ? [`  ${sensorVar}.${ev}(${fn})`] : [];
+}
 function readerFor(el, ctx) {
   if (!el.dataType) return null;
   const dt = dataType(el.dataType);
@@ -814,7 +822,7 @@ function readerFor(el, ctx) {
     `  const ${updName} = () => {`,
     body,
     '  }',
-    `  ${sensorVar}.onChange(${updName})`,
+    ...onSensorChange(cls, sensorVar, updName),
     `  refreshers.push(${updName})`,
     `  ${updName}()`,
   );
@@ -1165,7 +1173,7 @@ function generateWatchface(project, device = deviceByKey(project.device)) {
     const body = out.splice(bodyStart).join('\n')
       .replace(/ui\.createWidget\(/g, 'mk(')
       .replace(/\bH\.createWidget\(/g, 'mkH(H, ')
-      .replace(/\.(onChange|onPerMinute|onPerSecond)\(([\w$]+)\)/g, '.$1(guard($2, g))');
+      .replace(/\.(onChange|onCurrentChange|onPerMinute|onPerSecond)\(([\w$]+)\)/g, '.$1(guard($2, g))');
     const ind = (t) => t.split('\n').map((l) => (l ? '  ' + l : l)).join('\n');
     out.push('    let gen = 0');
     out.push('    const made = []');

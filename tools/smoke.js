@@ -423,6 +423,28 @@ app.whenReady().then(async () => {
       check('a sensor used by a layer and by custom code is imported once (renamed and * imports stay), valid syntax', !bad.length, bad.join(' | ') || 'ok');
     }
 
+    // ---- rings and bars run with sensors that have ONLY their documented methods (HeartRate has no onChange: black screen) -----------
+    {
+      const cg = require('../core/codegen.js'), D = require('../core/devices.js').deviceByKey('bip-max'), vm = require('vm');
+      const API = { Step: 'getCurrent getTarget onChange', Calorie: 'getCurrent getTarget onChange', Distance: 'getCurrent onChange', Stand: 'getCurrent getTarget onChange', Barometer: 'getAirPressure getAltitude onChange',
+        FatBurning: 'getCurrent getTarget onChange', HeartRate: 'getCurrent getLast getResting onCurrentChange onLastChange onRestingChange', BloodOxygen: 'getCurrent onChange', Stress: 'getCurrent onChange', Pai: 'getToday getTotal getLastWeek', Battery: 'getCurrent onChange' };
+      const types = ['STEP', 'CAL', 'DISTANCE', 'STAND', 'ALTIMETER', 'ALTITUDE', 'FAT_BURNING', 'HEART', 'SPO2', 'STRESS', 'PAI_DAILY', 'PAI_WEEKLY', 'BATTERY'];
+      const bad = [];
+      for (const kind of ['BAR', 'ARC_PROGRESS']) for (const dataType of types) {
+        const el = { id: 'ring_1', kind, name: 'Ring', x: 10, y: 10, w: 100, h: 100, radius: 40, startAngle: 0, endAngle: 360, lineWidth: 6, length: 100, show: 'normal', visible: true, alpha: 255, color: '#ffffff', bgColor: '#000000', dataType };
+        const code = cg.generateWatchface({ name: 'S', device: 'bip-max', elements: [el], images: [] }, D).code;
+        const heard = [];
+        const sensors = Object.fromEntries(Object.entries(API).map(([cls, ms]) => [cls, class { constructor() { for (const m of ms.split(' ')) this[m] = m.startsWith('on') ? () => { heard.push(cls); } : () => 50; } }]));
+        const names = new Proxy({}, { get: (t, k) => k }), widget = { setProperty: () => {}, addEventListener: () => {} };
+        let made = 0, err = '';
+        const ctx = { __S: sensors, ui: { widget: names, prop: names, event: names, align: names, show_level: { ONLY_NORMAL: 1, ONLY_AOD: 2, ALL: 3 }, createWidget: () => { made++; return widget; } }, px: (n) => n, console: { log: () => {} },
+          setInterval: () => 1, clearInterval: () => {}, setTimeout: () => 1, clearTimeout: () => {}, WatchFace: (o) => o.build() };
+        try { vm.runInNewContext(code.replace(/^import ui from.*$/gm, '').replace(/^import (\{[^}]*\}) from '@zos\/sensor'.*$/gm, 'const $1 = __S;'), ctx); } catch (e) { err = String(e); }
+        if (err || !made || (!/^PAI/.test(dataType) && !heard.length)) bad.push(`${kind} ${dataType}: ${err || (made ? 'no change event' : 'nothing drawn')}`);
+      }
+      check('rings and bars of every reading run with the documented sensor methods only, and follow the sensor', !bad.length, bad.join(' | ') || `${types.length} readings × bar and ring`);
+    }
+
     // ---- LAYOUT: code reads where its layers are, in the export and in Run code, before and after Change device -------
     const lay = await run(`
       const keep = snapshot(), dev0 = project.device;
