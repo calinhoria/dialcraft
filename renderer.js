@@ -8159,6 +8159,16 @@ function codeRunImports(src) {
     return line;
   }).join('\n');
 }
+// LAYOUT.<handle> for the code, the same table the export writes (core/codegen.js codeLayout)
+function codeLayout() {
+  const n = (v) => Math.round(+v || 0), out = { screen: { w: dev().w, h: dev().h } };
+  for (const e of elements()) {
+    if (!/^[A-Za-z_$][\w$]*$/.test(e.handle || '') || ['W', 'F'].includes(e.handle)) continue;
+    const m = imgMeta(e.src || (e.images || []).find(Boolean) || (e.frames || []).find(Boolean)) || {};
+    out[e.handle] = { x: n(e.x), y: n(e.y), w: n(e.w) || n(m.width), h: n(e.h) || n(m.height), imgW: n(m.width), imgH: n(m.height) };
+  }
+  return out;
+}
 function startCodeRun() {
   if (!project || codeRun) return;
   const before = project.userCodeBefore || '', code = project.userCode || '';
@@ -8169,7 +8179,7 @@ function startCodeRun() {
   const report = (where, e) => { status(`Code (${where}): ${e && e.message ? e.message : e}`, true); try { console.error('[code]', where, e); } catch (x) { /* no console */ } };
   const guard = (f, where) => (...a) => { if (codeRun !== run) return; try { return f(...a); } catch (e) { report(where, e); } };
   const names = (obj) => new Proxy(obj, { get: (t, k) => (k in t ? t[k] : String(k)) });
-  const W = {}, F = {};
+  const W = {}, F = {}, LAYOUT = codeLayout();
   // a preview-only still of what the code draws would sit under the real thing: hide it while the code runs
   for (const e of elements()) if (e.previewOnly) codeRunSet(e, 'visible', false);
   for (const e of elements()) {
@@ -8223,8 +8233,8 @@ function startCodeRun() {
   try {
     // wrapped in its own function: the code may declare any name (e.g. its own `timer`) without clashing with the stand-ins passed in
     const body = '(function () {\n' + codeRunImports(project.userImports) + '\n' + (before.trim() ? before + '\n;__dcMain();\n' : '') + code + '\n})()';
-    const fn = new Function('ui', 'px', 'pxv', 'A', 'W', 'F', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout', '__mod', 'timer', 'hmUI', 'console', '__dcMain', body);
-    fn(ui, px, pxv, A, W, F, timers.setInterval, timers.setTimeout, timers.clearInterval, timers.clearTimeout, codeRunModule, undefined, undefined, codeConsole, () => { run.phase = 'main'; });
+    const fn = new Function('ui', 'px', 'pxv', 'A', 'W', 'F', 'LAYOUT', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout', '__mod', 'timer', 'hmUI', 'console', '__dcMain', body);
+    fn(ui, px, pxv, A, W, F, LAYOUT, timers.setInterval, timers.setTimeout, timers.clearInterval, timers.clearTimeout, codeRunModule, undefined, undefined, codeConsole, () => { run.phase = 'main'; });
   } catch (e) { report('start', e); }
   syncRunButton();
   status('Code is running in the preview. Stop it to get your layers back as they were.');
@@ -8503,7 +8513,7 @@ function convertElement(e, from, to, F, pad) {
     const names = convertPictures(e) || [], m = imgMeta(names[0]), edge = screenEdges(box, from);
     if (m && hadW && edge.r) e.w = Math.max(e.w, Math.min(to.w - e.x, F.len(m.width)));
     if (m && hadH && edge.b) e.h = Math.max(e.h, Math.min(to.h - e.y, F.len(m.height)));
-  } else if (e.kind === 'FILL_RECT' || e.kind === 'STROKE_RECT' || e.kind === 'TAP') {
+  } else if (e.kind === 'FILL_RECT' || e.kind === 'STROKE_RECT' || e.kind === 'TAP' || e.kind === 'CANVAS') {
     const edge = screenEdges(box, from);
     const r = Math.max(e.x + e.w, edge.r ? to.w : -Infinity), b = Math.max(e.y + e.h, edge.b ? to.h : -Infinity);
     if (edge.l) e.x = Math.min(e.x, 0);
@@ -8541,8 +8551,9 @@ async function convertProject(target, name) {
     await loadAllImages();
     notes.push(`Layout and pictures scaled ×${F.k.toFixed(3)}; Save asks for a new folder, so the original stays as it is.`);
     if (missed) notes.push(`${missed} picture(s) could not be read and kept their size.`);
-    if ((project.userCode || '').trim() || (project.userCodeBefore || '').trim()) {
-      notes.push(`This face has its own code: numbers written in it (positions, sizes) are still for ${from.w}×${from.h} — adjust them.`);
+    const own = `${project.userCodeBefore || ''}\n${project.userCode || ''}`;
+    if (own.trim() && !/\bLAYOUT\b/.test(own)) {
+      notes.push(`This face has its own code: numbers written in it (positions, sizes) are still for ${from.w}×${from.h} — adjust them, or read them from LAYOUT.<handle> so they follow the layers.`);
     }
   }
   project.device = target;

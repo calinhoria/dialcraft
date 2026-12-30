@@ -71,7 +71,7 @@ Other scripts:
   scales the whole face to the new screen as one picture: every position, size, font size and image (digits, hands, backgrounds, animation frames) by the same
   factor, centred, so nothing is stretched and every layer stays on its place in the artwork. What ran to the screen edge still does (a background grows by the few
   px that are left when the proportions differ). Images are resampled, so the next **Save** asks for a new folder and the original project stays untouched. Numbers
-  written inside your own code are not changed.
+  written inside your own code are not changed; read them from `LAYOUT` and they follow.
 - **Layers** — a view filter (**All / Normal / AOD / Edit**) dims the layers the chosen state does
   not draw and makes them unselectable; Normal is the default. Top-to-bottom paint order. Drag a row from anywhere to restack it
   (above or below groups too), drag a group by its header to move it as one unit,
@@ -843,6 +843,8 @@ designer cannot express: a game that plays itself, a fill animation, a custom ti
 Code of your own…** (or set `userImports` / `userCode` in a face-cli recipe):
 
 - **Imports** (`userImports`) — lines placed with the other `import`s at the top of `watchface/<target>/index.js`.
+  Sensors your code reads from `@zos/sensor` (`Step`, `HeartRate`, `Calorie`, `Sleep` …) get their permission in `app.json` by themselves; reinstall the
+  face after adding one, the watch only reads permissions when it installs. An import the generated file already has (a layer and your code both reading `Step`) is written once.
 - **Code** (`userCode`) — a block run at the end of `initView()`, after all the generated widgets. `ui`, `px(…)` and
   `A('file.png')` (the image path helper) are in scope. `px()` is replaced at build time, so it only works with a literal
   number (`px(300)`); for a value your code computes use `pxv(n)`, which scales it the same way. Wrap it in `{ … }` to keep its names out of the generated code's way.
@@ -851,6 +853,9 @@ Code of your own…** (or set `userImports` / `userCode` in a face-cli recipe):
   layers here and drive them from code, e.g. `W.beer.setProperty(ui.prop.MORE, { y: pxv(y), src: F.foam[2] })`
   (`MORE` takes `x`, `y`, `src` … on an IMG. On an animation (`IMG_ANIM`) `MORE` is accepted but does not move it; use
   `W.anim.setProperty(ui.prop.Y, pxv(y))`. Both checked on a Bip 6.). `W` and `F` are reserved names.
+- **`LAYOUT`** — where the layers are, so your code needs no fixed positions: `LAYOUT.<handle>` has `x`, `y`, `w`, `h` of the layer and `imgW`, `imgH` of its
+  (first) picture, `LAYOUT.screen` the `w` and `h` of the screen. The values are read from the layers when you export or press Run code, so moving a layer or
+  **Change device** updates them, e.g. `W.icon.setProperty(ui.prop.MORE, { x: pxv(LAYOUT.icon.x), y: pxv(LAYOUT.icon.y), src: F.icon[3] })`.
 - **Preview only** (Layer panel, `previewOnly`) — the layer is drawn in the editor and in the preview pictures but is left
   out of the export. Use it to show what the code will draw (a still of the game).
 

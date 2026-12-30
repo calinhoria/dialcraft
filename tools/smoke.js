@@ -388,6 +388,62 @@ app.whenReady().then(async () => {
     check('Change device scales pictures and layout by one factor, keeps each layer in place and backgrounds edge to edge',
       conv.back && conv.out.every((o) => o.scaled && o.placed && (o.covers || o.target === 'band-7' || o === conv.out[4])), JSON.stringify(conv.out));
 
+    // ---- sensors read by a face's own code get their permission in app.json ---------------------------------------------
+    {
+      const cg = require('../core/codegen.js'), D = require('../core/devices.js').deviceByKey('bip-max');
+      const perms = (userImports, userCode, userCodeBefore) => JSON.parse(cg.generateAppJson({ name: 'S', device: 'bip-max', elements: [], images: [], userImports, userCode, userCodeBefore }, D)).permissions.join(' ');
+      const got = [
+        perms("import { Time, Step, HeartRate as HR } from '@zos/sensor'", 'const a = new Step(), b = new HR(), t = new Time()'),
+        perms("import * as sn from '@zos/sensor'", '', 'const a = new sn.BloodOxygen()'),
+        perms("import {\n  Calorie,\n  Sleep\n} from '@zos/sensor'", 'const c = new Calorie() // new Sleep()'),
+        perms("import { Step } from './mine'", 'new Step()'),
+        perms("import { Accelerometer } from '@zos/sensor'", 'new Accelerometer()'),
+        perms('', 'const Step = 3'),
+      ];
+      const want = ['data:user.hd.step data:user.hd.heart_rate', 'data:user.hd.spo2', 'data:user.hd.calorie', '', 'device:os.accelerometer', ''];
+      check('sensors used by custom code get their permission (renamed and * imports too; not for comments, unused or unrelated names)', JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
+    }
+
+    // ---- a sensor used by a layer and by the face's own code is imported once ------------------------------------------
+    {
+      const cg = require('../core/codegen.js'), D = require('../core/devices.js').deviceByKey('bip-max');
+      const bar = (dataType) => ({ id: 'bar_' + dataType, kind: 'BAR', name: 'Bar ' + dataType, x: 0, y: 0, w: 50, h: 5, show: 'normal', visible: true, alpha: 255, color: '#ffffff', bgColor: '#000000', dataType });
+      const gen = (userImports, userCode) => cg.generateWatchface({ name: 'S', device: 'bip-max', elements: [bar('STEP'), bar('HEART')], images: [], userImports, userCode }, D).code;
+      const lines = (code) => code.split('\n').filter((l) => /^import .*sensor'/.test(l.trim())).join(' ; ');
+      const checkSyntax = (code) => {
+        const mjs = path.join(os.tmpdir(), `dc-dup-import-${process.pid}.mjs`); fs.writeFileSync(mjs, code);
+        try { execFileSync('node', ['--check', mjs], { stdio: 'pipe' }); return true; } catch (e) { return false; } finally { fs.unlinkSync(mjs); }
+      };
+      const cases = [
+        [gen("import { Step } from '@zos/sensor'", 'new Step()'), "import { HeartRate, Step } from '@zos/sensor'"],
+        [gen("import {\n  Time,\n  Step,\n  HeartRate as HR\n} from '@zos/sensor'\nimport ui from '@zos/ui'", 'new Step(); new HR(); new Time()'), "import { HeartRate, Step } from '@zos/sensor' ; import { Time, HeartRate as HR } from '@zos/sensor'"],
+        [gen("import { Step as S2 } from '@zos/sensor'\nimport * as sn from '@zos/sensor'", 'new S2(); new sn.Step()'), "import { HeartRate, Step } from '@zos/sensor' ; import { Step as S2 } from '@zos/sensor' ; import * as sn from '@zos/sensor'"],
+      ];
+      const bad = cases.map(([code, want]) => (lines(code) !== want ? lines(code) : checkSyntax(code) ? '' : 'syntax')).filter(Boolean);
+      check('a sensor used by a layer and by custom code is imported once (renamed and * imports stay), valid syntax', !bad.length, bad.join(' | ') || 'ok');
+    }
+
+    // ---- LAYOUT: code reads where its layers are, in the export and in Run code, before and after Change device -------
+    const lay = await run(`
+      const keep = snapshot(), dev0 = project.device;
+      const small = document.createElement('canvas'); small.width = 100; small.height = 60;
+      addProjectImage('lay_small.png', small); await loadAllImages();
+      const pic = newElement('IMG', { src: 'lay_small.png', x: 50, y: 70, handle: 'laypic' });
+      elements().push(pic);
+      const plain = (await API.generateCode({ project })).code.includes('const LAYOUT');
+      project.userCode = 'W.laypic.setProperty(ui.prop.MORE, { x: pxv(LAYOUT.laypic.x), y: pxv(LAYOUT.laypic.y), w: pxv(LAYOUT.screen.w) })';
+      const out = [];
+      for (const target of [dev0, 'bip-max', 'bip-6']) {
+        await convertProject(target, project.name);
+        const m = /const LAYOUT = (.*)/.exec((await API.generateCode({ project })).code), L = m ? JSON.parse(m[1]) : {}, b = elBox(pic);
+        startCodeRun(); const ran = pic.x === b.x && pic.y === b.y && pic.w === dev().w; stopCodeRun();
+        out.push({ target, ran, exported: !!m && L.laypic.x === b.x && L.laypic.y === b.y && L.laypic.w === b.w && L.laypic.imgW === imgMeta('lay_small.png').width && L.screen.w === dev().w });
+      }
+      restoreHistory(keep); await loadAllImages();
+      return { plain, out };`);
+    check('LAYOUT gives code the layers\' places, in the export and in Run code, and follows Change device; absent when unused',
+      !lay.plain && lay.out.every((o) => o.ran && o.exported), JSON.stringify(lay));
+
     const lint = await run(`const items = lintProject(); return { errors: items.filter(i => i.level === 'error').length, warnings: items.filter(i => i.level === 'warn').length, info: items.filter(i => i.level === 'info').length, msgs: items.map(i => i.level + ': ' + i.message) };`);
     check('project check runs', lint.errors + lint.warnings + lint.info >= 0, `${lint.errors} errors, ${lint.warnings} warnings, ${lint.info} notes${lint.msgs.length ? '\n    ' + lint.msgs.join('\n    ') : ''}`);
 

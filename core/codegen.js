@@ -46,6 +46,70 @@ function asset(el, key) {
   return name ? A(name) : null;
 }
 function validHandle(h) { return typeof h === 'string' && /^[A-Za-z_$][\w$]*$/.test(h) && !['W', 'F'].includes(h); }
+// LAYOUT, for code of your own: where each layer with a code handle sits and how big it is on THIS device, so the code needs no fixed numbers and
+// "Change device" keeps it right. x, y, w, h (a picture layer without a size: its picture's), imgW, imgH (its first picture); LAYOUT.screen = the
+// screen. Plain design px: scale them with pxv() like any computed number. The editor's Run code builds the same table (renderer.js codeLayout).
+function codeLayout(project, device) {
+  const size = new Map((project.images || []).map((i) => [i.name, i]));
+  const out = { screen: { w: device.w, h: device.h } };
+  for (const e of project.elements || []) {
+    if (!validHandle(e.handle)) continue;
+    const m = size.get(e.src || (e.images || []).find(Boolean) || (e.frames || []).find(Boolean)) || {};
+    out[e.handle] = { x: num(e.x), y: num(e.y), w: num(e.w) || num(m.width), h: num(e.h) || num(m.height), imgW: num(m.width), imgH: num(m.height) };
+  }
+  return out;
+}
+// The access codes of the @zos/sensor classes (docs.zepp.com, the "permission code" of each class page). Without its code in app.json the watch
+// answers "permission denied" to `new X()`. Classes that are not here (Time, Battery, Weather, Screen, Wear, Vibrator) need none.
+const SENSOR_PERM = {
+  Step: 'data:user.hd.step', Calorie: 'data:user.hd.calorie', HeartRate: 'data:user.hd.heart_rate', Stand: 'data:user.hd.stand', FatBurning: 'data:user.hd.fat_burning',
+  Pai: 'data:user.hd.pai', Sleep: 'data:user.hd.sleep', Stress: 'data:user.hd.stress', BloodOxygen: 'data:user.hd.spo2', Distance: 'data:user.hd.distance',
+  BodyTemperature: 'data:user.hd.body_temp', Workout: 'data:user.hd.workout', Accelerometer: 'device:os.accelerometer', Gyroscope: 'device:os.gyroscope',
+  Compass: 'device:os.compass', Barometer: 'device:os.barometer', Geolocation: 'device:os.geolocation',
+};
+// The sensor classes a face's own code uses: imported from '@zos/sensor' (also renamed with `as`, or through `import * as ns`) and named in the code.
+function codeSensors(project) {
+  const plain = (s) => String(s || '').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+  const imports = plain(project.userImports), code = `${plain(project.userCodeBefore)}\n${plain(project.userCode)}`, found = [];
+  const word = (name) => new RegExp(`(^|[^\\w$.])${name.replace(/\$/g, '\\$')}(?![\\w$])`).test(code);
+  for (const m of imports.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@zos\/sensor['"]/g)) {
+    for (const part of m[1].split(',')) {
+      const [cls, local] = part.trim().split(/\s+as\s+/);
+      if (cls && word(local || cls)) found.push(cls);
+    }
+  }
+  for (const m of imports.matchAll(/import\s*\*\s*as\s+([\w$]+)\s+from\s*['"]@zos\/sensor['"]/g)) {
+    for (const cls of Object.keys(SENSOR_PERM)) if (word(`${m[1]}.${cls}`.replace('.', '\\.'))) found.push(cls);
+  }
+  return found;
+}
+// The face's own imports without the names the generated file already imports from the same place (a layer and the code both reading Step gave
+// "Identifier 'Step' has already been declared" and the build stopped). Only exact doubles go; every other import stays as it was written.
+const IMPORT_RE = /^([ \t]*)import\s+([^'";]+?)\s*from\s*(['"])([^'"]+)\3[ \t]*(;?)/gm;
+function importNames(clause) {
+  const braces = /\{([^}]*)\}/.exec(clause), star = /\*\s*as\s+([\w$]+)/.exec(clause), def = /^([\w$]+)\s*(?:,|$)/.exec(clause.trim());
+  const named = braces ? braces[1].split(',').map((s) => s.trim()).filter(Boolean).map((text) => { const [name, local] = text.split(/\s+as\s+/); return { text, name, local: local || name }; }) : [];
+  return { def: def && def[1], star: star && star[1], named, plain: !/\/[/*]/.test(clause) };
+}
+function withoutDoubleImports(userImports, generated) {
+  const have = new Set();
+  for (const m of generated.matchAll(IMPORT_RE)) {
+    const n = importNames(m[2]);
+    if (n.def) have.add(`${m[4]}|default|${n.def}`);
+    if (n.star) have.add(`${m[4]}|*|${n.star}`);
+    for (const x of n.named) have.add(`${m[4]}|${x.name}|${x.local}`);
+  }
+  return userImports.replace(IMPORT_RE, (all, pad, clause, q, mod, end) => {
+    const n = importNames(clause);
+    if (!n.plain) return all;                                    // a comment inside the braces: leave the line alone
+    const def = n.def && !have.has(`${mod}|default|${n.def}`) ? n.def : '', star = n.star && !have.has(`${mod}|*|${n.star}`) ? n.star : '';
+    const named = n.named.filter((x) => !have.has(`${mod}|${x.name}|${x.local}`));
+    if (def === (n.def || '') && star === (n.star || '') && named.length === n.named.length) return all;
+    const parts = [def, star && `* as ${star}`, named.length && `{ ${named.map((x) => x.text).join(', ')} }`].filter(Boolean);
+    return parts.length ? `${pad}import ${parts.join(', ')} from ${q}${mod}${q}${end}` : '';
+  }).trim();
+}
+const usesLayout = (code) => /\bLAYOUT\b/.test(code) && !/\b(?:const|let|var|function|class)\s+LAYOUT\b/.test(code);
 function arrName(el) { return `img_${ident(el.name)}_${el.id.slice(-4)}`; }
 
 // ---- translations ----
@@ -834,8 +898,6 @@ function generateWatchface(project, device = deviceByKey(project.device)) {
     out.push(`import { ${[...ctx.sensors].sort().join(', ')} } from '@zos/sensor'`);
   }
   if (hasSunWhen) out.push("import * as zosSensors from '@zos/sensor'   // Weather is read from here: a watch without it gives undefined, it never stops the face loading");
-  // code of your own (a game, a custom sensor): project.userImports sits with the imports, project.userCode runs at the end of initView
-  if (typeof project.userImports === 'string' && project.userImports.trim()) out.push(project.userImports.trim());
   // the import line comes before the widgets, so the system apps the tap zones use are collected here
   for (const e of els) {
     if (e.kind === 'TAP' && e.show !== 'aod' && ctx.api >= 3) {
@@ -843,9 +905,13 @@ function generateWatchface(project, device = deviceByKey(project.device)) {
       if (e.longAction === 'sysapp' && /^SYSTEM_APP_\w+$/.test(e.longSysApp || '')) (ctx.routerApps = ctx.routerApps || new Set()).add(e.longSysApp);
     }
   }
-  if (ctx.routerApps && ctx.routerApps.size) {
-    out.push(`import { launchApp, ${[...ctx.routerApps].sort().join(', ')} } from '@zos/router'`);
+  const routerImport = ctx.routerApps && ctx.routerApps.size ? `import { launchApp, ${[...ctx.routerApps].sort().join(', ')} } from '@zos/router'` : '';
+  // code of your own (a game, a custom sensor): project.userImports sits with the imports, project.userCode runs at the end of initView
+  if (typeof project.userImports === 'string' && project.userImports.trim()) {
+    const own = withoutDoubleImports(project.userImports.trim(), [...out, routerImport].join('\n'));
+    if (own) out.push(own);
   }
+  if (routerImport) out.push(routerImport);
   out.push('');
   if (themed) {
     out.push(`// colour themes: ${th.list.map((t) => t.name).join(', ')} (pictures with a recoloured copy are listed in THEMED)`);
@@ -900,6 +966,10 @@ function generateWatchface(project, device = deviceByKey(project.device)) {
   if (hasBefore || hasUser) {
     out.push('    // px() only takes a literal number (the build replaces it, there is no px at run time); pxv() scales a computed one');
     out.push('    const pxv = (n) => Math.round(n * px(1000) / 1000)');
+    if (usesLayout(`${project.userCodeBefore || ''}\n${project.userCode || ''}`)) {
+      out.push('    // LAYOUT.<handle>: position and size of the layers with a code handle, LAYOUT.screen: the screen (design px, use with pxv)');
+      out.push(`    const LAYOUT = ${JSON.stringify(codeLayout(project, device))}`);
+    }
   }
   if (hasBefore) {
     out.push('    // ---- user code, before the layers (project.userCodeBefore): what it creates sits under every layer ----');
@@ -1175,7 +1245,6 @@ function generateAppJson(project, device, opts = {}) {
       if ((project.elements || []).some((e) => e.visible !== false && (e.kind === 'PAI_CHART' || /^PAI_/.test(e.dataType || '')))) p.push('data:user.hd.pai');
       // the sensor readers behind ARC_PROGRESS / BAR rings (Step, Calorie, Stand, FatBurning, HeartRate) throw "permission denied" on the watch without
       // their codes (documented on docs.zepp.com, checked for each class page); a layer in a complication choice counts too
-      const SENSOR_PERM = { Step: 'data:user.hd.step', Calorie: 'data:user.hd.calorie', Stand: 'data:user.hd.stand', FatBurning: 'data:user.hd.fat_burning', HeartRate: 'data:user.hd.heart_rate' };
       for (const e of project.elements || []) {
         if (e.visible === false || (e.kind !== 'ARC_PROGRESS' && e.kind !== 'BAR')) continue;
         const dt = dataType(e.dataType), perm = dt && dt.reader && SENSOR_PERM[dt.reader.cls];
@@ -1183,6 +1252,8 @@ function generateAppJson(project, device, opts = {}) {
       }
       if (/\bAccelerometer\b/.test(code)) p.push('device:os.accelerometer');
       if (/\bGyroscope\b/.test(code)) p.push('device:os.gyroscope');
+      // the sensors the face's own code reads (Terminal ASCII showed 0 steps on a Bip Max without these)
+      for (const cls of codeSensors(project)) if (SENSOR_PERM[cls] && !p.includes(SENSOR_PERM[cls])) p.push(SENSOR_PERM[cls]);
       return p;
     })(),
     runtime: { apiVersion: apiVersionFor(device.api), type: 0 },
