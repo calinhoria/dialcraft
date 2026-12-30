@@ -67,8 +67,11 @@ Other scripts:
 
 - **Watchface** — name, description, App id, device, glyph font, **Colours → Colour themes…**,
   **Fonts → Font library & glyphs…** and **Build tools** (Node / npx / Zeus status, *Install Zeus*).
-  The panel starts collapsed (its summary line and a **Close** button stay visible). Clicking **Device** retargets the project and scales the
-  layout.
+  The panel starts collapsed (its summary line and a **Close** button stay visible). Clicking **Device** retargets the project and
+  scales the whole face to the new screen as one picture: every position, size, font size and image (digits, hands, backgrounds, animation frames) by the same
+  factor, centred, so nothing is stretched and every layer stays on its place in the artwork. What ran to the screen edge still does (a background grows by the few
+  px that are left when the proportions differ). Images are resampled, so the next **Save** asks for a new folder and the original project stays untouched. Numbers
+  written inside your own code are not changed.
 - **Layers** — a view filter (**All / Normal / AOD / Edit**) dims the layers the chosen state does
   not draw and makes them unselectable; Normal is the default. Top-to-bottom paint order. Drag a row from anywhere to restack it
   (above or below groups too), drag a group by its header to move it as one unit,

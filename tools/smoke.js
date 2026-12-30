@@ -342,7 +342,7 @@ app.whenReady().then(async () => {
       const clickSteps = past.length - steps0;
       const dev0 = project.device;
       const other = DEVICES.find((d) => d.target !== dev0 && d.w !== dev().w);
-      convertProject(other.target, project.name);
+      await convertProject(other.target, project.name);
       const converted = project.device;
       undo();
       const back = project.device;
@@ -355,6 +355,38 @@ app.whenReady().then(async () => {
     check('a click that moves nothing adds no undo step; undoing Change device restores the device; typing a name keeps focus',
       undoFix.clickSteps === 0 && undoFix.converted !== undoFix.dev0 && undoFix.back === undoFix.dev0 && undoFix.focusKept,
       JSON.stringify(undoFix));
+
+    // ---- Change device scales the pictures with the layout, both ways -------
+    const conv = await run(`
+      const keep = snapshot(), W0 = dev().w, H0 = dev().h, dev0 = project.device;
+      const full = document.createElement('canvas'); full.width = W0; full.height = H0;
+      const fc = full.getContext('2d'); fc.fillStyle = '#336699'; fc.fillRect(0, 0, W0, H0);
+      addProjectImage('conv_bg.png', full);
+      const small = document.createElement('canvas'); small.width = 100; small.height = 60;
+      addProjectImage('conv_small.png', small);
+      await loadAllImages();
+      const bg = newElement('IMG', { src: 'conv_bg.png', w: W0, h: H0 });
+      const pic = newElement('IMG', { src: 'conv_small.png', x: 50, y: 70 });
+      const digits = elements().find((x) => x.kind === 'IMG_TIME');
+      elements().push(bg, pic);
+      const cell0 = setCell(digits), size0 = glyphStyle(digits).size;
+      const out = [];
+      for (const target of ['bip-6', 'bip-max', 'bip-6', 'band-7', dev0]) {
+        const D0 = dev(); const c0 = elBox(pic), im0 = imgMeta('conv_small.png').width;
+        await convertProject(target, project.name);
+        const D = dev(), k = Math.min(D.w / D0.w, D.h / D0.h), p = elBox(pic), b = elBox(bg), m = imgMeta('conv_bg.png');
+        const im = imgCache.get('conv_bg.png');
+        const cx = (c0.x + c0.w / 2 - D0.w / 2) * k + D.w / 2, cy = (c0.y + c0.h / 2 - D0.h / 2) * k + D.h / 2;
+        const px = document.createElement('canvas'); px.width = m.width; px.height = m.height;
+        const pc = px.getContext('2d'); pc.drawImage(im, 0, 0);
+        const alpha = [[0, 0], [m.width - 1, m.height - 1]].map(([x, y]) => pc.getImageData(x, y, 1, 1).data[3]);
+        out.push({ target, scaled: Math.abs(imgMeta('conv_small.png').width - im0 * k) <= 1, placed: Math.abs(p.x + p.w / 2 - cx) <= 1.5 && Math.abs(p.y + p.h / 2 - cy) <= 1.5,
+          covers: b.x <= 0 && b.y <= 0 && b.x + b.w >= D.w && b.y + b.h >= D.h && im.width === m.width && alpha.every((a) => a === 255) });
+      }
+      restoreHistory(keep); await loadAllImages();
+      return { out, back: project.device === dev0 && setCell(digits).w > 0, size0, cell0 };`);
+    check('Change device scales pictures and layout by one factor, keeps each layer in place and backgrounds edge to edge',
+      conv.back && conv.out.every((o) => o.scaled && o.placed && (o.covers || o.target === 'band-7' || o === conv.out[4])), JSON.stringify(conv.out));
 
     const lint = await run(`const items = lintProject(); return { errors: items.filter(i => i.level === 'error').length, warnings: items.filter(i => i.level === 'warn').length, info: items.filter(i => i.level === 'info').length, msgs: items.map(i => i.level + ': ' + i.message) };`);
     check('project check runs', lint.errors + lint.warnings + lint.info >= 0, `${lint.errors} errors, ${lint.warnings} warnings, ${lint.info} notes${lint.msgs.length ? '\n    ' + lint.msgs.join('\n    ') : ''}`);

@@ -190,8 +190,8 @@ function undoToast(message) {
 }
 function restoreHistory(json) {
   const p = JSON.parse(json);
-  // the device goes with the layout: "Change device" rescales every layer
-  if (p.device) project.device = p.device;
+  // the device goes with the layout: "Change device" rescales every layer and picture, and detaches the project from its folder
+  if (p.device && p.device !== project.device) { project.device = p.device; project.savePath = p.savePath || null; }
   project.elements = p.elements;
   project.groups = p.groups || {};
   project.name = p.name; project.description = p.description;
@@ -200,7 +200,7 @@ function restoreHistory(json) {
   project.language = p.language || project.language;
   project.i18n = p.i18n || { languages: [], names: {}, strings: {}, meta: {} };
   project.images = p.images || project.images;
-  loadAllImages();
+  loadAllImages().then(() => { if (project) render(); });
   if (selectedId && !elementById(selectedId)) selectedId = null;
   multiSel = new Set([...multiSel].filter((id) => elementById(id)));
   setDirty(true);
@@ -8349,7 +8349,7 @@ $('newFaceCreate').onclick = async () => {
   const name = $('newFaceName').value.trim() || 'My watchface';
   const target = $('newFaceDevice').value;
   $('newFaceModal').hidden = true;
-  if (newFaceMode === 'convert') { convertProject(target, name); return; }
+  if (newFaceMode === 'convert') { await convertProject(target, name); return; }
   const template = $('newFaceTemplate').value;
   await createProject(name, target, template);
 };
@@ -8375,32 +8375,179 @@ async function createProject(name, target, template) {
   status(`New watchface “${name}” on ${dev().name}.`);
   refreshPanels(); render(); scheduleCode();
 }
-function convertProject(target, name) {
+// ---- Change device ----
+// The face is scaled as ONE picture: a single factor for every position, size and image, centred on the new screen. That keeps each layer where it sits on the
+// artwork (digits inside a painted display, hands on their dial) and circles round, even when the two screens have slightly different proportions
+// (390×450 → 432×514 is 1.108 across, 1.142 down). The few px this leaves free on two sides are filled by growing whatever ran to the edge of the old screen.
+const CONVERT_LEN = {                                   // lengths: scaled, never moved
+  '*': ['w', 'h', 'aidPad', 'boxPad', 'boxRadius'],
+  IMG: ['posX', 'posY', 'centerX', 'centerY'],          // posX/Y and the pivot are counted inside the picture
+  IMG_LEVEL: ['posX', 'posY'], IMG_CLICK: ['posX', 'posY'],
+  IMG_POINTER: ['x', 'y'],                              // the pivot inside the pointer picture
+  DATE_POINTER: ['posX', 'posY'],
+  TIME_POINTER: ['hourPivotX', 'hourPivotY', 'minutePivotX', 'minutePivotY', 'secondPivotX', 'secondPivotY'],
+  TEXT: ['size', 'lineSpace', 'charSpace', 'outlineWidth'],
+  TAP: ['radius', 'textSize'], BAR: ['length', 'lineWidth'], PAI_CHART: ['labelSize'],
+  EDIT_SLOT: ['tipsX', 'tipsY', 'tipsWidth', 'tipsMargin', 'tipsFontSize'],
+  FILL_RECT: ['radius'], STROKE_RECT: ['radius', 'lineWidth'], CIRCLE: ['radius'],
+  ARC: ['radius', 'lineWidth'], ARC_PROGRESS: ['radius', 'lineWidth'],
+};
+const CONVERT_POS = {                                   // points on the screen: [x field, y field]
+  '*': [['x', 'y']],
+  IMG_POINTER: [['centerX', 'centerY']],
+  TIME_POINTER: [['x', 'y'], ['centerX', 'centerY']],
+  DATE_POINTER: [['x', 'y'], ['centerX', 'centerY'], ['scaleX', 'scaleY'], ['coverX', 'coverY']],
+  CIRCLE: [['x', 'y'], ['centerX', 'centerY']], ARC_PROGRESS: [['x', 'y'], ['centerX', 'centerY']],
+  IMG_TIME: [['x', 'y'], ['amX', 'amY'], ['pmX', 'pmY']],
+};
+const CONVERT_GLYPH = ['size', 'outlineWidth', 'borderWidth', 'shadowX', 'shadowY', 'shadowBlur'];
+function fitDevice(from, to) {
+  const k = Math.min(to.w / from.w, to.h / from.h);
+  const ox = (to.w - from.w * k) / 2, oy = (to.h - from.h * k) / 2;
+  return {
+    k, ox, oy,
+    px: (v) => Math.round(+v * k + ox), py: (v) => Math.round(+v * k + oy),
+    // a length that was there never disappears (a 1-px line stays 1 px)
+    len: (v) => { const n = Math.round(+v * k); return n === 0 && +v ? Math.sign(+v) : n; },
+  };
+}
+// the four screen edges a box ran up to, only counting an edge when the box spans the whole screen along it (a background, a strip, a footer)
+function screenEdges(b, D) {
+  const l = b.x <= 1, t = b.y <= 1, r = b.x + b.w >= D.w - 1, bt = b.y + b.h >= D.h - 1;
+  return { l: l && t && bt, r: r && t && bt, t: t && l && r, b: bt && l && r };
+}
+// a picture resampled to w×h, with its outermost pixels carried on for `pad` px on each side (mirrored artwork would repeat a logo near the edge)
+function resampleImage(im, w, h, pad) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const c = cv.getContext('2d');
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  c.drawImage(im, 0, 0, w, h);
+  if (!pad || !(pad.l || pad.r || pad.t || pad.b)) return cv;
+  const out = document.createElement('canvas');
+  out.width = w + pad.l + pad.r; out.height = h + pad.t + pad.b;
+  const o = out.getContext('2d');
+  // [from, length, to, length] for the near strip, the picture and the far strip
+  const cols = [[0, 1, 0, pad.l], [0, w, pad.l, w], [w - 1, 1, pad.l + w, pad.r]];
+  const rows = [[0, 1, 0, pad.t], [0, h, pad.t, h], [h - 1, 1, pad.t + h, pad.b]];
+  o.imageSmoothingEnabled = false;
+  for (const [sx, sw, x, dw] of cols) for (const [sy, sh, y, dh] of rows) if (dw && dh) o.drawImage(cv, sx, sy, sw, sh, x, y, dw, dh);
+  return out;
+}
+function convertPictures(e) {
+  if (e.kind === 'IMG') return [...new Set([e.src, ...(e.images || [])].filter(Boolean))];
+  if (e.kind === 'IMG_ANIM') return (e.frames || []).filter(Boolean);
+  if (e.kind === 'IMG_LEVEL') return (e.images || []).filter(Boolean);
+  return null;
+}
+// Which edge-to-edge picture layers grow, and by how much: Map(layer → pad). A wide gap (square → band) stays empty: that much smeared artwork would show.
+function planEdgePads(from, to, F) {
+  const plan = new Map(), byName = new Map();
+  for (const e of elements()) {
+    const names = convertPictures(e);
+    if (!names || !names.length || +e.angle || +e.posX || +e.posY || e.solarDial?.role === 'marker') continue;
+    const m = imgMeta(names[0]);
+    if (!m || names.some((n) => { const q = imgMeta(n); return !q || q.width !== m.width || q.height !== m.height; })) continue;
+    const b = elBox(e);
+    const edge = screenEdges({ x: b.x, y: b.y, w: Math.min(b.w, m.width), h: Math.min(b.h, m.height) }, from);
+    const x = F.px(b.x), y = F.py(b.y), w = F.len(m.width), h = F.len(m.height);
+    const side = (on, gap, full) => (on && gap > 0 && gap <= full * 0.1 ? gap : 0);
+    const pad = { l: side(edge.l, x, to.w), t: side(edge.t, y, to.h), r: side(edge.r, to.w - x - w, to.w), b: side(edge.b, to.h - y - h, to.h) };
+    if (pad.l || pad.r || pad.t || pad.b) { plan.set(e, pad); for (const n of names) byName.set(n, pad); }
+  }
+  // a picture drawn elsewhere too, without the same growth, keeps its plain size everywhere
+  const same = (a, b) => a && b && ['l', 'r', 't', 'b'].every((s) => a[s] === b[s]);
+  for (let again = true; again;) {
+    again = false;
+    for (const [e, pad] of plan) {
+      const names = convertPictures(e);
+      if (names.every((n) => same(byName.get(n), pad) && glyphUsersOf([n], e).every((u) => same(plan.get(u), pad)))) continue;
+      plan.delete(e); again = true;
+    }
+  }
+  return plan;
+}
+function convertElement(e, from, to, F, pad) {
+  const box = elBox(e), hadW = +e.w, hadH = +e.h;
+  // digits: the step from one digit to the next is what has to scale, so rounding each cell never adds up along the value
+  const spKey = e.kind === 'TEXT_IMG' ? 'hSpace' : (e.kind === 'IMG_TIME' || e.kind === 'IMG_DATE') ? 'space' : null;
+  const cell = spKey ? setCell(e) : null;
+  if (cell && cell.any && e[spKey] != null) e[spKey] = Math.round((cell.w + (+e[spKey] || 0)) * F.k) - F.len(cell.w);
+  if (e.kind === 'IMG_PROGRESS' && e.spread != null) e.spread = F.len(e.spread);
+  if (Array.isArray(e.positions)) e.positions = e.positions.map((q) => [F.px(q[0]), F.py(q[1]), ...q.slice(2)]);
+  const link = e.link ? { x: e.link.x != null ? e.link.x === e.x : null, y: e.link.y != null ? e.link.y === e.y : null } : null;
+  for (const [kx, ky] of CONVERT_POS[e.kind] || CONVERT_POS['*']) {
+    if (e[kx] != null) e[kx] = F.px(e[kx]);
+    if (e[ky] != null) e[ky] = F.py(e[ky]);
+  }
+  for (const key of [...CONVERT_LEN['*'], ...(CONVERT_LEN[e.kind] || [])]) if (+e[key]) e[key] = F.len(e[key]);
+  if (e.link) {   // a linked layer remembers where it was put; a different place means "moved by hand"
+    if (link.x != null) e.link.x = link.x ? e.x : F.px(e.link.x);
+    if (link.y != null) e.link.y = link.y ? e.y : F.py(e.link.y);
+    if (+e.link.gap) e.link.gap = F.len(e.link.gap);
+  }
+  if (e.glyph) for (const key of CONVERT_GLYPH) if (+e.glyph[key]) e.glyph[key] = F.len(e.glyph[key]);
+  if (e.solarDial && e.solarDial.radius) {
+    const d = e.solarDial;
+    d.centerX = +d.centerX * F.k + F.ox; d.centerY = +d.centerY * F.k + F.oy;
+    d.radius = F.len(d.radius); if (d.trackRadius) d.trackRadius = F.len(d.trackRadius);
+  }
+  if (pad) {
+    e.x = F.px(box.x) - pad.l; e.y = F.py(box.y) - pad.t;
+    if (hadW) e.w += pad.l + pad.r;
+    if (hadH) e.h += pad.t + pad.b;
+    if (+e.centerX) e.centerX += pad.l;
+    if (+e.centerY) e.centerY += pad.t;
+  }
+  if (pad || e.kind === 'IMG') {   // a picture cut by its box at the screen edge still reaches the new edge
+    const names = convertPictures(e) || [], m = imgMeta(names[0]), edge = screenEdges(box, from);
+    if (m && hadW && edge.r) e.w = Math.max(e.w, Math.min(to.w - e.x, F.len(m.width)));
+    if (m && hadH && edge.b) e.h = Math.max(e.h, Math.min(to.h - e.y, F.len(m.height)));
+  } else if (e.kind === 'FILL_RECT' || e.kind === 'STROKE_RECT' || e.kind === 'TAP') {
+    const edge = screenEdges(box, from);
+    const r = Math.max(e.x + e.w, edge.r ? to.w : -Infinity), b = Math.max(e.y + e.h, edge.b ? to.h : -Infinity);
+    if (edge.l) e.x = Math.min(e.x, 0);
+    if (edge.t) e.y = Math.min(e.y, 0);
+    e.w = r - e.x; e.h = b - e.y;
+  }
+}
+async function convertProject(target, name) {
   const from = dev();
   const to = DEVICES.find((d) => d.target === target);
   if (!to) return;
+  stopCodeRun();
   pushHistory();
-  const sx = to.w / from.w, sy = to.h / from.h;
-  const s = (v) => Math.round((+v || 0) * sx);
-  const t = (v) => Math.round((+v || 0) * sy);
-  for (const e of elements()) {
-    if (e.kind === 'CIRCLE' || e.kind === 'ARC_PROGRESS' || e.kind === 'TIME_POINTER' || e.kind === 'IMG_POINTER' || e.kind === 'DATE_POINTER') {
-      // a pointer's x/y is the pivot inside its image, which keeps its size
-      e.centerX = s(e.centerX); e.centerY = t(e.centerY);
-      if (e.radius) e.radius = Math.round(e.radius * Math.min(sx, sy));
-    } else {
-      if (e.x != null) e.x = s(e.x);
-      if (e.y != null) e.y = t(e.y);
-      if (e.w) e.w = s(e.w);
-      if (e.h) e.h = t(e.h);
-      if (e.centerX) e.centerX = s(e.centerX);
-      if (e.centerY) e.centerY = t(e.centerY);
+  project.name = name || project.name;
+  const resized = to.w !== from.w || to.h !== from.h;
+  const notes = [];
+  if (resized) {
+    const F = fitDevice(from, to);
+    const pads = planEdgePads(from, to, F);
+    const padOf = new Map();
+    for (const [e, pad] of pads) for (const n of convertPictures(e)) padOf.set(n, pad);
+    // the layers first: their boxes are measured on the pictures at their old size
+    for (const e of elements()) convertElement(e, from, to, F, pads.get(e));
+    let missed = 0;
+    for (const it of project.images) {
+      const im = imgCache.get(it.name);
+      if (!im) { missed++; continue; }
+      const cv = resampleImage(im, Math.max(1, F.len(it.width)), Math.max(1, F.len(it.height)), padOf.get(it.name.replace(/__t\d+\.png$/i, '.png')));
+      it.url = cv.toDataURL('image/png'); it.width = cv.width; it.height = cv.height;
+    }
+    clearBakeCache();
+    // the pictures were resampled: Save must not write them over the original project
+    project.savePath = null;
+    project.device = target;
+    await loadAllImages();
+    notes.push(`Layout and pictures scaled ×${F.k.toFixed(3)}; Save asks for a new folder, so the original stays as it is.`);
+    if (missed) notes.push(`${missed} picture(s) could not be read and kept their size.`);
+    if ((project.userCode || '').trim() || (project.userCodeBefore || '').trim()) {
+      notes.push(`This face has its own code: numbers written in it (positions, sizes) are still for ${from.w}×${from.h} — adjust them.`);
     }
   }
   project.device = target;
-  project.name = name || project.name;
   refreshPanels(); render(); scheduleCode();
-  status(`Converted “${project.name}” from ${from.name} to ${to.name}. Images keep their size — check the layout.`);
+  status(`Converted “${project.name}” from ${from.name} to ${to.name}. ${notes.join(' ')}`.trim());
 }
 $('btnCloseProject').onclick = async () => {
   if (!await guardUnsaved()) return;
