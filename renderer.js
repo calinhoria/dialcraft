@@ -50,6 +50,7 @@ async function guardUnsaved(detail) {
 
 let variantIdx = 0;                  // which picture the variants layers show in the preview
 let layerFocus = true;               // dim the layers the current preview doesn't draw
+let sceneMode = 'normal';            // the state being drawn right now (drawScene)
 let previewMode = 'normal';          // 'normal' | 'aod' | 'edit' (the customise screen)
 let liveClock = false;
 let previewLang = '';   // the language the preview shows ('' = the project language)
@@ -86,7 +87,7 @@ const CENTER_KINDS = new Set(['CIRCLE', 'ARC_PROGRESS', 'TIME_POINTER', 'DATE_PO
 // (not IMG_POINTER: the watch draws the pointer at its image size, pivoting on
 // its own x/y — see pointerBox)
 const WH_KINDS = new Set(['EDIT_SLOT', 'SLEEP_CHART', 'PAI_CHART', 'POLYLINE', 'TAP', 'IMG', 'IMG_LEVEL', 'IMG_PROGRESS', 'IMG_ANIM',
-  'IMG_STATUS', 'IMG_CLICK', 'TEXT', 'FILL_RECT', 'STROKE_RECT', 'ARC', 'CANVAS']);
+  'IMG_STATUS', 'IMG_CLICK', 'TEXT', 'FILL_RECT', 'STROKE_RECT', 'ARC', 'CANVAS', 'LOOP']);
 // kinds that draw digit images and therefore take an image array + metrics
 const SET_KINDS = new Set(['IMG_TIME', 'IMG_WEEK', 'IMG_DATE', 'TEXT_IMG', 'IMG_LEVEL', 'IMG_PROGRESS']);
 // text styling is only written to Text layers when a group/multi selection is used
@@ -341,6 +342,7 @@ function projectImagesPayload() {
 // what an export/build/install ships: the project's images plus the freshly
 // rasterised PNGs of every styled Text layer (see bakedTextImages)
 async function exportImagesPayload() {
+  await settleLoops();
   return [...projectImagesPayload(), ...(await bakedTextImages())];
 }
 // imported fonts: the file travels with the project (<dir>/fonts/<file>) and is
@@ -2062,6 +2064,7 @@ function drawElement(c, e) {
       put(c, e.src, b.x, b.y, b.w, b.h);
       break;
     }
+    case 'LOOP': drawLoopLayer(c, e); break;
     case 'CANVAS': {
       // what the code draws on it while Run code runs (nothing at design time: the Preview-only still shows the result)
       const ov = codeRun && codeRun.layerCanvases && codeRun.layerCanvases.get(e);
@@ -2410,6 +2413,7 @@ function drawOverlay(c, W, H) {
 
 let backdropRender = false;   // while the Edit-screen placeholder is drawn: the face without its complications
 function drawScene(c, W, H, mode, overlay) {
+  sceneMode = mode;
   c.save();
   c.clearRect(0, 0, W, H);
   c.fillStyle = '#000000';
@@ -2643,7 +2647,7 @@ function recordScenes(scenes) {
   return frames;
 }
 // is anything on the face moving by itself (code, frame animations)?
-function faceMoves() { return !!((project.userCode || '').trim() || (project.userCodeBefore || '').trim()) || elements().some((e) => e.kind === 'IMG_ANIM' && e.visible !== false); }
+function faceMoves() { return !!((project.userCode || '').trim() || (project.userCodeBefore || '').trim()) || elements().some((e) => (e.kind === 'IMG_ANIM' || (e.kind === 'LOOP' && e.loop && e.show !== 'aod')) && e.visible !== false); }
 // frames: the scenes' frames, `per` of them per scene. fx: { fade: cross-fade steps between scenes, fadeMs: length of the whole fade, aod: the always-on frame
 // (shown last, held holdMs), loop: also fade from the last frame back to the first }. A fade step is a blend of two neighbouring frames, so it
 // costs a whole frame: when the GIF is over the console's 1 MB the ladder gives up colours first, then fade steps, then the length of each clip.
@@ -3390,6 +3394,7 @@ function targetsWhere(e, pred) {
   const pool = sel.filter(pred);
   return pool.length ? pool : [e];
 }
+function selectOnly(e) { selectedId = e.id; multiSel = new Set([e.id]); }
 function setOn(targets, key, value) { for (const t of targets) t[key] = value; }
 
 function ctlNum(obj, key, { min, max, step = 1 } = {}) {
@@ -5422,6 +5427,7 @@ function propsKind(e) {
       // generated from a font (the font rows follow it, see glyphStyleRows)
       glyphStyleRows(frag, add, e);
       break;
+    case 'LOOP': loopRows(frag, add, e); break;
     case 'IMG_ANIM':
       add('FPS', ctlNum(e, 'fps', { min: 1, max: 60 }));
       add('Repeat', ctlNum(e, 'repeat', { min: 0 }), '0 = forever');
@@ -6558,6 +6564,13 @@ function buildGlyphsMenu() {
 const PRESETS = [
   { group: 'Canvas' },
   { id: 'bg', label: 'Black background', sub: 'full-screen fill' },
+  { group: 'Living backgrounds' },
+  { id: 'loop:lamp', label: 'Lava lamp', sub: 'wax rising in a glass lamp' },
+  { id: 'loop:fire', label: 'Fireplace', sub: 'flames behind the logs, sparks' },
+  { id: 'loop:blob', label: 'Blob', sub: 'a soft shape that changes colour' },
+  { id: 'loop:snow', label: 'Snowfall', sub: 'a cabin in the snow, every flake by chance' },
+  { id: 'loop:rain', label: 'Rain', sub: 'an old street at night, splashes' },
+  { id: 'loop:own', label: 'Own clip…', sub: 'a short video, GIF or .loop file' },
   { group: 'Time' },
   { id: 'clock', label: 'Digital clock', sub: 'hour : minute' },
   { id: 'clocksec', label: 'Digital clock + seconds', sub: 'hh:mm:ss' },
@@ -6664,6 +6677,8 @@ async function editBackdropPreset(opacity = 0.3) {
 }
 async function applyPreset(id) {
   if (!project) return;
+  if (id === 'loop:own') return pickLoopFile();
+  if (id.startsWith('loop:')) return loopPreset(id.slice(5));
   const d = dev();
   const cx = Math.round(d.w / 2), cy = Math.round(d.h / 2);
   switch (id) {
@@ -8513,7 +8528,7 @@ function convertElement(e, from, to, F, pad) {
     const names = convertPictures(e) || [], m = imgMeta(names[0]), edge = screenEdges(box, from);
     if (m && hadW && edge.r) e.w = Math.max(e.w, Math.min(to.w - e.x, F.len(m.width)));
     if (m && hadH && edge.b) e.h = Math.max(e.h, Math.min(to.h - e.y, F.len(m.height)));
-  } else if (e.kind === 'FILL_RECT' || e.kind === 'STROKE_RECT' || e.kind === 'TAP' || e.kind === 'CANVAS') {
+  } else if (e.kind === 'FILL_RECT' || e.kind === 'STROKE_RECT' || e.kind === 'TAP' || e.kind === 'CANVAS' || e.kind === 'LOOP') {
     const edge = screenEdges(box, from);
     const r = Math.max(e.x + e.w, edge.r ? to.w : -Infinity), b = Math.max(e.y + e.h, edge.b ? to.h : -Infinity);
     if (edge.l) e.x = Math.min(e.x, 0);
@@ -8867,6 +8882,7 @@ async function loadProject(res) {
   clearBakeCache();
   customFonts.length = 0;
   for (const f of res.fonts || []) await registerCustomFont(f, { quiet: true });
+  resetLoops(res.loops);
   fillFontSelect($('projFont'));
   buildFontList();
   glyphFont = project.font && fontFamilies().includes(project.font) ? project.font : DEFAULT_GLYPH_FONT;
@@ -8915,11 +8931,13 @@ if ($('btnEmptyImport')) $('btnEmptyImport').onclick = importFaceDialog;
 async function doSave() {
   if (!project) return false;
   stopCodeRun();
+  await settleLoops();
   const payload = {
     // bakedImage/bakedKey are derived at export time and must not be persisted
     project: { ...project, fonts: projectFontsPayload(), elements: elements().map(stripBakeKeys) },
     images: projectImagesPayload(),
     fonts: fontRecords(),
+    loops: loopRecords(),
     savePath: project.savePath || null,
     previewBase64: composePreviewB64(),
   };
@@ -9086,7 +9104,7 @@ $('logFolder').onclick = () => { if (lastLogPath) API.showInFolder(lastLogPath);
 $('btnExportZeus').onclick = async () => {
   if (!project) return;
   stopCodeRun();
-  const payload = { project: projectForCode(), images: await exportImagesPayload(), fonts: fontRecords(), previewBase64: composePreviewB64() };
+  const payload = { project: projectForCode(), images: await exportImagesPayload(), fonts: fontRecords(), loops: loopRecords(), previewBase64: composePreviewB64() };
   const res = await API.exportZeus(payload);
   if (!res) return;
   if (res.ok === false) { openLogModal('Zeus export failed', '', res.error); return; }
@@ -9103,7 +9121,7 @@ $('btnBuild').onclick = async () => {
   stopCodeRun();
   openLogModal('Zeus build', '', 'running the Zeus CLI…');
   appendLog('Exporting the project first…');
-  const payload = { project: projectForCode(), images: await exportImagesPayload(), fonts: fontRecords(), previewBase64: composePreviewB64(), storePreviewBase64: composePreviewB64(true), storeShotBase64: composeStoreShotB64() };
+  const payload = { project: projectForCode(), images: await exportImagesPayload(), fonts: fontRecords(), loops: loopRecords(), previewBase64: composePreviewB64(), storePreviewBase64: composePreviewB64(true), storeShotBase64: composeStoreShotB64() };
   // one store preview per language: the weekday / month names and translated texts in that language, at the reference time
   if (extraLanguages().length) {
     payload.langPreviews = {};
@@ -9228,6 +9246,14 @@ function lintProject() {
       add('info', `“${label}”: ${e.dataType} has no automatic reader instance in the generated code — set the level by hand.`);
     }
   }
+  // the watch takes four canvases on a face; a living background uses one, and one more for its sparks, snow or rain
+  const canvases = project.elements.filter((e) => e.visible !== false && e.show !== 'aod').reduce((n, e) => {
+    if (e.kind === 'CANVAS') return n + 1;
+    const r = e.kind === 'LOOP' && projectLoops.get(e.loop);
+    return r ? n + (r.set.n ? 1 : 0) + (r.set.drops || (e.extras !== false && r.set.sparks) ? 1 : 0) : n;
+  }, 0);
+  if (canvases > 4) add('error', `This face uses ${canvases} canvases; the watch takes four at most. Remove a Canvas layer or a living background, or switch its sparks off.`);
+  for (const e of project.elements) if (e.kind === 'LOOP' && e.visible !== false && !projectLoops.has(e.loop)) add('warn', `“${e.name}” has no background file: pick one in Properties.`);
   const ratio = aodLitFraction();
   if (ratio > 0.10) add('warn', `${Math.round(ratio * 100)}% of the screen is lit in AOD — the spec asks for under 10%.`);
   // Digit / reading layers that overlap: the usual cause is a glyph size raised
@@ -9747,6 +9773,7 @@ async function installPayload() {
     project: { ...projectForCode(), fonts: projectFontsPayload() },
     images: await exportImagesPayload(),
     fonts: fontRecords(),
+    loops: loopRecords(),
     previewBase64: composePreviewB64(),
     port: +$('instPort').value || 7331,
     address: $('instAddress').value,
@@ -9875,7 +9902,8 @@ async function init() {
     const now = performance.now();
     const dt = animClock ? Math.min(0.5, (now - animClock) / 1000) : 0;
     animClock = now;
-    if (!elements().some((e) => e.kind === 'IMG_ANIM' && e.visible !== false)) return;
+    loopClock += dt;
+    if (!elements().some((e) => e.kind === 'IMG_ANIM' && e.visible !== false) && !(previewMode === 'normal' && loopsMove())) return;
     animTick += dt * 30;
     render();
   }, 33);

@@ -1,0 +1,22 @@
+{
+ "name": "Fireside",
+ "device": "bip-max",
+ "font": "Oswald",
+ "steps": [
+  {
+   "preset": "loop:fire"
+  },
+  {
+   "script": "glyphOpts.size=76; glyphOpts.color='#ffdcb4'; return glyphOpts"
+  },
+  {
+   "preset": "clock"
+  },
+  {
+   "script": "for(const e of elements()) if(e.kind!=='LOOP') e.y-=141;"
+  }
+ ],
+ "preview": "preview.png",
+ "save": "project",
+ "out": "zeus"
+}

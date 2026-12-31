@@ -1,0 +1,10 @@
+build/
+face/dist/
+face/assets/
+face/watchface/
+__pycache__/
+footage/
+
+# made from Mixkit clips: not to be passed on
+assets/waves.*
+assets/hearth.*

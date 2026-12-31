@@ -149,9 +149,10 @@ app.whenReady().then(async () => {
   }
   // the editor's own project file, to reopen and keep editing in the app
   if (recipe.save) {
-    const json = await run(`return JSON.stringify({ project, images: project.images.map((i) => ({ name: i.name, dataBase64: imageDataBase64(i) })) });`);
-    const { project, images } = JSON.parse(json);
+    const json = await run(`return JSON.stringify({ project, images: project.images.map((i) => ({ name: i.name, dataBase64: imageDataBase64(i) })), loops: loopRecords() });`);
+    const { project, images, loops } = JSON.parse(json);
     const dir = abs(recipe.save);
+    if (loops.length) { fs.mkdirSync(path.join(dir, 'loops'), { recursive: true }); for (const l of loops) fs.writeFileSync(path.join(dir, 'loops', path.basename(l.name)), Buffer.from(l.dataBase64, 'base64')); }
     fs.mkdirSync(path.join(dir, 'images'), { recursive: true });
     for (const im of images) fs.mkdirSync(path.dirname(path.join(dir, 'images', im.name)), { recursive: true }), fs.writeFileSync(path.join(dir, 'images', im.name), Buffer.from(im.dataBase64, 'base64'));
     const slim = { ...project, images: project.images.map((i) => ({ name: i.name, width: i.width, height: i.height })) };
@@ -162,7 +163,7 @@ app.whenReady().then(async () => {
     const outDir = abs(recipe.out);
     const ex = await run(`
       const scene = ${previewScene};
-      const payload = { project, images: await exportImagesPayload(), fonts: fontRecords(), previewBase64: composePreviewCanvas(false, scene).toDataURL('image/png').split(',')[1], outDir: ${JSON.stringify(outDir)} };
+      const payload = { project, images: await exportImagesPayload(), fonts: fontRecords(), loops: loopRecords(), previewBase64: composePreviewCanvas(false, scene).toDataURL('image/png').split(',')[1], outDir: ${JSON.stringify(outDir)} };
       const r = ${recipe.build ? 'await API.buildZeus(payload)' : 'await API.exportZeus(payload)'};
       return r;`);
     res.export = { ok: ex && ex.ok !== false, outDir, error: ex && ex.error, warnings: ex && ex.warnings, artifacts: ex && ex.artifacts, code: ex && ex.code };

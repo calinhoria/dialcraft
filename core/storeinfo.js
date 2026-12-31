@@ -46,7 +46,7 @@ function reviewNotes(project, device) {
   const taps = els.filter((e) => e.kind === 'TAP');
   const aod = els.some((e) => e.show === 'aod' || e.show === 'both');
   const themes = project.themes && Array.isArray(project.themes.list) ? project.themes.list.length : 0;
-  const animated = has('IMG_ANIM') || (typeof project.userCode === 'string' && project.userCode.trim());
+  const animated = has('IMG_ANIM') || has('LOOP') || (typeof project.userCode === 'string' && project.userCode.trim());
   const langs = storeLanguages(project);
   const L = [];
   L.push(`${project.name || 'This watch face'} is a watch face made with Dialcraft, a watch face designer for Zepp OS, and built with the Zeus CLI for ${device.name} (${device.w}x${device.h}, ${device.shape === 'r' ? 'round' : 'rounded-rectangle'} screen).`);

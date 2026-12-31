@@ -40,6 +40,7 @@ Each step is an object with exactly one action.
 | `add` | `{ "add": "ARC_PROGRESS", "patch": { "centerX": 195, "centerY": 225, "radius": 120, "dataType": "STEP" }, "name": "Step ring", "set": {…} }` | Adds one layer of a kind from kinds.md. `patch` = initial properties, `name` renames it. |
 | `edit` | `{ "edit": "Hour", "set": { "x": 36, "y": 40, "show": "both" }, "glyph": { "color": "#39ff14", "size": 110 } }` | Finds a layer by id or (partial, case-insensitive) name and changes it. |
 | `remove` | `{ "remove": "Colon" }` | Deletes a layer. |
+| `preset: loop:…` | `{ "preset": "loop:fire" }` | A living background behind the face: `loop:lamp`, `loop:fire`, `loop:blob`, `loop:snow`, `loop:rain`. |
 | `script` | `{ "script": "const e = find('Hour'); e.alpha = 160; return e.name" }` | Runs JavaScript inside the editor. `find(name)`, `project`, `elements()`, `dev()`, `applyPreset`, `addElement`, `rerenderGlyphLayers([e])` are available; whatever you `return` is logged. Last resort. |
 
 ### `edit` fields

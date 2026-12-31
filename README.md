@@ -29,6 +29,8 @@
 
 ## Features
 
+- **Living backgrounds** — lava lamp, fire, blob, snow, rain, or your own short clip (MP4, WebM, GIF), played by
+  a small decoder inside the watchface and mixed by chance so they do not repeat the same way.
 - **Device-accurate canvas** for 34 Amazfit watches (round and square, 194×368 up to
   480×480), with each device's display mask, safe edge, snapping guides, and a
   live or reference (10:09:36) clock.

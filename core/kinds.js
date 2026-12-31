@@ -113,6 +113,11 @@ const KINDS = [
     id: 'TAP', label: 'Tap zone', group: 'Data', docs: 'BUTTON', box: 'wh',
     defaults: { w: 100, h: 50, action: 'variant', appUrl: '', note: '' },
   },
+  {
+    // a .loop file (core/loops.js): a movie whose parts follow each other by chance, played on a CANVAS over its still picture
+    id: 'LOOP', label: 'Living background', group: 'Image', docs: 'CANVAS', box: 'wh',
+    defaults: { w: 100, h: 100, loop: '', src: '', speed: 1, colour: -1, extras: true },
+  },
   // ---------------------------------------------------------------- shapes --
   {
     id: 'CANVAS', label: 'Canvas (drawn by code)', group: 'Shape', docs: 'CANVAS', box: 'wh',

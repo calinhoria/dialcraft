@@ -7,6 +7,7 @@
 // `show_level` per widget for the normal / AOD / edit states.
 //
 // Widget parameters are documented at https://docs.zepp.com/docs/watchface/api/hmUI/widget/
+const { watchLoopName } = require('./loops');
 const path = require('path');
 const { deviceByKey, platformsFor } = require('./devices');
 const { dataType, DT_MAX } = require('./datatypes');
@@ -706,6 +707,22 @@ function emitElement(el, ctx, out) {
       out.push(`  ui.createWidget(ui.widget.CIRCLE, {\n${L.join('\n')}\n  })`);
       break;
     }
+    case 'LOOP': {
+      // the still picture first: it is what shows on the always-on screen, before the movie runs, and if the movie cannot run
+      if (el.src) {
+        kv(L, 'x', p(el.x)); kv(L, 'y', p(el.y)); kv(L, 'w', p(el.w)); kv(L, 'h', p(el.h));
+        kv(L, 'src', A(el.src));
+        kv(L, 'show_level', showLevel(el.show));
+        out.push(`  ui.createWidget(ui.widget.IMG, {\n${L.join('\n')}\n  })`);
+      }
+      if (el.show === 'aod' || !el.loop) break;
+      const id = `living_${ctx.loopN = (ctx.loopN || 0) + 1}`;
+      const o = [`file: 'loops/${watchLoopName(el.loop)}'`, `x: ${p(el.x)}`, `y: ${p(el.y)}`, `w: ${p(el.w)}`, `h: ${p(el.h)}`,
+        `speed: ${Math.max(0.3, Math.min(1.25, +el.speed || 1))}`, `colour: ${Number.isInteger(+el.colour) ? +el.colour : -1}`, `extras: ${el.extras !== false}`,
+        `alpha: ${el.alpha != null ? Math.max(0, Math.min(255, Math.round(+el.alpha))) : 255}`];
+      out.push(`  const ${id} = playLoop({ ${o.join(', ')} })`);
+      break;
+    }
     case 'CANVAS': {
       // an empty see-through drawing surface: the user code draws on it through its code handle (W.<handle>.drawRect / drawPoly / clear …).
       // The layer's opacity is the canvas's setAlpha (a CANVAS has no alpha property); it is a normal-screen widget only.
@@ -905,6 +922,7 @@ function generateWatchface(project, device = deviceByKey(project.device)) {
   if (ctx.sensors.size) {
     out.push(`import { ${[...ctx.sensors].sort().join(', ')} } from '@zos/sensor'`);
   }
+  if (els.some((e) => e.kind === 'LOOP' && e.loop && e.show !== 'aod')) out.push("import { playLoop } from './loop-player'");
   if (hasSunWhen) out.push("import * as zosSensors from '@zos/sensor'   // Weather is read from here: a watch without it gives undefined, it never stops the face loading");
   // the import line comes before the widgets, so the system apps the tap zones use are collected here
   for (const e of els) {
@@ -1037,7 +1055,10 @@ function generateWatchface(project, device = deviceByKey(project.device)) {
         whenVars.push({ v, pm: el.showWhen === 'pm' });
       }
       // a layer with a code handle is reachable from user code as W.<handle> (and F.<handle> for its picture list)
-      if (state === states[0] && validHandle(el.handle) && chunk.length) {
+      if (el.kind === 'LOOP') {   // W.<handle>.roll() starts it anew by chance
+        const lv = state === states[0] && validHandle(el.handle) && /const (living_\d+) = /.exec(chunk.join('\n'));
+        if (lv) chunk.push(`  W.${el.handle} = ${lv[1]}`);
+      } else if (state === states[0] && validHandle(el.handle) && chunk.length) {
         const last = chunk[chunk.length - 1], named = [...chunk.join('\n').matchAll(/const (\w+) = ui\.createWidget\(/g)].pop();
         const list = /const (variants_\d+) = /.exec(chunk.join('\n'));
         if (named) chunk.push(`  W.${el.handle} = ${named[1]}`);

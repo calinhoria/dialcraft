@@ -38,6 +38,7 @@ if (HEADLESS || HIDDEN) {
 const {
   generateWatchface, generateAppJson, generateAppJs, generateProjectReadme, animPrefixFor,
 } = require('./core/codegen');
+const { PRESETS: LOOP_PRESETS, presetFile: loopPresetFile, previewSource: loopPreviewSource, encoderSource: loopEncoderSource, parseLoop, loopNames, writeLoops } = require('./core/loops');
 
 // The app was "Amazfit Watchface Designer" before it became Dialcraft; its
 // settings folder moves with the name, so carry the recent-projects list over
@@ -202,6 +203,8 @@ ipcMain.handle('meta', async () => ({
   editTypes: EDIT_TYPES,
   masks: loadMaskManifest(),
   fonts: bundledFonts(),
+  loopPresets: LOOP_PRESETS,
+  loopCode: loopPreviewSource(),
   fontVariations: FONT_VARIATIONS,
   addresses: lanAddresses(),
 }));
@@ -302,6 +305,8 @@ ipcMain.handle('recent-list', async () => loadRecents().map((r) => {
   const exists = fs.existsSync(r.path);
   return { ...r, exists, kind: exists && findProjectFile(r.path) ? 'project' : 'imported', home: app.getPath('home') };
 }));
+ipcMain.handle('loop-encoder', async () => loopEncoderSource());
+ipcMain.handle('loop-preset', async (_e, id) => { const b = loopPresetFile(id); return b && b.toString('base64'); });
 ipcMain.handle('recent-remove', async (_e, dir) => { writeRecents(loadRecents().filter((r) => r.path !== dir)); return true; });
 ipcMain.handle('recent-clear', async () => { writeRecents([]); return []; });
 
@@ -382,7 +387,11 @@ function loadProjectDir(dir, opts = {}) {
       } catch (e) { /* skip unreadable font */ }
     }
   }
-  return { project, images, fonts, savePath: root, base: path.basename(root) };
+  const loops = [];   // the files of living backgrounds: <dir>/loops/<name>.loop
+  for (const name of loopNames(project)) {
+    try { const buf = fs.readFileSync(path.join(root, 'loops', name)); parseLoop(buf); loops.push({ name, dataBase64: buf.toString('base64') }); } catch (e) { /* the layer keeps its still picture */ }
+  }
+  return { project, images, fonts, loops, savePath: root, base: path.basename(root) };
 }
 // A .zip is unpacked to a scratch folder, imported from there and cleaned up;
 // the result (and the recent entry) point at the .zip itself, which is what the
@@ -464,6 +473,11 @@ ipcMain.handle('save-project', async (_e, payload) => {
     if (!f || !f.dataBase64) continue;
     try { fs.writeFileSync(path.join(fontDir, path.basename(f.name)), Buffer.from(f.dataBase64, 'base64')); } catch (e) { /* ignore */ }
   }
+  // living backgrounds: <dir>/loops/<name>.loop
+  const loopDir = path.join(outDir, 'loops'), keepLoops = new Set(loopNames(project));
+  if (keepLoops.size) fs.mkdirSync(loopDir, { recursive: true });
+  for (const l of payload.loops || []) if (l && l.dataBase64 && keepLoops.has(l.name)) fs.writeFileSync(path.join(loopDir, path.basename(l.name)), Buffer.from(l.dataBase64, 'base64'));
+  if (fs.existsSync(loopDir)) for (const old of fs.readdirSync(loopDir)) if (/\.loop$/i.test(old) && !keepLoops.has(old)) { try { fs.unlinkSync(path.join(loopDir, old)); } catch (e) { /* ignore */ } }
   const name = (project.name || 'watchface').replace(/[^\w\-. ]+/g, '_');
   for (const f of fs.readdirSync(outDir)) if (f.endsWith(PROJECT_EXT) && f !== name + PROJECT_EXT) { try { fs.unlinkSync(path.join(outDir, f)); } catch (e) { } }
   fs.writeFileSync(path.join(outDir, name + PROJECT_EXT), JSON.stringify(project, null, 2));
@@ -703,6 +717,7 @@ async function writeZeusProject(outDir, payload) {
   const wfDir = path.join(outDir, 'watchface', device.target);
   fs.mkdirSync(wfDir, { recursive: true });
   const gen = generateWatchface(project, device);
+  gen.warnings.push(...writeLoops(project, payload.loops, assetDir, wfDir));
   fs.writeFileSync(path.join(wfDir, 'index.js'), gen.code);
   fs.writeFileSync(path.join(outDir, 'app.json'), generateAppJson(project, device, { appId: project.appId, vender: project.vender }));
   fs.writeFileSync(path.join(outDir, 'app.js'), generateAppJs());

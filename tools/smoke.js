@@ -3073,6 +3073,50 @@ app.whenReady().then(async () => {
       sampleUi && sampleUi.error ? `could not open the sample: ${sampleUi.error}`
         : `${sampleUi ? sampleUi.layers : 0} layers, ${sampleUi ? sampleUi.images : 0} images · Text font ${sampleUi ? sampleUi.file : ''} → ${sampleUi ? sampleUi.family : ''} · ${sampleUi ? sampleUi.errorCount : '?'} lint error(s)${sampleUi && sampleUi.errors.length ? ': ' + sampleUi.errors.join(' / ') : ''}`);
 
+    // living backgrounds: presets, save and open again, export with the decoder, own clips
+    {
+      const loops = require('../core/loops');
+      for (const p of loops.PRESETS) loops.parseLoop(loops.presetFile(p.id));
+      const lp = path.join(SCRATCH, 'loops-project'), lz = path.join(SCRATCH, 'loops-zeus');
+      const a = await run(`
+        await createProject('Living', 'bip-max', 'blank');
+        for (const p of META.loopPresets) await applyPreset('loop:' + p.id);
+        await applyPreset('loop:lamp'); await applyPreset('clock');
+        const e = elements().find((x) => x.kind === 'LOOP'), m = imgMeta(e.src);
+        const same = (x, y) => composePreviewB64() === composePreviewB64();
+        const pay = { project, images: await exportImagesPayload(), fonts: fontRecords(), loops: loopRecords() };
+        const saved = await API.saveProject({ ...pay, savePath: ${JSON.stringify(lp)} });
+        const back = await API.openProjectPath(${JSON.stringify(lp)}); await loadProject(back);
+        const again = loopRecords().map((l) => l.name + ':' + l.dataBase64.length).join() === pay.loops.map((l) => l.name + ':' + l.dataBase64.length).join();
+        const ex = await API.exportZeus({ project, images: await exportImagesPayload(), fonts: fontRecords(), loops: loopRecords(), previewBase64: composePreviewB64(), outDir: ${JSON.stringify(lz)} });
+        return { layers: elements().filter((x) => x.kind === 'LOOP').length, back: elements().indexOf(elements().find((x) => x.kind === 'LOOP')), still: m && m.width + 'x' + m.height, stills: project.images.filter((i) => /^living_/.test(i.name)).length, same: same(), files: pay.loops.length, again, ex: ex && ex.outDir, w: ex && ex.warnings, err: ex && ex.error };`);
+      check('living background presets: one layer at the back, a still picture of the screen size, a steady store preview, saved and opened again',
+        a.layers === 1 && a.back === 0 && a.still === '432x514' && a.stills === 1 && a.same && a.files === 1 && a.again, JSON.stringify(a));
+      const out = a.ex || lz, js = fs.readFileSync(path.join(out, 'watchface', 'bip-max', 'index.js'), 'utf8');
+      const bin = fs.readFileSync(path.join(out, 'assets', 'bip-max', 'loops', 'lamp.bin')), want = loops.parseLoop(loops.presetFile('lamp')).movie;
+      check('a living background is exported with its file and the decoder', js.includes("import { playLoop } from './loop-player'") && js.includes("file: 'loops/lamp.bin'") && bin.equals(want)
+        && ['loop-player.js', 'loop-decoder.js'].every((f) => fs.existsSync(path.join(out, 'watchface', 'bip-max', f))), `${bin.length} bytes`);
+      const c = await run(`
+        const move = (n) => Array.from({ length: n }, (_, k) => { const p = new Uint8Array(LW * LH * 3).fill(20); const x = Math.round(180 + 120 * Math.sin(k / 6)); for (let y = 90; y < 150; y++) for (let i = x; i < x + 60; i++) { p[(y * LW + i) * 3] = 240; p[(y * LW + i) * 3 + 1] = 120; } return p; });
+        const cv = document.createElement('canvas'); cv.width = 480; cv.height = 571; const still = new Uint8Array(await (await new Promise((ok) => cv.toBlob(ok, 'image/jpeg'))).arrayBuffer());
+        const out = {};
+        for (const [k, parts, loop, mirror] of [['parts', true, true, false], ['round', false, true, true], ['once', false, false, false]]) {
+          const pics = move(80), plan = planLoop(80, parts, loop), bytes = await encodeLoop(pics, plan, still, { label: k, loop, mirror, recolour: mirror, extra: mirror ? 'snow' : '' });
+          const rec = registerLoop(k + '.loop', b64Of(bytes)), r = loopRun({ id: k, loop: k + '.loop', speed: 1, colour: 0 }, 'gif', 432, 514); loopTo(r, 12);
+          const d = r.base.cv.getContext('2d').getImageData(0, 0, 432, 514).data; let lit = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 150) lit++;
+          out[k] = { n: rec.set.n, over: r.loop.over, lit, b64: b64Of(bytes) };
+        }
+        const t = (o) => { const x = clipTimes({ from: 1, to: 9, pace: 1, loop: true, ...o }, 20); return [x.secs, x.cut, +x.src(0).toFixed(2), +x.src(x.count - 1).toFixed(2)]; };
+        out.times = [t({}), t({ pace: 0.25 }), t({ loop: false, stop: true }), t({ to: 20 })];
+        projectLoops.clear(); return out;`);
+      let ok = true; const sizes = [];
+      for (const k of ['parts', 'round', 'once']) { try { const r = loops.parseLoop(Buffer.from(c[k].b64, 'base64')); sizes.push(r.movie.length); ok = ok && !!r.still; } catch (e) { ok = false; sizes.push(e.message); } delete c[k].b64; }
+      // the square covers 60 x 60 of the grid, 7710 points of the screen
+      check('own clips become backgrounds: by chance in parts, round and round, or once and then at rest', ok && c.parts.n.length === 3 && c.round.n.length === 1 && !c.round.over && c.once.over && ['parts', 'round', 'once'].every((k) => c[k].lit > 5500 && c[k].lit < 11000), JSON.stringify(c) + ' ' + sizes);
+      const [t1, t2, t3, t4] = c.times;
+      check('trim, slow motion, slow stop and the longest length of a clip', t1[0] === 8 && !t1[1] && t2[0] === 15 && t2[1] && t3[0] > 11 && Math.abs(t3[3] - 9) < 0.01 && t4[0] === 15 && t4[1], JSON.stringify(c.times));
+    }
+
     if (consoleErrors.length) {
       check('no console errors', false, consoleErrors.slice(0, 3).join(' | '));
     } else {

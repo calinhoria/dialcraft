@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "name": "Fireside",
+  "device": "bip-max",
+  "appId": 2011860,
+  "vender": "dialcraft",
+  "description": "",
+  "font": "Oswald",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gmybkdvwo4j": "Clock"
+  },
+  "elements": [
+    {
+      "id": "elmybkdvrq49t",
+      "kind": "LOOP",
+      "name": "Fireplace",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "fire.loop",
+      "src": "living_fire_432x514.png",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "elmybkdvvy4uk",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 239,
+      "y": 81,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gmybkdvwo4j",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_1_0.png",
+        "font_1_1.png",
+        "font_1_2.png",
+        "font_1_3.png",
+        "font_1_4.png",
+        "font_1_5.png",
+        "font_1_6.png",
+        "font_1_7.png",
+        "font_1_8.png",
+        "font_1_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Oswald",
+        "size": 76,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffdcb4",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    },
+    {
+      "id": "elmybkdvvy1e8",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 208,
+      "y": 74,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gmybkdvwo4j",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "colon.png",
+      "glyph": {
+        "font": "Oswald",
+        "size": 76,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffdcb4",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      },
+      "link": {
+        "kind": "between",
+        "a": "elmybkdvvyyy",
+        "b": "elmybkdvvy4uk",
+        "gap": 18,
+        "x": 208,
+        "y": 215
+      }
+    },
+    {
+      "id": "elmybkdvvyyy",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 110,
+      "y": 81,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gmybkdvwo4j",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "font_1_0.png",
+        "font_1_1.png",
+        "font_1_2.png",
+        "font_1_3.png",
+        "font_1_4.png",
+        "font_1_5.png",
+        "font_1_6.png",
+        "font_1_7.png",
+        "font_1_8.png",
+        "font_1_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Oswald",
+        "size": 76,
+        "weight": 400,
+        "variations": "",
+        "fill": "solid",
+        "color": "#ffdcb4",
+        "from": "#ffd400",
+        "to": "#ff2d55",
+        "angle": 180,
+        "css": "linear-gradient(180deg, #ffd400, #ff2d55)",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 2,
+        "bold": false,
+        "italic": false,
+        "borderColor": "#000000",
+        "borderWidth": 0,
+        "shadowColor": "#000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 0
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "living_fire_432x514.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "font_1_0.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_1.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_2.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_3.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_4.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_5.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_6.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_7.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_8.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "font_1_9.png",
+      "width": 42,
+      "height": 71
+    },
+    {
+      "name": "colon.png",
+      "width": 17,
+      "height": 71
+    }
+  ],
+  "savePath": null
+}

@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('api', {
   meta: () => ipcRenderer.invoke('meta'),
+  loopEncoder: () => ipcRenderer.invoke('loop-encoder'),
+  loopPreset: (id) => ipcRenderer.invoke('loop-preset', id),
   pickImages: () => ipcRenderer.invoke('pick-images'),
   pickFont: () => ipcRenderer.invoke('pick-font'),
   gfontsCatalog: (opts) => ipcRenderer.invoke('gfonts-catalog', opts),

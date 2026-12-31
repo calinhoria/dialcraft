@@ -197,6 +197,31 @@ otherwise. The code reads today's sunrise and sunset from the weather data and f
 sunrise shown is today's, within a minute or two of tomorrow's. The editor has no weather data, so its preview assumes sunrise 06:30 and sunset 18:30.
 The older single **Sun time** (`SUN_CURRENT`) reading is documented as the next event, but on a real Bip 6 it stayed on a sunset that had passed.
 
+### Living backgrounds
+
+**Presets ▸ Living backgrounds** puts a moving background behind the face: Lava lamp, Fireplace, Blob, Snowfall or Rain. The movie is a file in
+the watchface's assets (up to about 600 KB, snow and rain only their settings) and a small decoder travels with the face. Its parts follow each other
+by chance, at a speed that varies a little, so it does not repeat the same way. In Properties: the background, its colours, the speed, the sparks.
+
+**Own clip…** makes one from a video (MP4, WebM), an animated GIF or WebP, or opens a `.loop` file:
+
+| Setting | What it does |
+| --- | --- |
+| Start, End | trim; a background lasts 15 seconds at most |
+| Slow motion | ¾, half or quarter speed; the pictures in between are mixed |
+| Loop | on: round and round, the join is smoothed. Off: it plays once each time the watch wakes up and rests on its last picture |
+| Slow stop | only with Loop off: the movement slows down until it rests |
+| Zoom | drag the picture to move it |
+| Vary order | cuts the clip into three stretches that follow each other by chance; good for fire, water, clouds |
+| Vary speed / sides / colours | chosen anew by chance; with sides or colours the picture is a little coarser |
+| On top | snow, rain or sparks, drawn live |
+
+**Render** draws it the way the watch will and shows it in the dialog; **Use it** puts it on the face. A clip of 15 seconds takes about 15 seconds.
+Every picture is drawn with at most some 230 rectangles, so every clip costs the watch about the same; calm clips with a steady camera and light look best.
+A face can have four canvases: a living background takes one, and one more for sparks, snow or rain. On the always-on screen only the still picture can show
+(*Show in ▸ Both*). In code of your own, a background with a code handle has `W.<handle>.roll()`: everything anew by chance, for a tap.
+The file format is in [LOOPS.md](LOOPS.md).
+
 ## Images and glyphs
 
 Project images live in the project's `images/` folder. Set names follow the

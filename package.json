@@ -42,6 +42,7 @@
       "styles.css",
       "vendor/**/*",
       "renderer.js",
+      "loops-ui.js",
       "fonts-detect.js",
       "assets/fonts/**/*",
       "assets/fontindex/**/*",
