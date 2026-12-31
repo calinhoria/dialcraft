@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# usage: gen.sh <n>   (one GPT Image preview per idea)
+n=$1; O=/Volumes/Projects/Projects/dialcraft/previews/parallax-ideas
+COMMON="Cartoon smartwatch watchface concept art, flat vector-style cartoon with bold clean outlines, rich saturated colours, layered parallax depth clearly visible (foreground, middle, background layers with soft overlap), portrait 390:450 screen with rounded corners, the artwork fills the whole canvas edge to edge, the time 10:09 shown large, clean and perfectly legible as part of the scene, no watch body, no device frame, no extra text or labels."
+case $n in
+1) P="Scene: a round wooden treehouse window frame in the foreground with leafy vines, looking out at a cartoon forest with four layers of depth: nearest leafy branches, mid trees, far misty hills, a warm sunset sky. The time 10:09 is carved into a wooden sign hanging from two small chains in the lower middle, slightly tilted as if swinging. A small cartoon blue bird peeks in from the right edge of the window.";;
+2) P="Scene: a big cartoon goldfish bowl filling the screen, water with a visible tilted water line, bubbles at several depths, green seaweed in the foreground and background, a cheerful orange goldfish, and a small sunken treasure chest on the sand with the time 10:09 glowing on its lid in gold digits.";;
+3) P="Scene: a paper-cut cardboard city skyline in five layers from near rooftops with chimneys to far pale hills, each layer a different shade with a soft drop shadow like a pop-up book, a big round sun low on the horizon. The time 10:09 is shown as lit yellow windows in the tallest front building, forming the digits.";;
+4) P="Scene: a cartoon space-bus window in the foreground (rounded rectangle frame with rivets) looking out onto colourful planets with rings, stars and a crescent moon at several depths, a tiny astronaut floating far behind. The time 10:09 is white sticker-style digits stuck on the glass.";;
+5) P="Scene: a cosy cartoon cabin interior as a diorama with layered depth: a knitted rug and armchair in the foreground, a wooden wall with a round cartoon wall clock showing the digits 10:09 in the middle layer, a window behind it with falling snow and a snowy pine forest, a hanging lamp swaying slightly.";;
+6) P="Scene: a funny cartoon gym diorama with layered depth: foreground a stack of colourful barbell plates and a dumbbell, a muscular cartoon dumbbell character with big eyes in the middle looking sideways, a gym wall with a window and a sunburst far behind. The time 10:09 is painted on a retro scoreboard sign hanging on the wall.";;
+esac
+~/.claude/skills/gpt-image-bridge/bin/gpt-image-2 "$COMMON $P Portrait vertical." $O/$n.png --size 1024x1536 > $O/log-$n.txt 2>&1

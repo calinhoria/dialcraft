@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+SP=/private/tmp/claude-501/-Users-calinbelut--claude-spares-spare-XWgKkN/9f62a36f-1a72-4b37-82af-4978ede90f8a/scratchpad; O=/Volumes/Projects/Projects/dialcraft/previews/toy-train/layers
+$SP/gpt-edit.sh "Edit the attached image. Keep ONLY the wooden toy train with its wagons carrying the digits 1 0 : 0 9, the conductor in the cab, the steam puffs and the railway track with sleepers. Everything else (sky, hills, trees, fence, teddy bear, soldiers, grass, toys) must be plain, flat, solid magenta #FF00FF with no shading and no shadows on it. Keep the same framing, size, scale and colours; every kept element stays exactly where it is." $O/train-wood.png $O/wood.png > $O/log-train-wood.txt 2>&1

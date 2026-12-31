@@ -1,0 +1,1416 @@
+{
+  "version": 1,
+  "name": "Steel Chrono",
+  "device": "bip-max",
+  "appId": 2538890,
+  "vender": "dialcraft",
+  "description": "A photorealistic chrome digital watch front: time and seconds, weekday and day, battery, steps and heart rate. At night the display glows blue for 5 seconds when the watch wakes. Tap the time for the inverted (dark) display.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gDate": "Date",
+    "gClock": "Clock",
+    "gBatt": "Battery",
+    "gStep": "Steps",
+    "gHeart": "Heart rate",
+    "gAod": "Always-on"
+  },
+  "elements": [
+    {
+      "id": "elmya4krn656h",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_watch_front",
+      "kind": "IMG",
+      "name": "Watch front",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/plate.png"
+    },
+    {
+      "id": "el_night_glow",
+      "kind": "IMG",
+      "name": "Night glow",
+      "x": 33,
+      "y": 112,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 364,
+      "h": 300,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/blank.png",
+      "handle": "nightglow"
+    },
+    {
+      "id": "el_ghost_segments",
+      "kind": "IMG",
+      "name": "Ghost segments",
+      "x": 36,
+      "y": 118,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 356,
+      "h": 292,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/ghost.png"
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 243,
+      "y": 148,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "lcd/week1.png",
+        "lcd/week2.png",
+        "lcd/week3.png",
+        "lcd/week4.png",
+        "lcd/week5.png",
+        "lcd/week6.png",
+        "lcd/week7.png"
+      ]
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 318,
+      "y": 148,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "lcd/day0.png",
+        "lcd/day1.png",
+        "lcd/day2.png",
+        "lcd/day3.png",
+        "lcd/day4.png",
+        "lcd/day5.png",
+        "lcd/day6.png",
+        "lcd/day7.png",
+        "lcd/day8.png",
+        "lcd/day9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_seconds",
+      "kind": "IMG_TIME",
+      "name": "Seconds",
+      "x": 310,
+      "y": 265,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "second",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "images": [
+        "lcd/sec0.png",
+        "lcd/sec1.png",
+        "lcd/sec2.png",
+        "lcd/sec3.png",
+        "lcd/sec4.png",
+        "lcd/sec5.png",
+        "lcd/sec6.png",
+        "lcd/sec7.png",
+        "lcd/sec8.png",
+        "lcd/sec9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 188,
+      "y": 215,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "images": [
+        "lcd/big0.png",
+        "lcd/big1.png",
+        "lcd/big2.png",
+        "lcd/big3.png",
+        "lcd/big4.png",
+        "lcd/big5.png",
+        "lcd/big6.png",
+        "lcd/big7.png",
+        "lcd/big8.png",
+        "lcd/big9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_colon",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 168,
+      "y": 215,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "w": 19,
+      "h": 113,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/colon.png"
+    },
+    {
+      "id": "el_hour",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 52,
+      "y": 215,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "images": [
+        "lcd/big0.png",
+        "lcd/big1.png",
+        "lcd/big2.png",
+        "lcd/big3.png",
+        "lcd/big4.png",
+        "lcd/big5.png",
+        "lcd/big6.png",
+        "lcd/big7.png",
+        "lcd/big8.png",
+        "lcd/big9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_battery_icon",
+      "kind": "IMG_LEVEL",
+      "name": "Battery icon",
+      "x": 52,
+      "y": 154,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gBatt",
+      "alpha": 255,
+      "images": [
+        "lcd/ic_batt1.png",
+        "lcd/ic_batt2.png",
+        "lcd/ic_batt3.png",
+        "lcd/ic_batt4.png"
+      ],
+      "w": 25,
+      "h": 41,
+      "dataType": "BATTERY",
+      "level": 0
+    },
+    {
+      "id": "el_battery",
+      "kind": "TEXT_IMG",
+      "name": "Battery",
+      "x": 81,
+      "y": 154,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gBatt",
+      "alpha": 255,
+      "dataType": "BATTERY",
+      "images": [
+        "lcd/sml0.png",
+        "lcd/sml1.png",
+        "lcd/sml2.png",
+        "lcd/sml3.png",
+        "lcd/sml4.png",
+        "lcd/sml5.png",
+        "lcd/sml6.png",
+        "lcd/sml7.png",
+        "lcd/sml8.png",
+        "lcd/sml9.png"
+      ],
+      "hSpace": 0,
+      "alignH": "RIGHT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "w": 66
+    },
+    {
+      "id": "el_steps_icon",
+      "kind": "IMG",
+      "name": "Steps icon",
+      "x": 52,
+      "y": 348,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gStep",
+      "alpha": 255,
+      "w": 27,
+      "h": 41,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/ic_step.png"
+    },
+    {
+      "id": "el_steps",
+      "kind": "TEXT_IMG",
+      "name": "Steps",
+      "x": 83,
+      "y": 348,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gStep",
+      "alpha": 255,
+      "dataType": "STEP",
+      "images": [
+        "lcd/sml0.png",
+        "lcd/sml1.png",
+        "lcd/sml2.png",
+        "lcd/sml3.png",
+        "lcd/sml4.png",
+        "lcd/sml5.png",
+        "lcd/sml6.png",
+        "lcd/sml7.png",
+        "lcd/sml8.png",
+        "lcd/sml9.png"
+      ],
+      "hSpace": 0,
+      "alignH": "RIGHT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "w": 110
+    },
+    {
+      "id": "el_heart_icon",
+      "kind": "IMG",
+      "name": "Heart icon",
+      "x": 281,
+      "y": 348,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gHeart",
+      "alpha": 255,
+      "w": 28,
+      "h": 41,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/ic_heart.png"
+    },
+    {
+      "id": "el_heart_rate",
+      "kind": "TEXT_IMG",
+      "name": "Heart rate",
+      "x": 313,
+      "y": 348,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gHeart",
+      "alpha": 255,
+      "dataType": "HEART",
+      "images": [
+        "lcd/sml0.png",
+        "lcd/sml1.png",
+        "lcd/sml2.png",
+        "lcd/sml3.png",
+        "lcd/sml4.png",
+        "lcd/sml5.png",
+        "lcd/sml6.png",
+        "lcd/sml7.png",
+        "lcd/sml8.png",
+        "lcd/sml9.png"
+      ],
+      "hSpace": 0,
+      "alignH": "RIGHT",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "w": 66,
+      "invalid": "lcd/noreading.png"
+    },
+    {
+      "id": "el_night_light",
+      "kind": "IMG",
+      "name": "Night light",
+      "x": 36,
+      "y": 118,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 356,
+      "h": 292,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/clear.png",
+      "handle": "crystal"
+    },
+    {
+      "id": "el_tap_the_time_normal_inverted",
+      "kind": "TAP",
+      "name": "Tap the time: normal / inverted",
+      "x": 36,
+      "y": 209,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 356,
+      "h": 125,
+      "action": "theme",
+      "appUrl": "",
+      "note": ""
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 149,
+      "y": 303,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "images": [
+        "lcd/aweek1.png",
+        "lcd/aweek2.png",
+        "lcd/aweek3.png",
+        "lcd/aweek4.png",
+        "lcd/aweek5.png",
+        "lcd/aweek6.png",
+        "lcd/aweek7.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 224,
+      "y": 303,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "images": [
+        "lcd/aday0.png",
+        "lcd/aday1.png",
+        "lcd/aday2.png",
+        "lcd/aday3.png",
+        "lcd/aday4.png",
+        "lcd/aday5.png",
+        "lcd/aday6.png",
+        "lcd/aday7.png",
+        "lcd/aday8.png",
+        "lcd/aday9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 226,
+      "y": 169,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "images": [
+        "lcd/abig0.png",
+        "lcd/abig1.png",
+        "lcd/abig2.png",
+        "lcd/abig3.png",
+        "lcd/abig4.png",
+        "lcd/abig5.png",
+        "lcd/abig6.png",
+        "lcd/abig7.png",
+        "lcd/abig8.png",
+        "lcd/abig9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_colon_aod",
+      "kind": "IMG",
+      "name": "Colon AOD",
+      "x": 208,
+      "y": 169,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "w": 19,
+      "h": 113,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "lcd/acolon.png"
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 90,
+      "y": 169,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 1,
+      "images": [
+        "lcd/abig0.png",
+        "lcd/abig1.png",
+        "lcd/abig2.png",
+        "lcd/abig3.png",
+        "lcd/abig4.png",
+        "lcd/abig5.png",
+        "lcd/abig6.png",
+        "lcd/abig7.png",
+        "lcd/abig8.png",
+        "lcd/abig9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "lcd/plate.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "lcd/plate__t1.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "lcd/glow.png",
+      "width": 364,
+      "height": 300
+    },
+    {
+      "name": "lcd/glow__t1.png",
+      "width": 364,
+      "height": 300
+    },
+    {
+      "name": "lcd/blank.png",
+      "width": 364,
+      "height": 300
+    },
+    {
+      "name": "lcd/big0.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big0__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big1__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big2.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big2__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big3.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big3__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big4.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big4__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big5.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big5__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big6.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big6__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big7.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big7__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big8.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big8__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big9.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/big9__t1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/sec0.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec0__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec1__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec2.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec2__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec3.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec3__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec4.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec4__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec5.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec5__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec6.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec6__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec7.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec7__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec8.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec8__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec9.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/sec9__t1.png",
+      "width": 34,
+      "height": 63
+    },
+    {
+      "name": "lcd/day0.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day0__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day1__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day2.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day2__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day3.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day3__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day4.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day4__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day5.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day5__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day6.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day6__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day7.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day7__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day8.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day8__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day9.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/day9__t1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/sml0.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml0__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml1__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml2.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml2__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml3.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml3__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml4.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml4__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml5.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml5__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml6.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml6__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml7.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml7__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml8.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml8__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml9.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/sml9__t1.png",
+      "width": 22,
+      "height": 41
+    },
+    {
+      "name": "lcd/week1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week1__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week2.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week2__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week3.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week3__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week4.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week4__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week5.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week5__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week6.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week6__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week7.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/week7__t1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/colon.png",
+      "width": 19,
+      "height": 113
+    },
+    {
+      "name": "lcd/colon__t1.png",
+      "width": 19,
+      "height": 113
+    },
+    {
+      "name": "lcd/noreading.png",
+      "width": 66,
+      "height": 41
+    },
+    {
+      "name": "lcd/noreading__t1.png",
+      "width": 66,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_heart.png",
+      "width": 28,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_heart__t1.png",
+      "width": 28,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_step.png",
+      "width": 27,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_step__t1.png",
+      "width": 27,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt1.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt1__t1.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt2.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt2__t1.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt3.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt3__t1.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt4.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ic_batt4__t1.png",
+      "width": 25,
+      "height": 41
+    },
+    {
+      "name": "lcd/ghost.png",
+      "width": 356,
+      "height": 292
+    },
+    {
+      "name": "lcd/ghost__t1.png",
+      "width": 356,
+      "height": 292
+    },
+    {
+      "name": "lcd/veil.png",
+      "width": 356,
+      "height": 292
+    },
+    {
+      "name": "lcd/veil__t1.png",
+      "width": 356,
+      "height": 292
+    },
+    {
+      "name": "lcd/clear.png",
+      "width": 356,
+      "height": 292
+    },
+    {
+      "name": "lcd/abig0.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig1.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig2.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig3.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig4.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig5.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig6.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig7.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig8.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/abig9.png",
+      "width": 58,
+      "height": 113
+    },
+    {
+      "name": "lcd/aday0.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday1.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday2.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday3.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday4.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday5.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday6.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday7.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday8.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aday9.png",
+      "width": 30,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek1.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek2.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek3.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek4.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek5.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek6.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/aweek7.png",
+      "width": 61,
+      "height": 47
+    },
+    {
+      "name": "lcd/acolon.png",
+      "width": 19,
+      "height": 113
+    }
+  ],
+  "savePath": null,
+  "optimizePng": "lossless",
+  "themes": {
+    "accent": "#a3ad92",
+    "list": [
+      {
+        "name": "Inverted",
+        "color": "#14181a"
+      }
+    ],
+    "recolored": [
+      "lcd/plate.png",
+      "lcd/glow.png",
+      "lcd/big0.png",
+      "lcd/big1.png",
+      "lcd/big2.png",
+      "lcd/big3.png",
+      "lcd/big4.png",
+      "lcd/big5.png",
+      "lcd/big6.png",
+      "lcd/big7.png",
+      "lcd/big8.png",
+      "lcd/big9.png",
+      "lcd/sec0.png",
+      "lcd/sec1.png",
+      "lcd/sec2.png",
+      "lcd/sec3.png",
+      "lcd/sec4.png",
+      "lcd/sec5.png",
+      "lcd/sec6.png",
+      "lcd/sec7.png",
+      "lcd/sec8.png",
+      "lcd/sec9.png",
+      "lcd/day0.png",
+      "lcd/day1.png",
+      "lcd/day2.png",
+      "lcd/day3.png",
+      "lcd/day4.png",
+      "lcd/day5.png",
+      "lcd/day6.png",
+      "lcd/day7.png",
+      "lcd/day8.png",
+      "lcd/day9.png",
+      "lcd/sml0.png",
+      "lcd/sml1.png",
+      "lcd/sml2.png",
+      "lcd/sml3.png",
+      "lcd/sml4.png",
+      "lcd/sml5.png",
+      "lcd/sml6.png",
+      "lcd/sml7.png",
+      "lcd/sml8.png",
+      "lcd/sml9.png",
+      "lcd/week1.png",
+      "lcd/week2.png",
+      "lcd/week3.png",
+      "lcd/week4.png",
+      "lcd/week5.png",
+      "lcd/week6.png",
+      "lcd/week7.png",
+      "lcd/colon.png",
+      "lcd/noreading.png",
+      "lcd/ic_heart.png",
+      "lcd/ic_step.png",
+      "lcd/ic_batt1.png",
+      "lcd/ic_batt2.png",
+      "lcd/ic_batt3.png",
+      "lcd/ic_batt4.png",
+      "lcd/ghost.png",
+      "lcd/veil.png"
+    ]
+  },
+  "userImports": "import { Time as GlowTime } from '@zos/sensor'\nimport * as glowSensors from '@zos/sensor'",
+  "userCode": "// <night-glow>\n// At night (sunset to sunrise, from the watch's own weather data; 18:00 to 06:00 when it has none) every wake-up lights the display blue for 5 seconds.\n{\n  const GLOW_MS = 5000\n  const glowClock = new GlowTime()\n  let glowTimer = null\n  const glowSwap = (widget, spot, file) => {\n    widget.setProperty(ui.prop.MORE, { x: pxv(spot.x), y: pxv(spot.y), w: pxv(spot.w), h: pxv(spot.h), src: A(file) })\n  }\n  // the lit display behind the characters, and the light around them\n  const glowPicture = (lit) => {\n    glowSwap(W.nightglow, LAYOUT.nightglow, lit ? 'lcd/glow.png' : 'lcd/blank.png')\n    glowSwap(W.crystal, LAYOUT.crystal, lit ? 'lcd/veil.png' : 'lcd/clear.png')\n  }\n  const glowIsNight = () => {\n    let rise = 6 * 60, set = 18 * 60\n    try {\n      const forecast = new glowSensors.Weather().getForecast()\n      const today = forecast.tideData.data[0]\n      if (today.sunrise && today.sunset) { rise = today.sunrise.hour * 60 + today.sunrise.minute; set = today.sunset.hour * 60 + today.sunset.minute }\n    } catch (e) {}\n    const now = glowClock.getHours() * 60 + glowClock.getMinutes()\n    return now < rise || now >= set\n  }\n  const glowOff = () => {\n    if (glowTimer) { clearTimeout(glowTimer); glowTimer = null }\n    glowPicture(false)\n  }\n  const glowWake = () => {\n    glowOff()\n    if (!glowIsNight()) return\n    glowPicture(true)\n    glowTimer = setTimeout(glowOff, GLOW_MS)\n  }\n  ui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: glowWake, pause_call: glowOff })\n  glowWake()\n}\n// </night-glow>\n"
+}

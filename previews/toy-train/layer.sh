@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# usage: layer.sh <name>   one depth layer of the Meadow scene, edited from meadow.png so every layer lines up
+n=$1; O=/Volumes/Projects/Projects/dialcraft/previews/toy-train; SP=/private/tmp/claude-501/-Users-calinbelut--claude-spares-spare-XWgKkN/9f62a36f-1a72-4b37-82af-4978ede90f8a/scratchpad
+KEEP="Keep the same framing, size, scale, colours and cartoon style as the attached image; every kept element stays exactly where it is, nothing moves or resizes."
+MG="Everything else must be plain, flat, solid magenta #FF00FF with no shading, no outline glow and no shadows on it."
+SRC=$O/meadow.png
+case $n in
+far) P="Edit the attached image. Keep ONLY the far background: the pink-blue sky with clouds, the kite, the patchwork quilt hills, the toy building blocks castle and the wind-up robot on the hill. Remove the green hills with trees, the pond, the duck, all the fruit trees, the fence, the teddy bear, the bunny, the train, the soldiers and everything in the foreground; continue the quilt hills and green hills naturally behind them so the picture is complete edge to edge with no magenta. $KEEP";;
+mid) P="Edit the attached image. Keep ONLY the middle ground: the green rolling hills, the pond with the rubber duck, and the six fruit trees (apple, orange, cherry, pear, gumdrop, lollipop) with the sleeping bunny. $MG So the sky, the patchwork hills, the castle, the robot and kite, the fence, the teddy bear, the train, the soldiers and all foreground must be flat magenta. $KEEP";;
+fence) P="Edit the attached image. Keep ONLY the wooden fence with its flowers, the teddy bear with the butterfly net and butterfly, and the strip of green lawn with flowers behind the train track. $MG So the sky, hills, trees, bunny, pond, duck, the train and track, the soldiers and the foreground must all be flat magenta. $KEEP";;
+train) P="Edit the attached image. Keep ONLY the tin toy train with its five wagons carrying the digits 1 0 : 0 9, the conductor in the cab, the steam puffs and the railway track with sleepers. $MG So everything else (sky, hills, trees, fence, teddy bear, soldiers, grass, toys) must be flat magenta. Keep the steam puffs. $KEEP";;
+front) P="Edit the attached image. Keep ONLY the front foreground: the five saluting toy soldiers, the tall front grass, the jack-in-the-box clown, the rag doll with the red balloon, the spinning top and the pink flowers in the front. $MG So the sky, hills, trees, fence, teddy bear, the train and track must be flat magenta. $KEEP";;
+wood) P="Edit the attached image. Replace ONLY the tin toy train with a painted WOODEN toy train: a chunky red and yellow wooden locomotive with a wooden chimney and a small wooden conductor in the cab, wooden wagons in yellow with blue blocks, each wagon carrying one big chunky white digit, still reading 1 0 : 0 9 with the two stacked balls as the colon, wooden wheels with gold hub caps, white steam puffs unchanged. Keep EVERYTHING else (every toy, tree, hill, the fence, the soldiers, the track position) exactly identical.";;
+esac
+$SP/gpt-edit.sh "$P" $O/layers/$n.png $SRC > $O/layers/log-$n.txt 2>&1

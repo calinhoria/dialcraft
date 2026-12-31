@@ -134,7 +134,7 @@ recipe, previews and output in a scratch folder (not in the repo).
 - **Weekday + day row: always `dateRow()` from `examples/animated/kit.js`, then run `check_text_layout.py`.** Placing the weekday and the day
   by hand always leaves them 1-13 px apart (names differ in width and ink height). In a recipe, add a script step with the kit, then
   `wd = E('Weekday'); wd.labelAlign = 'right'; rerenderGlyphLayers(); await loadAllImages(); park(['Weekday','Day']); await dateRow(195, cy, 10)`
-  (a `script` step starting with the contents of kit.js; see `sample-watchfaces/cola-galore/gen.js`). Before hand-over run
+  (a `script` step starting with the contents of kit.js; see `sample-watchfaces/bip-6/cola-galore/gen.js`). Before hand-over run
   `python3 .claude/skills/create-amazfit-watchface/check_text_layout.py recipe.json` (and `--mode aod`): it renders only the text layers and
   exits non-zero if text is too small (see the readability rule) or words in one row do not share a top and bottom line or a row is off-centre. Never build a measuring recipe by
   filtering steps on a word like "handle": the kit contains it and the date step silently vanishes.

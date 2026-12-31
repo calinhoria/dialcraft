@@ -1,0 +1,21 @@
+/private/tmp/claude-501/-Users-calinbelut--claude-spares-spare-XWgKkN/9f62a36f-1a72-4b37-82af-4978ede90f8a/scratchpad/gpt-edit.sh: line 16: 32243 Terminated: 15          codex exec --skip-git-repo-check -s workspace-write -C "$wd" "$full" "${args[@]}" < /dev/null > "$log" 2>&1
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/zsh -lc 'ls -l 1.png' in /var/folders/tn/gpmxh54s1lv18s_0ffblv__c0000gn/T/gpt-edit.SAPf9m
+ succeeded in 0ms:
+-rw-r--r--@ 1 calinbelut  staff  2090478 Dec  1 18:16 1.png
+

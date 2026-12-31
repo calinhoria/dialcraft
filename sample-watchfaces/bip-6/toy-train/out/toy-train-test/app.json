@@ -1,0 +1,67 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 2024180,
+    "appName": "Toy Train",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "icon": "images/preview.png",
+    "cover": [
+      "images/preview.png"
+    ],
+    "vender": "dialcraft",
+    "description": "A toy steam train carries the time while the camera follows it and a toy world scrolls past in layers: toys of every kin"
+  },
+  "permissions": [
+    "device:os.accelerometer"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "4.0",
+      "target": "4.0",
+      "minVersion": "4.0"
+    },
+    "type": 0
+  },
+  "targets": {
+    "bip-6": {
+      "module": {
+        "watchface": {
+          "path": "watchface/bip-6/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "st": "s",
+          "sr": "w390",
+          "deviceSource": 9765120
+        },
+        {
+          "st": "s",
+          "sr": "w390",
+          "deviceSource": 9765121
+        },
+        {
+          "st": "s",
+          "sr": "w390",
+          "deviceSource": 10158337
+        }
+      ],
+      "designWidth": 390
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Toy Train",
+      "icon": "images/preview.png"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

@@ -1,0 +1,2315 @@
+{
+  "version": 1,
+  "name": "Toy Train",
+  "device": "bip-6",
+  "appId": 2024180,
+  "vender": "dialcraft",
+  "description": "A toy steam train carries the time while the camera follows it and a toy world scrolls past in layers: toys of every kind appear at random, the wheels turn, the smoke rises and a tilt of the wrist moves the view. Tap the train to switch between the tin and the wooden toy.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gSky": "Sky toys",
+    "gFar": "Far hills",
+    "gMid": "Mid hills",
+    "gFence": "Fence",
+    "gTrack": "Track",
+    "gTrain": "Train",
+    "gClock": "Clock",
+    "gAod": "Always-on clock",
+    "gFront": "Front grass"
+  },
+  "elements": [
+    {
+      "id": "elmx514nz77kh",
+      "kind": "IMG",
+      "name": "Sky and lawn",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/sky.png"
+    },
+    {
+      "id": "elmx514o44131",
+      "kind": "IMG",
+      "name": "sky toy 1",
+      "x": 215,
+      "y": 62,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-sky-0.png",
+      "images": [
+        "tt/toy-sky-0.png",
+        "tt/toy-sky-1.png",
+        "tt/toy-sky-2.png",
+        "tt/toy-sky-3.png",
+        "tt/toy-sky-4.png",
+        "tt/toy-sky-5.png",
+        "tt/toy-sky-6.png",
+        "tt/toy-sky-7.png",
+        "tt/blank.png"
+      ],
+      "handle": "skyt0"
+    },
+    {
+      "id": "elmx514o887bs",
+      "kind": "IMG",
+      "name": "sky toy 2",
+      "x": 40,
+      "y": 122,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-sky-3.png",
+      "images": [
+        "tt/toy-sky-3.png",
+        "tt/toy-sky-0.png",
+        "tt/toy-sky-1.png",
+        "tt/toy-sky-2.png",
+        "tt/toy-sky-4.png",
+        "tt/toy-sky-5.png",
+        "tt/toy-sky-6.png",
+        "tt/toy-sky-7.png",
+        "tt/blank.png"
+      ],
+      "handle": "skyt1"
+    },
+    {
+      "id": "elmx514ocf3db",
+      "kind": "IMG",
+      "name": "sky toy 3",
+      "x": 290,
+      "y": 40,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-sky-1.png",
+      "images": [
+        "tt/toy-sky-1.png",
+        "tt/toy-sky-0.png",
+        "tt/toy-sky-2.png",
+        "tt/toy-sky-3.png",
+        "tt/toy-sky-4.png",
+        "tt/toy-sky-5.png",
+        "tt/toy-sky-6.png",
+        "tt/toy-sky-7.png",
+        "tt/blank.png"
+      ],
+      "handle": "skyt2"
+    },
+    {
+      "id": "elmx514odg2xe",
+      "kind": "IMG",
+      "name": "far B",
+      "x": 0,
+      "y": 119,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFar",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-far-1.png",
+      "handle": "far1"
+    },
+    {
+      "id": "elmx514oe13nj",
+      "kind": "IMG",
+      "name": "far A",
+      "x": 0,
+      "y": 119,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFar",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-far-0.png",
+      "handle": "far0"
+    },
+    {
+      "id": "elmx514oi01ei",
+      "kind": "IMG",
+      "name": "far toy 1",
+      "x": 20,
+      "y": 140,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFar",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-far-0.png",
+      "images": [
+        "tt/toy-far-0.png",
+        "tt/toy-far-1.png",
+        "tt/toy-far-2.png",
+        "tt/toy-far-3.png",
+        "tt/toy-far-4.png",
+        "tt/toy-far-5.png",
+        "tt/toy-far-6.png",
+        "tt/toy-far-7.png",
+        "tt/blank.png"
+      ],
+      "handle": "fart0"
+    },
+    {
+      "id": "elmx514om633k",
+      "kind": "IMG",
+      "name": "far toy 2",
+      "x": 250,
+      "y": 140,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFar",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-far-3.png",
+      "images": [
+        "tt/toy-far-3.png",
+        "tt/toy-far-0.png",
+        "tt/toy-far-1.png",
+        "tt/toy-far-2.png",
+        "tt/toy-far-4.png",
+        "tt/toy-far-5.png",
+        "tt/toy-far-6.png",
+        "tt/toy-far-7.png",
+        "tt/blank.png"
+      ],
+      "handle": "fart1"
+    },
+    {
+      "id": "elmx514oqc7jy",
+      "kind": "IMG",
+      "name": "far toy 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFar",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/blank.png",
+      "images": [
+        "tt/blank.png",
+        "tt/toy-far-0.png",
+        "tt/toy-far-1.png",
+        "tt/toy-far-2.png",
+        "tt/toy-far-3.png",
+        "tt/toy-far-4.png",
+        "tt/toy-far-5.png",
+        "tt/toy-far-6.png",
+        "tt/toy-far-7.png"
+      ],
+      "handle": "fart2"
+    },
+    {
+      "id": "elmx514orc6sa",
+      "kind": "IMG",
+      "name": "mid B",
+      "x": 0,
+      "y": 186,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gMid",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-mid-1.png",
+      "handle": "mid1"
+    },
+    {
+      "id": "elmx514orw1ay",
+      "kind": "IMG",
+      "name": "mid A",
+      "x": 0,
+      "y": 186,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gMid",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-mid-0.png",
+      "handle": "mid0"
+    },
+    {
+      "id": "elmx514owe1s7",
+      "kind": "IMG",
+      "name": "mid toy 1",
+      "x": 40,
+      "y": 160,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gMid",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-mid-0.png",
+      "images": [
+        "tt/toy-mid-0.png",
+        "tt/toy-mid-1.png",
+        "tt/toy-mid-2.png",
+        "tt/toy-mid-3.png",
+        "tt/toy-mid-4.png",
+        "tt/toy-mid-5.png",
+        "tt/toy-mid-6.png",
+        "tt/toy-mid-7.png",
+        "tt/toy-mid-8.png",
+        "tt/blank.png"
+      ],
+      "handle": "midt0"
+    },
+    {
+      "id": "elmx514p1026w",
+      "kind": "IMG",
+      "name": "mid toy 2",
+      "x": 270,
+      "y": 160,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gMid",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-mid-5.png",
+      "images": [
+        "tt/toy-mid-5.png",
+        "tt/toy-mid-0.png",
+        "tt/toy-mid-1.png",
+        "tt/toy-mid-2.png",
+        "tt/toy-mid-3.png",
+        "tt/toy-mid-4.png",
+        "tt/toy-mid-6.png",
+        "tt/toy-mid-7.png",
+        "tt/toy-mid-8.png",
+        "tt/blank.png"
+      ],
+      "handle": "midt1"
+    },
+    {
+      "id": "elmx514p5l5e0",
+      "kind": "IMG",
+      "name": "mid toy 3",
+      "x": 160,
+      "y": 190,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gMid",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-mid-6.png",
+      "images": [
+        "tt/toy-mid-6.png",
+        "tt/toy-mid-0.png",
+        "tt/toy-mid-1.png",
+        "tt/toy-mid-2.png",
+        "tt/toy-mid-3.png",
+        "tt/toy-mid-4.png",
+        "tt/toy-mid-5.png",
+        "tt/toy-mid-7.png",
+        "tt/toy-mid-8.png",
+        "tt/blank.png"
+      ],
+      "handle": "midt2"
+    },
+    {
+      "id": "elmx514p6m42r",
+      "kind": "IMG",
+      "name": "fence B",
+      "x": 0,
+      "y": 229,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFence",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-fence-1.png",
+      "handle": "fence1"
+    },
+    {
+      "id": "elmx514p7b1k8",
+      "kind": "IMG",
+      "name": "fence A",
+      "x": 0,
+      "y": 229,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFence",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-fence-0.png",
+      "handle": "fence0"
+    },
+    {
+      "id": "elmx514pcl3uh",
+      "kind": "IMG",
+      "name": "fence toy 1",
+      "x": 110,
+      "y": 250,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFence",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-fence-7.png",
+      "images": [
+        "tt/toy-fence-7.png",
+        "tt/toy-fence-0.png",
+        "tt/toy-fence-1.png",
+        "tt/toy-fence-2.png",
+        "tt/toy-fence-3.png",
+        "tt/toy-fence-4.png",
+        "tt/toy-fence-5.png",
+        "tt/toy-fence-6.png",
+        "tt/toy-fence-8.png",
+        "tt/toy-fence-9.png",
+        "tt/blank.png"
+      ],
+      "handle": "fencet0"
+    },
+    {
+      "id": "elmx514php2zv",
+      "kind": "IMG",
+      "name": "fence toy 2",
+      "x": 300,
+      "y": 250,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFence",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-fence-1.png",
+      "images": [
+        "tt/toy-fence-1.png",
+        "tt/toy-fence-0.png",
+        "tt/toy-fence-2.png",
+        "tt/toy-fence-3.png",
+        "tt/toy-fence-4.png",
+        "tt/toy-fence-5.png",
+        "tt/toy-fence-6.png",
+        "tt/toy-fence-7.png",
+        "tt/toy-fence-8.png",
+        "tt/toy-fence-9.png",
+        "tt/blank.png"
+      ],
+      "handle": "fencet1"
+    },
+    {
+      "id": "elmx514pmsp6",
+      "kind": "IMG",
+      "name": "fence toy 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFence",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/blank.png",
+      "images": [
+        "tt/blank.png",
+        "tt/toy-fence-0.png",
+        "tt/toy-fence-1.png",
+        "tt/toy-fence-2.png",
+        "tt/toy-fence-3.png",
+        "tt/toy-fence-4.png",
+        "tt/toy-fence-5.png",
+        "tt/toy-fence-6.png",
+        "tt/toy-fence-7.png",
+        "tt/toy-fence-8.png",
+        "tt/toy-fence-9.png"
+      ],
+      "handle": "fencet2"
+    },
+    {
+      "id": "elmx514pnq2ya",
+      "kind": "IMG",
+      "name": "track B",
+      "x": 0,
+      "y": 331,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrack",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/track-1.png",
+      "handle": "track1"
+    },
+    {
+      "id": "elmx514poa56z",
+      "kind": "IMG",
+      "name": "track A",
+      "x": 0,
+      "y": 331,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrack",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/track-0.png",
+      "handle": "track0"
+    },
+    {
+      "id": "elmx514ppn1bw",
+      "kind": "IMG",
+      "name": "Train wood",
+      "x": 0,
+      "y": 174,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/train-wood.png",
+      "handle": "trainw"
+    },
+    {
+      "id": "elmx514pqg4zp",
+      "kind": "IMG",
+      "name": "Train",
+      "x": 0,
+      "y": 174,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/train-tin.png",
+      "handle": "train"
+    },
+    {
+      "id": "elmx514pr22fw",
+      "kind": "IMG",
+      "name": "Wheel 1 wood",
+      "x": 17,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-0.png",
+      "handle": "wk0",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pro3dt",
+      "kind": "IMG",
+      "name": "Wheel 1",
+      "x": 17,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-0.png",
+      "handle": "wh0",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514psb1cc",
+      "kind": "IMG",
+      "name": "Wheel 2 wood",
+      "x": 37,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-1.png",
+      "handle": "wk1",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514psx1ka",
+      "kind": "IMG",
+      "name": "Wheel 2",
+      "x": 37,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-1.png",
+      "handle": "wh1",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514ptk6sr",
+      "kind": "IMG",
+      "name": "Wheel 3 wood",
+      "x": 74,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-2.png",
+      "handle": "wk2",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pu71nd",
+      "kind": "IMG",
+      "name": "Wheel 3",
+      "x": 74,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-2.png",
+      "handle": "wh2",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514puu3d",
+      "kind": "IMG",
+      "name": "Wheel 4 wood",
+      "x": 94,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-3.png",
+      "handle": "wk3",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pvh4rl",
+      "kind": "IMG",
+      "name": "Wheel 4",
+      "x": 94,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-3.png",
+      "handle": "wh3",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pw66be",
+      "kind": "IMG",
+      "name": "Wheel 5 wood",
+      "x": 130,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-4.png",
+      "handle": "wk4",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pwu2cl",
+      "kind": "IMG",
+      "name": "Wheel 5",
+      "x": 130,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-4.png",
+      "handle": "wh4",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pxi7mu",
+      "kind": "IMG",
+      "name": "Wheel 6 wood",
+      "x": 166,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-5.png",
+      "handle": "wk5",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514py52bs",
+      "kind": "IMG",
+      "name": "Wheel 6",
+      "x": 166,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-5.png",
+      "handle": "wh5",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pyut2",
+      "kind": "IMG",
+      "name": "Wheel 7 wood",
+      "x": 187,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-6.png",
+      "handle": "wk6",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514pzm4yw",
+      "kind": "IMG",
+      "name": "Wheel 7",
+      "x": 187,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-6.png",
+      "handle": "wh6",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514q0p55g",
+      "kind": "IMG",
+      "name": "Wheel 8 wood",
+      "x": 224,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-7.png",
+      "handle": "wk7",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514q1e6af",
+      "kind": "IMG",
+      "name": "Wheel 8",
+      "x": 224,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-7.png",
+      "handle": "wh7",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514q232x6",
+      "kind": "IMG",
+      "name": "Wheel 9 wood",
+      "x": 244,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-8.png",
+      "handle": "wk8",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514q2s2b6",
+      "kind": "IMG",
+      "name": "Wheel 9",
+      "x": 244,
+      "y": 319,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-8.png",
+      "handle": "wh8",
+      "centerX": 8,
+      "centerY": 8
+    },
+    {
+      "id": "elmx514q3iy2",
+      "kind": "IMG",
+      "name": "Wheel 10 wood",
+      "x": 280,
+      "y": 295,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-9.png",
+      "handle": "wk9",
+      "centerX": 20,
+      "centerY": 20
+    },
+    {
+      "id": "elmx514q47h8",
+      "kind": "IMG",
+      "name": "Wheel 10",
+      "x": 280,
+      "y": 295,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-9.png",
+      "handle": "wh9",
+      "centerX": 20,
+      "centerY": 20
+    },
+    {
+      "id": "elmx514q4z1ed",
+      "kind": "IMG",
+      "name": "Wheel 11 wood",
+      "x": 320,
+      "y": 315,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-10.png",
+      "handle": "wk10",
+      "centerX": 11,
+      "centerY": 11
+    },
+    {
+      "id": "elmx514q5u31a",
+      "kind": "IMG",
+      "name": "Wheel 11",
+      "x": 320,
+      "y": 315,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-10.png",
+      "handle": "wh10",
+      "centerX": 11,
+      "centerY": 11
+    },
+    {
+      "id": "elmx514q6waf",
+      "kind": "IMG",
+      "name": "Wheel 12 wood",
+      "x": 343,
+      "y": 313,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-wood-11.png",
+      "handle": "wk11",
+      "centerX": 11,
+      "centerY": 11
+    },
+    {
+      "id": "elmx514q7n6vu",
+      "kind": "IMG",
+      "name": "Wheel 12",
+      "x": 343,
+      "y": 313,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 1,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/wheel-tin-11.png",
+      "handle": "wh11",
+      "centerX": 11,
+      "centerY": 11
+    },
+    {
+      "id": "elmx514q9h54g",
+      "kind": "IMG",
+      "name": "Smoke 1",
+      "x": 341,
+      "y": 207,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/smoke-1.png",
+      "images": [
+        "tt/smoke-1.png",
+        "tt/smoke-0.png",
+        "tt/smoke-2.png",
+        "tt/smoke-3.png"
+      ],
+      "handle": "sm0"
+    },
+    {
+      "id": "elmx514qbcot",
+      "kind": "IMG",
+      "name": "Smoke 2",
+      "x": 329,
+      "y": 185,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/smoke-2.png",
+      "images": [
+        "tt/smoke-2.png",
+        "tt/smoke-0.png",
+        "tt/smoke-1.png",
+        "tt/smoke-3.png"
+      ],
+      "handle": "sm1"
+    },
+    {
+      "id": "elmx514qd63b6",
+      "kind": "IMG",
+      "name": "Smoke 3",
+      "x": 317,
+      "y": 163,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gTrain",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/smoke-3.png",
+      "images": [
+        "tt/smoke-3.png",
+        "tt/smoke-0.png",
+        "tt/smoke-1.png",
+        "tt/smoke-2.png"
+      ],
+      "handle": "sm2"
+    },
+    {
+      "id": "elmx514qochq",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 13,
+      "y": 243,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": -2,
+      "images": [
+        "tt/d0.png",
+        "tt/d1.png",
+        "tt/d2.png",
+        "tt/d3.png",
+        "tt/d4.png",
+        "tt/d5.png",
+        "tt/d6.png",
+        "tt/d7.png",
+        "tt/d8.png",
+        "tt/d9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      },
+      "alignH": "LEFT"
+    },
+    {
+      "id": "elmx514qq15ql",
+      "kind": "IMG",
+      "name": "Colon",
+      "x": 129,
+      "y": 243,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/colon.png"
+    },
+    {
+      "id": "elmx514qqn4do",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 158,
+      "y": 243,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 3,
+      "images": [
+        "tt/d0.png",
+        "tt/d1.png",
+        "tt/d2.png",
+        "tt/d3.png",
+        "tt/d4.png",
+        "tt/d5.png",
+        "tt/d6.png",
+        "tt/d7.png",
+        "tt/d8.png",
+        "tt/d9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      },
+      "alignH": "LEFT"
+    },
+    {
+      "id": "elmx514qs0169",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 74,
+      "y": 194,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 2,
+      "images": [
+        "tt/dim0.png",
+        "tt/dim1.png",
+        "tt/dim2.png",
+        "tt/dim3.png",
+        "tt/dim4.png",
+        "tt/dim5.png",
+        "tt/dim6.png",
+        "tt/dim7.png",
+        "tt/dim8.png",
+        "tt/dim9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      },
+      "alignH": "LEFT"
+    },
+    {
+      "id": "elmx514qtc2oh",
+      "kind": "IMG",
+      "name": "Colon AOD",
+      "x": 185,
+      "y": 194,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/colon-dim.png"
+    },
+    {
+      "id": "elmx514qtz6qm",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 204,
+      "y": 194,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 2,
+      "images": [
+        "tt/dim0.png",
+        "tt/dim1.png",
+        "tt/dim2.png",
+        "tt/dim3.png",
+        "tt/dim4.png",
+        "tt/dim5.png",
+        "tt/dim6.png",
+        "tt/dim7.png",
+        "tt/dim8.png",
+        "tt/dim9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "glyph": {
+        "font": "Open Sans",
+        "size": 48,
+        "color": "#ffffff",
+        "weight": 400,
+        "variations": "",
+        "fill": "solid"
+      },
+      "alignH": "LEFT"
+    },
+    {
+      "id": "elmx514r1c7e6",
+      "kind": "IMG",
+      "name": "front B",
+      "x": 0,
+      "y": 354,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFront",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-front-1.png",
+      "handle": "front1"
+    },
+    {
+      "id": "elmx514r2e5fs",
+      "kind": "IMG",
+      "name": "front A",
+      "x": 0,
+      "y": 354,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFront",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/strip-front-0.png",
+      "handle": "front0"
+    },
+    {
+      "id": "elmx514r7r7fq",
+      "kind": "IMG",
+      "name": "front toy 1",
+      "x": 12,
+      "y": 372,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFront",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-front-0.png",
+      "images": [
+        "tt/toy-front-0.png",
+        "tt/toy-front-1.png",
+        "tt/toy-front-2.png",
+        "tt/toy-front-3.png",
+        "tt/toy-front-4.png",
+        "tt/toy-front-5.png",
+        "tt/toy-front-6.png",
+        "tt/toy-front-7.png",
+        "tt/toy-front-8.png",
+        "tt/toy-front-9.png",
+        "tt/blank.png"
+      ],
+      "handle": "frontt0"
+    },
+    {
+      "id": "elmx514rdc5cm",
+      "kind": "IMG",
+      "name": "front toy 2",
+      "x": 150,
+      "y": 376,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFront",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-front-3.png",
+      "images": [
+        "tt/toy-front-3.png",
+        "tt/toy-front-0.png",
+        "tt/toy-front-1.png",
+        "tt/toy-front-2.png",
+        "tt/toy-front-4.png",
+        "tt/toy-front-5.png",
+        "tt/toy-front-6.png",
+        "tt/toy-front-7.png",
+        "tt/toy-front-8.png",
+        "tt/toy-front-9.png",
+        "tt/blank.png"
+      ],
+      "handle": "frontt1"
+    },
+    {
+      "id": "elmx514riw4i5",
+      "kind": "IMG",
+      "name": "front toy 3",
+      "x": 300,
+      "y": 376,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFront",
+      "alpha": 255,
+      "w": 0,
+      "h": 0,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "tt/toy-front-5.png",
+      "images": [
+        "tt/toy-front-5.png",
+        "tt/toy-front-0.png",
+        "tt/toy-front-1.png",
+        "tt/toy-front-2.png",
+        "tt/toy-front-3.png",
+        "tt/toy-front-4.png",
+        "tt/toy-front-6.png",
+        "tt/toy-front-7.png",
+        "tt/toy-front-8.png",
+        "tt/toy-front-9.png",
+        "tt/blank.png"
+      ],
+      "handle": "frontt2"
+    },
+    {
+      "id": "elmx514rjnoi",
+      "kind": "TEXT",
+      "name": "Tap the train: tin / wood",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "text": "",
+      "color": "#ffffff",
+      "size": 32,
+      "alignH": "CENTER_H",
+      "alignV": "CENTER_V",
+      "lineSpace": 0,
+      "charSpace": 0,
+      "fontFile": "",
+      "weight": 400,
+      "fillType": "solid",
+      "color2": "#f0f",
+      "gradAngle": 90,
+      "cssGradient": "linear-gradient(90deg, #ffffff 0%, #7c3aed 100%)",
+      "outlineColor": "#000000",
+      "outlineWidth": 2,
+      "bold": false,
+      "italic": false,
+      "w": 390,
+      "h": 450,
+      "handle": "tap"
+    }
+  ],
+  "images": [
+    {
+      "name": "tt/sky.png",
+      "width": 390,
+      "height": 450
+    },
+    {
+      "name": "tt/toy-sky-0.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-1.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-2.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-3.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-4.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-5.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-6.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/toy-sky-7.png",
+      "width": 90,
+      "height": 44
+    },
+    {
+      "name": "tt/blank.png",
+      "width": 4,
+      "height": 4
+    },
+    {
+      "name": "tt/strip-far-1.png",
+      "width": 390,
+      "height": 99
+    },
+    {
+      "name": "tt/strip-far-0.png",
+      "width": 390,
+      "height": 99
+    },
+    {
+      "name": "tt/toy-far-0.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-1.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-2.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-3.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-4.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-5.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-6.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/toy-far-7.png",
+      "width": 80,
+      "height": 78
+    },
+    {
+      "name": "tt/strip-mid-1.png",
+      "width": 390,
+      "height": 82
+    },
+    {
+      "name": "tt/strip-mid-0.png",
+      "width": 390,
+      "height": 82
+    },
+    {
+      "name": "tt/toy-mid-0.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-1.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-2.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-3.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-4.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-5.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-6.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-7.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/toy-mid-8.png",
+      "width": 100,
+      "height": 108
+    },
+    {
+      "name": "tt/strip-fence-1.png",
+      "width": 390,
+      "height": 87
+    },
+    {
+      "name": "tt/strip-fence-0.png",
+      "width": 390,
+      "height": 87
+    },
+    {
+      "name": "tt/toy-fence-7.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-0.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-1.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-2.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-3.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-4.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-5.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-6.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-8.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/toy-fence-9.png",
+      "width": 81,
+      "height": 66
+    },
+    {
+      "name": "tt/track-1.png",
+      "width": 390,
+      "height": 22
+    },
+    {
+      "name": "tt/track-0.png",
+      "width": 390,
+      "height": 22
+    },
+    {
+      "name": "tt/train-wood.png",
+      "width": 390,
+      "height": 162
+    },
+    {
+      "name": "tt/train-tin.png",
+      "width": 390,
+      "height": 162
+    },
+    {
+      "name": "tt/wheel-wood-0.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-0.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-1.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-1.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-2.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-2.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-3.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-3.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-4.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-4.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-5.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-5.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-6.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-6.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-7.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-7.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-8.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-tin-8.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "name": "tt/wheel-wood-9.png",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "name": "tt/wheel-tin-9.png",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "name": "tt/wheel-wood-10.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "tt/wheel-tin-10.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "tt/wheel-wood-11.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "tt/wheel-tin-11.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "tt/smoke-1.png",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "name": "tt/smoke-0.png",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "name": "tt/smoke-2.png",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "name": "tt/smoke-3.png",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "name": "tt/d0.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d1.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d2.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d3.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d4.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d5.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d6.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d7.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d8.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/d9.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim0.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim1.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim2.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim3.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim4.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim5.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim6.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim7.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim8.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/dim9.png",
+      "width": 54,
+      "height": 62
+    },
+    {
+      "name": "tt/colon.png",
+      "width": 16,
+      "height": 62
+    },
+    {
+      "name": "tt/colon-dim.png",
+      "width": 16,
+      "height": 62
+    },
+    {
+      "name": "font_1_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_1_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_2_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_3_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_0.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_1.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_2.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_3.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_4.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_5.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_6.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_7.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_8.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "font_4_9.png",
+      "width": 32,
+      "height": 42
+    },
+    {
+      "name": "tt/strip-front-1.png",
+      "width": 390,
+      "height": 96
+    },
+    {
+      "name": "tt/strip-front-0.png",
+      "width": 390,
+      "height": 96
+    },
+    {
+      "name": "tt/toy-front-0.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-1.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-2.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-3.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-4.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-5.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-6.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-7.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-8.png",
+      "width": 78,
+      "height": 72
+    },
+    {
+      "name": "tt/toy-front-9.png",
+      "width": 78,
+      "height": 72
+    }
+  ],
+  "savePath": null,
+  "userImports": "import * as sen from '@zos/sensor'\nimport { readFileSync, writeFileSync } from '@zos/fs'",
+  "userCode": "{\n// Toy Train: the camera follows a toy train; the world scrolls right to left in depth layers. Strips (2 pictures per layer) leapfrog, toys are\n// sprites that a spawner places at random along their layer's line (at most 3 per layer on screen, a pool of different objects per layer),\n// wheels turn, smoke rises, the tilt of the wrist nudges each layer a little. Tap the train for the other toy (tin / wood).\nconst DEBUG = false\nconst say = (m) => { if (DEBUG) console.log('[tt] ' + m) }\nconst G = {\"far\":{\"y\":119},\"mid\":{\"y\":186},\"fence\":{\"y\":229},\"front\":{\"y\":354},\"track\":{\"y\":331},\"train\":{\"x\":0,\"y\":174},\"wheels\":[[17,319,16],[37,319,16],[74,319,16],[94,319,16],[130,319,16],[166,319,16],[187,319,16],[224,319,16],[244,319,16],[280,295,40],[320,315,22],[343,313,22]],\"chim\":[364,236],\"toys\":{\"sky\":{\"w\":90,\"h\":44,\"n\":8},\"far\":{\"w\":80,\"h\":78,\"n\":8},\"mid\":{\"w\":100,\"h\":108,\"n\":9},\"fence\":{\"w\":81,\"h\":66,\"n\":10},\"front\":{\"w\":78,\"h\":72,\"n\":10}}}\nconst TICK = 50, V = 100                                  // ms per step; ground speed of the track in px/s\nconst SP = [8, 20, 40, 65, 100, 160]                       // px/s: clouds, far hills, mid, fence, track, front grass\nconst K = [0, 2, 4, 7, 0, 11]                              // tilt shift of a layer in px at full tilt (the train stays put)\nconst LAYERS = [\n  { id: 'sky', sp: 0, k: 0, strip: null, slots: 3, y: [14, 150], gap: [150, 320], pool: 8, w: G.toys.sky.w, h: G.toys.sky.h, base: false },\n  { id: 'far', sp: 1, k: 1, strip: 'far', slots: 3, y: [0, 0], gap: [130, 300], pool: 8, w: G.toys.far.w, h: G.toys.far.h, base: 218 },\n  { id: 'mid', sp: 2, k: 2, strip: 'mid', slots: 3, y: [0, 0], gap: [100, 260], pool: 9, w: G.toys.mid.w, h: G.toys.mid.h, base: 268 },\n  { id: 'fence', sp: 3, k: 3, strip: 'fence', slots: 3, y: [0, 0], gap: [70, 190], pool: 10, w: G.toys.fence.w, h: G.toys.fence.h, base: 316 },\n  { id: 'front', sp: 5, k: 5, strip: 'front', slots: 3, y: [0, 0], gap: [110, 300], pool: 10, w: G.toys.front.w, h: G.toys.front.h, base: 448 },\n]\nconst SCW = 390, SCH = 450\nconst M = { x: 0, y: 0, src: '' }\nlet tiltX = 0, tiltY = 0, rawX = 0, rawY = 0, theme = 0\nconst rnd = (a, b) => a + Math.random() * (b - a)\nconst pad = (L) => L\n// ---- strips (two pictures per layer, leapfrogging) and the track\nconst stripPos = (off) => { let a = -(off % 780); if (a > 390) a -= 780; if (a <= -390) a += 780; let b = a + 390; if (b > 390) b -= 780; return [a, b] }\nconst ST = {}\nfor (const nm of ['far', 'mid', 'fence', 'front', 'track']) ST[nm] = { w: [W[nm + '0'], W[nm + '1']], last: [-9999, -9999], off: 0 }\nconst moveStrips = () => {\n  const lay = [['far', 1, 1], ['mid', 2, 2], ['fence', 3, 3], ['front', 5, 5], ['track', 4, 4]]\n  for (let i = 0; i < lay.length; i++) {\n    const nm = lay[i][0], s = ST[nm], p = stripPos(Math.round(s.off)), dx = Math.round(tiltX * K[lay[i][2]]), dy = Math.round(tiltY * K[lay[i][2]] * 0.35)\n    for (let j = 0; j < 2; j++) {\n      const x = p[j] + dx, y = G[nm].y + dy, key = x * 1000 + y\n      if (key !== s.last[j]) { s.last[j] = key; s.w[j].setProperty(ui.prop.MORE, { x: x, y: y }) }\n    }\n  }\n}\n// ---- toy slots\nconst find = (list, suffix) => { for (let i = 0; i < list.length; i++) { const p = String(list[i]); if (p.slice(p.length - suffix.length) === suffix) return i } return 0 }\nconst SL = []                                                // every layer: slots with their pool pictures\nfor (let li = 0; li < LAYERS.length; li++) {\n  const L = LAYERS[li], o = { L: L, slots: [], nextGapPx: rnd(L.gap[0], L.gap[1]), lastPic: -1, sinceSpawn: 9999 }\n  for (let s = 0; s < L.slots; s++) { const f = F[L.id + 't' + s], map = []; for (let k = 0; k < L.pool; k++) map.push(find(f, 'toy-' + L.id + '-' + k + '.png')); map.push(find(f, 'blank.png')); o.slots.push({ w: W[L.id + 't' + s], f: f, map: map, on: false, x: 0, y: 0, pic: -1, shown: -1, lx: -9999, ly: -9999 }) }\n  SL.push(o)\n}\nconst BLANK = (o) => o.L.pool                                // the blank picture is the last one of every slot\nconst spawn = (o) => {\n  const L = o.L; let free = null\n  for (let s = 0; s < o.slots.length; s++) if (!o.slots[s].on) { free = o.slots[s]; break }\n  if (!free) return\n  const taken = {}; let k\n  for (let s = 0; s < o.slots.length; s++) if (o.slots[s].on) taken[o.slots[s].pic] = 1\n  const pick = []; for (k = 0; k < L.pool; k++) if (!taken[k] && k !== o.lastPic) pick.push(k)\n  const pic = pick[Math.floor(Math.random() * pick.length)]\n  free.on = true; free.pic = pic; free.x = SCW + 4; free.y = L.base === false ? Math.round(rnd(L.y[0], L.y[1])) : L.base - L.h + Math.round(rnd(-2, 4))\n  o.lastPic = pic; o.sinceSpawn = 0; o.nextGapPx = rnd(L.gap[0], L.gap[1]) + L.w\n}\nconst moveToys = (dt) => {\n  for (let li = 0; li < SL.length; li++) {\n    const o = SL[li], L = o.L, v = SP[L.sp] * dt / 1000; o.sinceSpawn += v\n    for (let s = 0; s < o.slots.length; s++) {\n      const t = o.slots[s]; if (!t.on) continue\n      t.x -= v\n      if (t.x < -L.w - 6) { t.on = false; t.pic = -1 }\n    }\n    if (o.sinceSpawn >= o.nextGapPx) spawn(o)\n  }\n}\nconst showToys = () => {\n  for (let li = 0; li < SL.length; li++) {\n    const o = SL[li], L = o.L\n    const dx = Math.round(tiltX * K[L.k]), dy = Math.round(tiltY * K[L.k] * 0.35)\n    for (let s = 0; s < o.slots.length; s++) {\n      const t = o.slots[s], x = t.on ? Math.round(t.x) + dx : 0, y = t.on ? t.y + dy : 0, pic = t.on ? t.pic : BLANK(o)\n      if (x !== t.lx || y !== t.ly || pic !== t.shown) { t.lx = x; t.ly = y; t.shown = pic; M.x = x; M.y = y; M.src = t.f[t.map[pic]]; t.w.setProperty(ui.prop.MORE, M) }\n    }\n  }\n}\nconst stepToys = (dt) => { moveToys(dt); showToys() }\n// ---- wheels and smoke\nconst WH = G.wheels, WL = []\nfor (let i = 0; i < WH.length; i++) WL.push({ t: W['wh' + i], k: W['wk' + i], lt: -1, lk: -1 })        // tin wheel and wood wheel: plain pictures with their pivot at the wheel's centre\nlet ang = 0\nconst stepWheels = () => {\n  ang = (ang + 9) % 360                                        // a fixed step per tick (never time-based: a slow tick would turn a symmetric wheel by half a spoke and look frozen)\n  for (let i = 0; i < WL.length; i++) {\n    const o = WL[i]\n    if (theme === 0) { if (ang !== o.lt) { o.lt = ang; o.t.setProperty(ui.prop.ANGLE, ang) } } else if (ang !== o.lk) { o.lk = ang; o.k.setProperty(ui.prop.ANGLE, ang) }\n  }\n}\nconst SMK = [W.sm0, W.sm1, W.sm2], SMF = [F.sm0, F.sm1, F.sm2], SMM = [0, 1, 2].map((i) => [0, 1, 2, 3].map((k) => find(F['sm' + i], 'smoke-' + k + '.png'))), SMS = [{ pic: -1, x: -1, y: -1 }, { pic: -1, x: -1, y: -1 }, { pic: -1, x: -1, y: -1 }]\nlet tSm = 0\nconst stepSmoke = (dt) => {\n  tSm += dt\n  for (let i = 0; i < 3; i++) {\n    const p = ((tSm / 3200) + i / 3) % 1, pic = Math.min(3, Math.floor(p * 4)), size = [14, 24, 34, 44][pic]\n    const cx = G.chim[0] - 38 * p + Math.sin(p * 6 + i) * 2.5, cy = G.chim[1] - 6 - 62 * p               // born at the chimney's rim, rises and trails back (the train moves right)\n    const xi = Math.round(cx - 23), yi = Math.round(cy - 23)                                  // the picture is a 46 px canvas with the puff centred in it\n    if (SMS[i].pic !== pic || SMS[i].x !== xi || SMS[i].y !== yi) { SMS[i] = { pic: pic, x: xi, y: yi }; M.x = xi; M.y = yi; M.src = SMF[i][SMM[i][pic]]; SMK[i].setProperty(ui.prop.MORE, M) }\n  }\n}\n// ---- tilt: the accelerometer, low-pass filtered\ntry {\n  const acc = new sen.Accelerometer(); acc.onChange(() => { const c = acc.getCurrent(); rawX = Math.max(-1, Math.min(1, c.x / 450)); rawY = Math.max(-1, Math.min(1, c.y / 450)) }); acc.start()\n} catch (e) { say('acc: ' + e) }\n// ---- theme: tap the train\nconst vis = (w, v) => { try { w.setProperty(ui.prop.VISIBLE, v) } catch (e) {} }\nconst applyTheme = () => {                                     // never set the train's picture from code (that hid the wheels): the two trains and wheel sets are separate layers, shown or hidden\n  vis(W.train, theme === 0); vis(W.trainw, theme === 1)\n  for (let i = 0; i < WL.length; i++) { vis(WL[i].t, theme === 0); vis(WL[i].k, theme === 1) }\n}\ntry { const t0 = readFileSync({ path: 'theme.txt', options: { encoding: 'utf8' } }); if (t0 === '1') theme = 1 } catch (e) {}\ntry { W.tap.addEventListener(ui.event.CLICK_UP, () => { theme = 1 - theme; applyTheme(); try { writeFileSync({ path: 'theme.txt', data: String(theme), options: { encoding: 'utf8' } }) } catch (e) {} }) } catch (e) { say('tap: ' + e) }\n// ---- loop\nlet timer = null, last = Date.now(), startedAt = last, pausedAt = 0\nconst tick = () => {\n  timer = null\n  try {\n    const now = Date.now(); let dt = now - last; last = now; if (dt > 200) dt = 200\n    tiltX += (rawX - tiltX) * 0.2; tiltY += (rawY - tiltY) * 0.2\n    for (const nm in ST) ST[nm].off += SP[nm === 'far' ? 1 : nm === 'mid' ? 2 : nm === 'fence' ? 3 : nm === 'front' ? 5 : 4] * dt / 1000\n    moveStrips(); stepToys(dt); stepWheels(); stepSmoke(dt)\n    if (DEBUG && dbg) { nT++; if (now - tW >= 2000) { let rb = '?'; try { rb = String((theme === 0 ? WL[0].t : WL[0].k).getProperty(ui.prop.ANGLE)) } catch (e) { rb = 'err' }; dbg.setProperty(ui.prop.TEXT, 'loop ' + (nT * 1000 / (now - tW)).toFixed(1) + '/s set ' + ang + ' got ' + rb); nT = 0; tW = now } }\n  } catch (e) { say('tick: ' + e) }\n  timer = setTimeout(tick, TICK)\n}\nlet dbg = null, nT = 0, tW = Date.now()\nif (DEBUG) { try { dbg = ui.createWidget(ui.widget.TEXT, { x: 0, y: 0, w: 390, h: 26, text: 'tt ...', text_size: 20, color: 0xffff00 }) } catch (e) {} }\nconst stop = () => { if (timer) { try { clearTimeout(timer) } catch (e) {} timer = null } }\nconst onPause = () => { if (Date.now() - startedAt < 1500) return; pausedAt = Date.now(); stop() }\nconst onResume = () => { if (Date.now() - startedAt < 1500) return; last = Date.now(); if (!timer) tick() }\nui.createWidget(ui.widget.WIDGET_DELEGATE, { pause_call: onPause, resume_call: onResume })\napplyTheme()\nfor (let i = 0; i < 480; i++) moveToys(50)                  // pre-roll 24 s of the world, so toys are already on screen at the start (state only, nothing is drawn)\nfor (const nm in ST) ST[nm].off = Math.floor(Math.random() * 780)\nlast = Date.now(); tick()\n\n}",
+  "optimizePng": "lossless"
+}

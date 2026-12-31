@@ -1,0 +1,10 @@
+Edit the attached picture: a photorealistic straight-on macro photograph of the empty dial of a pilot's wristwatch. Keep EVERY shape at exactly the same position, size and proportion, the same framing, the same materials, bevels, soft shadows and even diffuse light. Change only the colours, to an inverted light version:
+- the honeycomb-textured dial surface becomes matte light silver-grey (about #C9CBC8), the same fine hexagonal cells with soft grey gaps
+- the chapter ring around it becomes slightly darker matte grey; it still fades into pure black (#000000) outside the rounded rectangle, and the corners outside stay pure black
+- the fills of the hour marker blocks and of the numeral 12 become matte near-black (#141516); their thin bevelled metal frames stay dark grey
+- the floors of the two round sub-dials and of the octagonal sub-dial become matte very light warm grey (about #DEDDD8), still empty
+- the interiors of the two small windows become matte off-white, empty; the left one keeps its raised red outline
+- the lettering: PILOT becomes dark grey metal, AIR NAVIGATOR becomes deep amber-brown enamel, same letters, same places
+- the raised minute-ring segments become satin mid-grey
+- the bright white band on the rim of the bottom mini dial becomes matte near-black (#18191B); the steel parts of all rims and the frame of the 12 stay steel
+Strictly no: hands, centre pin, hole, extra text, logos, extra numbers, ticks, bezel, glass, reflections, glare, vignette, chrome.

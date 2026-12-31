@@ -1,0 +1,134 @@
+// Toy Train: the camera follows a toy train; the world scrolls right to left in depth layers. Strips (2 pictures per layer) leapfrog, toys are
+// sprites that a spawner places at random along their layer's line (at most 3 per layer on screen, a pool of different objects per layer),
+// wheels turn, smoke rises, the tilt of the wrist nudges each layer a little. Tap the train for the other toy (tin / wood).
+const DEBUG = /*DEBUG*/false
+const say = (m) => { if (DEBUG) console.log('[tt] ' + m) }
+const G = /*GEO*/null
+const TICK = 50, V = 100                                  // ms per step; ground speed of the track in px/s
+const SP = [8, 20, 40, 65, 100, 160]                       // px/s: clouds, far hills, mid, fence, track, front grass
+const K = [0, 2, 4, 7, 0, 11]                              // tilt shift of a layer in px at full tilt (the train stays put)
+const LAYERS = [
+  { id: 'sky', sp: 0, k: 0, strip: null, slots: 3, y: [14, 150], gap: [150, 320], pool: 8, w: G.toys.sky.w, h: G.toys.sky.h, base: false },
+  { id: 'far', sp: 1, k: 1, strip: 'far', slots: 3, y: [0, 0], gap: [130, 300], pool: 8, w: G.toys.far.w, h: G.toys.far.h, base: 218 },
+  { id: 'mid', sp: 2, k: 2, strip: 'mid', slots: 3, y: [0, 0], gap: [100, 260], pool: 9, w: G.toys.mid.w, h: G.toys.mid.h, base: 268 },
+  { id: 'fence', sp: 3, k: 3, strip: 'fence', slots: 3, y: [0, 0], gap: [70, 190], pool: 10, w: G.toys.fence.w, h: G.toys.fence.h, base: 316 },
+  { id: 'front', sp: 5, k: 5, strip: 'front', slots: 3, y: [0, 0], gap: [110, 300], pool: 10, w: G.toys.front.w, h: G.toys.front.h, base: 448 },
+]
+const SCW = 390, SCH = 450
+const M = { x: 0, y: 0, src: '' }
+let tiltX = 0, tiltY = 0, rawX = 0, rawY = 0, theme = 0
+const rnd = (a, b) => a + Math.random() * (b - a)
+const pad = (L) => L
+// ---- strips (two pictures per layer, leapfrogging) and the track
+const stripPos = (off) => { let a = -(off % 780); if (a > 390) a -= 780; if (a <= -390) a += 780; let b = a + 390; if (b > 390) b -= 780; return [a, b] }
+const ST = {}
+for (const nm of ['far', 'mid', 'fence', 'front', 'track']) ST[nm] = { w: [W[nm + '0'], W[nm + '1']], last: [-9999, -9999], off: 0 }
+const moveStrips = () => {
+  const lay = [['far', 1, 1], ['mid', 2, 2], ['fence', 3, 3], ['front', 5, 5], ['track', 4, 4]]
+  for (let i = 0; i < lay.length; i++) {
+    const nm = lay[i][0], s = ST[nm], p = stripPos(Math.round(s.off)), dx = Math.round(tiltX * K[lay[i][2]]), dy = Math.round(tiltY * K[lay[i][2]] * 0.35)
+    for (let j = 0; j < 2; j++) {
+      const x = p[j] + dx, y = G[nm].y + dy, key = x * 1000 + y
+      if (key !== s.last[j]) { s.last[j] = key; s.w[j].setProperty(ui.prop.MORE, { x: x, y: y }) }
+    }
+  }
+}
+// ---- toy slots
+const find = (list, suffix) => { for (let i = 0; i < list.length; i++) { const p = String(list[i]); if (p.slice(p.length - suffix.length) === suffix) return i } return 0 }
+const SL = []                                                // every layer: slots with their pool pictures
+for (let li = 0; li < LAYERS.length; li++) {
+  const L = LAYERS[li], o = { L: L, slots: [], nextGapPx: rnd(L.gap[0], L.gap[1]), lastPic: -1, sinceSpawn: 9999 }
+  for (let s = 0; s < L.slots; s++) { const f = F[L.id + 't' + s], map = []; for (let k = 0; k < L.pool; k++) map.push(find(f, 'toy-' + L.id + '-' + k + '.png')); map.push(find(f, 'blank.png')); o.slots.push({ w: W[L.id + 't' + s], f: f, map: map, on: false, x: 0, y: 0, pic: -1, shown: -1, lx: -9999, ly: -9999 }) }
+  SL.push(o)
+}
+const BLANK = (o) => o.L.pool                                // the blank picture is the last one of every slot
+const spawn = (o) => {
+  const L = o.L; let free = null
+  for (let s = 0; s < o.slots.length; s++) if (!o.slots[s].on) { free = o.slots[s]; break }
+  if (!free) return
+  const taken = {}; let k
+  for (let s = 0; s < o.slots.length; s++) if (o.slots[s].on) taken[o.slots[s].pic] = 1
+  const pick = []; for (k = 0; k < L.pool; k++) if (!taken[k] && k !== o.lastPic) pick.push(k)
+  const pic = pick[Math.floor(Math.random() * pick.length)]
+  free.on = true; free.pic = pic; free.x = SCW + 4; free.y = L.base === false ? Math.round(rnd(L.y[0], L.y[1])) : L.base - L.h + Math.round(rnd(-2, 4))
+  o.lastPic = pic; o.sinceSpawn = 0; o.nextGapPx = rnd(L.gap[0], L.gap[1]) + L.w
+}
+const moveToys = (dt) => {
+  for (let li = 0; li < SL.length; li++) {
+    const o = SL[li], L = o.L, v = SP[L.sp] * dt / 1000; o.sinceSpawn += v
+    for (let s = 0; s < o.slots.length; s++) {
+      const t = o.slots[s]; if (!t.on) continue
+      t.x -= v
+      if (t.x < -L.w - 6) { t.on = false; t.pic = -1 }
+    }
+    if (o.sinceSpawn >= o.nextGapPx) spawn(o)
+  }
+}
+const showToys = () => {
+  for (let li = 0; li < SL.length; li++) {
+    const o = SL[li], L = o.L
+    const dx = Math.round(tiltX * K[L.k]), dy = Math.round(tiltY * K[L.k] * 0.35)
+    for (let s = 0; s < o.slots.length; s++) {
+      const t = o.slots[s], x = t.on ? Math.round(t.x) + dx : 0, y = t.on ? t.y + dy : 0, pic = t.on ? t.pic : BLANK(o)
+      if (x !== t.lx || y !== t.ly || pic !== t.shown) { t.lx = x; t.ly = y; t.shown = pic; M.x = x; M.y = y; M.src = t.f[t.map[pic]]; t.w.setProperty(ui.prop.MORE, M) }
+    }
+  }
+}
+const stepToys = (dt) => { moveToys(dt); showToys() }
+// ---- wheels and smoke
+const WH = G.wheels, WL = []
+for (let i = 0; i < WH.length; i++) WL.push({ t: W['wh' + i], k: W['wk' + i], lt: -1, lk: -1 })        // tin wheel and wood wheel: plain pictures with their pivot at the wheel's centre
+let ang = 0
+const stepWheels = () => {
+  ang = (ang + 9) % 360                                        // a fixed step per tick (never time-based: a slow tick would turn a symmetric wheel by half a spoke and look frozen)
+  for (let i = 0; i < WL.length; i++) {
+    const o = WL[i]
+    if (theme === 0) { if (ang !== o.lt) { o.lt = ang; o.t.setProperty(ui.prop.ANGLE, ang) } } else if (ang !== o.lk) { o.lk = ang; o.k.setProperty(ui.prop.ANGLE, ang) }
+  }
+}
+const SMK = [W.sm0, W.sm1, W.sm2], SMF = [F.sm0, F.sm1, F.sm2], SMM = [0, 1, 2].map((i) => [0, 1, 2, 3].map((k) => find(F['sm' + i], 'smoke-' + k + '.png'))), SMS = [{ pic: -1, x: -1, y: -1 }, { pic: -1, x: -1, y: -1 }, { pic: -1, x: -1, y: -1 }]
+let tSm = 0
+const stepSmoke = (dt) => {
+  tSm += dt
+  for (let i = 0; i < 3; i++) {
+    const p = ((tSm / 3200) + i / 3) % 1, pic = Math.min(3, Math.floor(p * 4)), size = [14, 24, 34, 44][pic]
+    const cx = G.chim[0] - 38 * p + Math.sin(p * 6 + i) * 2.5, cy = G.chim[1] - 6 - 62 * p               // born at the chimney's rim, rises and trails back (the train moves right)
+    const xi = Math.round(cx - 23), yi = Math.round(cy - 23)                                  // the picture is a 46 px canvas with the puff centred in it
+    if (SMS[i].pic !== pic || SMS[i].x !== xi || SMS[i].y !== yi) { SMS[i] = { pic: pic, x: xi, y: yi }; M.x = xi; M.y = yi; M.src = SMF[i][SMM[i][pic]]; SMK[i].setProperty(ui.prop.MORE, M) }
+  }
+}
+// ---- tilt: the accelerometer, low-pass filtered
+try {
+  const acc = new sen.Accelerometer(); acc.onChange(() => { const c = acc.getCurrent(); rawX = Math.max(-1, Math.min(1, c.x / 450)); rawY = Math.max(-1, Math.min(1, c.y / 450)) }); acc.start()
+} catch (e) { say('acc: ' + e) }
+// ---- theme: tap the train
+const vis = (w, v) => { try { w.setProperty(ui.prop.VISIBLE, v) } catch (e) {} }
+const applyTheme = () => {                                     // never set the train's picture from code (that hid the wheels): the two trains and wheel sets are separate layers, shown or hidden
+  vis(W.train, theme === 0); vis(W.trainw, theme === 1)
+  for (let i = 0; i < WL.length; i++) { vis(WL[i].t, theme === 0); vis(WL[i].k, theme === 1) }
+}
+try { const t0 = readFileSync({ path: 'theme.txt', options: { encoding: 'utf8' } }); if (t0 === '1') theme = 1 } catch (e) {}
+try { W.tap.addEventListener(ui.event.CLICK_UP, () => { theme = 1 - theme; applyTheme(); try { writeFileSync({ path: 'theme.txt', data: String(theme), options: { encoding: 'utf8' } }) } catch (e) {} }) } catch (e) { say('tap: ' + e) }
+// ---- loop
+let timer = null, last = Date.now(), startedAt = last, pausedAt = 0
+const tick = () => {
+  timer = null
+  try {
+    const now = Date.now(); let dt = now - last; last = now; if (dt > 200) dt = 200
+    tiltX += (rawX - tiltX) * 0.2; tiltY += (rawY - tiltY) * 0.2
+    for (const nm in ST) ST[nm].off += SP[nm === 'far' ? 1 : nm === 'mid' ? 2 : nm === 'fence' ? 3 : nm === 'front' ? 5 : 4] * dt / 1000
+    moveStrips(); stepToys(dt); stepWheels(); stepSmoke(dt)
+    if (DEBUG && dbg) { nT++; if (now - tW >= 2000) { let rb = '?'; try { rb = String((theme === 0 ? WL[0].t : WL[0].k).getProperty(ui.prop.ANGLE)) } catch (e) { rb = 'err' }; dbg.setProperty(ui.prop.TEXT, 'loop ' + (nT * 1000 / (now - tW)).toFixed(1) + '/s set ' + ang + ' got ' + rb); nT = 0; tW = now } }
+  } catch (e) { say('tick: ' + e) }
+  timer = setTimeout(tick, TICK)
+}
+let dbg = null, nT = 0, tW = Date.now()
+if (DEBUG) { try { dbg = ui.createWidget(ui.widget.TEXT, { x: 0, y: 0, w: 390, h: 26, text: 'tt ...', text_size: 20, color: 0xffff00 }) } catch (e) {} }
+const stop = () => { if (timer) { try { clearTimeout(timer) } catch (e) {} timer = null } }
+const onPause = () => { if (Date.now() - startedAt < 1500) return; pausedAt = Date.now(); stop() }
+const onResume = () => { if (Date.now() - startedAt < 1500) return; last = Date.now(); if (!timer) tick() }
+ui.createWidget(ui.widget.WIDGET_DELEGATE, { pause_call: onPause, resume_call: onResume })
+applyTheme()
+for (let i = 0; i < 480; i++) moveToys(50)                  // pre-roll 24 s of the world, so toys are already on screen at the start (state only, nothing is drawn)
+for (const nm in ST) ST[nm].off = Math.floor(Math.random() * 780)
+last = Date.now(); tick()

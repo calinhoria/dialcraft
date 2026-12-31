@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+n=$1; O=/Volumes/Projects/Projects/dialcraft/previews/toy-train
+BASE="Cartoon smartwatch watchface concept art, portrait 390:450 screen with rounded corners, artwork fills the whole canvas edge to edge, flat vector cartoon style with soft shading, bold clean shapes, no watch body or device frame, no extra text. A side-view toy steam train rolls left to right along a track across the lower middle of the screen: a little locomotive followed by four small open wagons in a row, each wagon carrying one big chunky digit standing on it so that together they read 1 0 : 0 9, with a small round dot-coloured coupling between the second and third wagon forming the colon (two small balls stacked on a tiny connector car). The digits are large, high contrast and perfectly legible. Behind the train, parallax depth in six clearly separated flat layers from far to near: sky with soft clouds, far pale mountains, rolling hills, a row of round cartoon trees, a wooden fence and flowers just behind the track, and tall grass tufts in the very front. Warm late-afternoon light."
+case $n in
+wood) P="Style: a painted wooden toy train with visible wood grain, rounded chunky wooden pieces, red and yellow, wooden digits painted white on blue blocks, a gentle puff of white steam.";;
+tin) P="Style: a vintage tin-plate toy train with glossy enamel colours, rivets, tiny wheels with spokes, teal and orange, bright white tin-stamped digits on each wagon, a puff of steam.";;
+esac
+~/.claude/skills/gpt-image-bridge/bin/gpt-image-2 "$BASE $P Portrait vertical." $O/$n.png --size 1024x1536 > $O/log-$n.txt 2>&1

@@ -1,0 +1,17 @@
+Toy Train - Zepp Console release form
+
+=== English (US) (en-US) ===
+Watch Face Name: Toy Train
+Watch Face Preview: preview-390x450.png
+Watch Face Description (272/400):
+A toy steam train carries the time while the camera follows it and a toy world scrolls past in layers: toys of every kind appear at random, the wheels turn, the smoke rises and a tilt of the wrist moves the view. Tap the train to switch between the tin and the wooden toy.
+
+=== Review Notes (English) ===
+Toy Train is a watch face made with Dialcraft, a watch face designer for Zepp OS, and built with the Zeus CLI for Amazfit Bip 6 (390x450, rounded-rectangle screen).
+
+- The preview pictures show the face in its normal (non-AOD) state at 10:09:36, in the shape of the screen, with transparent corners.
+- Contains animation, drawn by the face itself; it stops in always-on mode.
+- It has its own always-on display (AOD) design.
+- The face itself makes no network requests, has no app-side or settings page and stores nothing about the user.
+
+Thank you for reviewing.

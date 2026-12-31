@@ -1,0 +1,5 @@
+Edit the attached picture. Keep EVERY part at exactly the same position, outline, size and angle, the same materials, bevels, grain, even light and the same completely flat uniform mid-grey (#808080) background without shadows. Change only colours:
+- the white enamel frames of the hour and minute hands, the white tip of the seconds hand and the white part of the slim small needle become satin near-black metal (#1A1B1D) with thin, clearly readable grey bevelled edges
+- the pale luminous inserts of the hour and minute hands become matte dark grey (#4A4C4E), still granular and recessed
+- the red arrow stays red, the yellow tip becomes deeper orange, the black stems, counterweights and the round cap stay as they are
+Strictly no: shadows on the background, glow, reflections, glare, text, extra parts.

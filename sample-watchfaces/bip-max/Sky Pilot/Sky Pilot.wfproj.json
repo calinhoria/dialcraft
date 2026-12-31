@@ -1,0 +1,1990 @@
+{
+  "version": 1,
+  "name": "Sky Pilot",
+  "device": "bip-max",
+  "appId": 2273759,
+  "vender": "dialcraft",
+  "description": "A photorealistic pilot's watch dial: hour, minute and second hands, date, weekday, steps, battery and heart rate. At night the hands and markers glow for 5 seconds when the watch wakes. Tap the dial for the inverted (light) version.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gClock": "Clock",
+    "gDate": "Date",
+    "gData": "Readings",
+    "gAod": "Always-on"
+  },
+  "elements": [
+    {
+      "id": "elmya5om8j4yz",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_dial",
+      "kind": "IMG",
+      "name": "Dial",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sky/dial.png"
+    },
+    {
+      "id": "el_night_lume",
+      "kind": "IMG",
+      "name": "Night lume",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sky/blank.png",
+      "handle": "nightlume"
+    },
+    {
+      "id": "el_steps_needle",
+      "kind": "IMG_LEVEL",
+      "name": "Steps needle",
+      "x": 73,
+      "y": 191,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gData",
+      "alpha": 255,
+      "images": [
+        "sky/st00.png",
+        "sky/st01.png",
+        "sky/st02.png",
+        "sky/st03.png",
+        "sky/st04.png",
+        "sky/st05.png",
+        "sky/st06.png",
+        "sky/st07.png",
+        "sky/st08.png",
+        "sky/st09.png",
+        "sky/st10.png",
+        "sky/st11.png",
+        "sky/st12.png",
+        "sky/st13.png",
+        "sky/st14.png",
+        "sky/st15.png",
+        "sky/st16.png",
+        "sky/st17.png",
+        "sky/st18.png",
+        "sky/st19.png",
+        "sky/st20.png",
+        "sky/st21.png",
+        "sky/st22.png",
+        "sky/st23.png",
+        "sky/st24.png",
+        "sky/st25.png",
+        "sky/st26.png",
+        "sky/st27.png",
+        "sky/st28.png",
+        "sky/st29.png",
+        "sky/st30.png",
+        "sky/st31.png",
+        "sky/st32.png",
+        "sky/st33.png",
+        "sky/st34.png",
+        "sky/st35.png",
+        "sky/st36.png",
+        "sky/st37.png",
+        "sky/st38.png",
+        "sky/st39.png",
+        "sky/st40.png"
+      ],
+      "w": 94,
+      "h": 94,
+      "dataType": "STEP",
+      "level": 0
+    },
+    {
+      "id": "el_battery_needle",
+      "kind": "IMG_LEVEL",
+      "name": "Battery needle",
+      "x": 270,
+      "y": 196,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gData",
+      "alpha": 255,
+      "images": [
+        "sky/ba00.png",
+        "sky/ba01.png",
+        "sky/ba02.png",
+        "sky/ba03.png",
+        "sky/ba04.png",
+        "sky/ba05.png",
+        "sky/ba06.png",
+        "sky/ba07.png",
+        "sky/ba08.png",
+        "sky/ba09.png",
+        "sky/ba10.png",
+        "sky/ba11.png",
+        "sky/ba12.png",
+        "sky/ba13.png",
+        "sky/ba14.png",
+        "sky/ba15.png",
+        "sky/ba16.png",
+        "sky/ba17.png",
+        "sky/ba18.png",
+        "sky/ba19.png",
+        "sky/ba20.png",
+        "sky/ba21.png",
+        "sky/ba22.png",
+        "sky/ba23.png",
+        "sky/ba24.png",
+        "sky/ba25.png",
+        "sky/ba26.png",
+        "sky/ba27.png",
+        "sky/ba28.png",
+        "sky/ba29.png",
+        "sky/ba30.png",
+        "sky/ba31.png",
+        "sky/ba32.png",
+        "sky/ba33.png",
+        "sky/ba34.png",
+        "sky/ba35.png",
+        "sky/ba36.png",
+        "sky/ba37.png",
+        "sky/ba38.png",
+        "sky/ba39.png",
+        "sky/ba40.png"
+      ],
+      "w": 84,
+      "h": 84,
+      "dataType": "BATTERY",
+      "level": 0
+    },
+    {
+      "id": "el_am_pm_needle",
+      "kind": "IMG",
+      "name": "AM / PM needle",
+      "x": 98,
+      "y": 277,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gData",
+      "alpha": 255,
+      "w": 44,
+      "h": 44,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sky/am.png",
+      "handle": "ampm"
+    },
+    {
+      "id": "el_weekday_needle",
+      "kind": "IMG_WEEK",
+      "name": "Weekday needle",
+      "x": 169,
+      "y": 331,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "sky/wd1.png",
+        "sky/wd2.png",
+        "sky/wd3.png",
+        "sky/wd4.png",
+        "sky/wd5.png",
+        "sky/wd6.png",
+        "sky/wd7.png"
+      ]
+    },
+    {
+      "id": "el_date",
+      "kind": "IMG_DATE",
+      "name": "Date",
+      "x": 302,
+      "y": 337,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "sky/d0.png",
+        "sky/d1.png",
+        "sky/d2.png",
+        "sky/d3.png",
+        "sky/d4.png",
+        "sky/d5.png",
+        "sky/d6.png",
+        "sky/d7.png",
+        "sky/d8.png",
+        "sky/d9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_heart_rate",
+      "kind": "TEXT_IMG",
+      "name": "Heart rate",
+      "x": 91,
+      "y": 340,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gData",
+      "alpha": 255,
+      "dataType": "HEART",
+      "images": [
+        "sky/h0.png",
+        "sky/h1.png",
+        "sky/h2.png",
+        "sky/h3.png",
+        "sky/h4.png",
+        "sky/h5.png",
+        "sky/h6.png",
+        "sky/h7.png",
+        "sky/h8.png",
+        "sky/h9.png"
+      ],
+      "hSpace": 0,
+      "alignH": "CENTER_H",
+      "unit": "",
+      "dot": "",
+      "negative": "",
+      "w": 51,
+      "invalid": "sky/h10.png"
+    },
+    {
+      "id": "el_window_shade",
+      "kind": "IMG",
+      "name": "Window shade",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sky/shade.png"
+    },
+    {
+      "id": "el_hand_shadows",
+      "kind": "TIME_POINTER",
+      "name": "Hand shadows",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "centerX": 218,
+      "centerY": 262,
+      "hour": "sky/hour_shadow.png",
+      "hourPivotX": 22,
+      "hourPivotY": 117,
+      "minute": "sky/minute_shadow.png",
+      "minutePivotX": 18,
+      "minutePivotY": 194,
+      "second": "",
+      "secondPivotX": 0,
+      "secondPivotY": 0,
+      "cover": ""
+    },
+    {
+      "id": "el_hands_luminous",
+      "kind": "TIME_POINTER",
+      "name": "Hands, luminous",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "centerX": 216,
+      "centerY": 257,
+      "hour": "sky/hour_lume.png",
+      "hourPivotX": 22,
+      "hourPivotY": 117,
+      "minute": "sky/minute_lume.png",
+      "minutePivotX": 18,
+      "minutePivotY": 194,
+      "second": "",
+      "secondPivotX": 0,
+      "secondPivotY": 0,
+      "cover": ""
+    },
+    {
+      "id": "el_hands",
+      "kind": "TIME_POINTER",
+      "name": "Hands",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "centerX": 216,
+      "centerY": 257,
+      "hour": "sky/hour.png",
+      "hourPivotX": 22,
+      "hourPivotY": 117,
+      "minute": "sky/minute.png",
+      "minutePivotX": 18,
+      "minutePivotY": 194,
+      "second": "",
+      "secondPivotX": 0,
+      "secondPivotY": 0,
+      "cover": "",
+      "handle": "dayhands"
+    },
+    {
+      "id": "el_second_hand_shadow",
+      "kind": "TIME_POINTER",
+      "name": "Second hand shadow",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "centerX": 219,
+      "centerY": 264,
+      "hour": "",
+      "hourPivotX": 0,
+      "hourPivotY": 0,
+      "minute": "",
+      "minutePivotX": 0,
+      "minutePivotY": 0,
+      "second": "sky/second_shadow.png",
+      "secondPivotX": 16,
+      "secondPivotY": 206,
+      "cover": ""
+    },
+    {
+      "id": "el_second_hand",
+      "kind": "TIME_POINTER",
+      "name": "Second hand",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "centerX": 216,
+      "centerY": 257,
+      "hour": "",
+      "hourPivotX": 0,
+      "hourPivotY": 0,
+      "minute": "",
+      "minutePivotX": 0,
+      "minutePivotY": 0,
+      "second": "sky/second.png",
+      "secondPivotX": 16,
+      "secondPivotY": 206,
+      "cover": ""
+    },
+    {
+      "id": "el_centre_cap",
+      "kind": "IMG",
+      "name": "Centre cap",
+      "x": 201,
+      "y": 242,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "w": 30,
+      "h": 30,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sky/cap.png"
+    },
+    {
+      "id": "el_tap_the_dial_normal_inverted",
+      "kind": "TAP",
+      "name": "Tap the dial: normal / inverted",
+      "x": 141,
+      "y": 150,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 150,
+      "h": 150,
+      "action": "theme",
+      "appUrl": "",
+      "note": ""
+    },
+    {
+      "id": "el_dial_aod",
+      "kind": "IMG",
+      "name": "Dial AOD",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "sky/adial.png"
+    },
+    {
+      "id": "el_date_aod",
+      "kind": "IMG_DATE",
+      "name": "Date AOD",
+      "x": 302,
+      "y": 337,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "images": [
+        "sky/ad0.png",
+        "sky/ad1.png",
+        "sky/ad2.png",
+        "sky/ad3.png",
+        "sky/ad4.png",
+        "sky/ad5.png",
+        "sky/ad6.png",
+        "sky/ad7.png",
+        "sky/ad8.png",
+        "sky/ad9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_hands_aod",
+      "kind": "TIME_POINTER",
+      "name": "Hands AOD",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "centerX": 216,
+      "centerY": 257,
+      "hour": "sky/ahour.png",
+      "hourPivotX": 22,
+      "hourPivotY": 117,
+      "minute": "sky/aminute.png",
+      "minutePivotX": 18,
+      "minutePivotY": 194,
+      "second": "",
+      "secondPivotX": 0,
+      "secondPivotY": 0,
+      "cover": ""
+    }
+  ],
+  "images": [
+    {
+      "name": "sky/dial.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/dial__t1.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/lume.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/lume__t1.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/blank.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/hour.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/hour__t1.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/hour_lume.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/hour_lume__t1.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/hour_shadow.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/hour_shadow__t1.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/minute.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/minute__t1.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/minute_lume.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/minute_lume__t1.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/minute_shadow.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/minute_shadow__t1.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/second.png",
+      "width": 32,
+      "height": 292
+    },
+    {
+      "name": "sky/second__t1.png",
+      "width": 32,
+      "height": 292
+    },
+    {
+      "name": "sky/second_shadow.png",
+      "width": 32,
+      "height": 292
+    },
+    {
+      "name": "sky/second_shadow__t1.png",
+      "width": 32,
+      "height": 292
+    },
+    {
+      "name": "sky/cap.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "name": "sky/st00.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st00__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st01.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st01__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st02.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st02__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st03.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st03__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st04.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st04__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st05.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st05__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st06.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st06__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st07.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st07__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st08.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st08__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st09.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st09__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st10.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st10__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st11.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st11__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st12.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st12__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st13.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st13__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st14.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st14__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st15.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st15__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st16.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st16__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st17.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st17__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st18.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st18__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st19.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st19__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st20.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st20__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st21.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st21__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st22.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st22__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st23.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st23__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st24.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st24__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st25.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st25__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st26.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st26__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st27.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st27__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st28.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st28__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st29.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st29__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st30.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st30__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st31.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st31__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st32.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st32__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st33.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st33__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st34.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st34__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st35.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st35__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st36.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st36__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st37.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st37__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st38.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st38__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st39.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st39__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st40.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/st40__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/ba00.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba00__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba01.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba01__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba02.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba02__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba03.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba03__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba04.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba04__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba05.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba05__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba06.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba06__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba07.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba07__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba08.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba08__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba09.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba09__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba10.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba10__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba11.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba11__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba12.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba12__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba13.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba13__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba14.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba14__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba15.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba15__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba16.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba16__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba17.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba17__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba18.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba18__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba19.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba19__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba20.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba20__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba21.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba21__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba22.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba22__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba23.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba23__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba24.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba24__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba25.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba25__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba26.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba26__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba27.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba27__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba28.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba28__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba29.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba29__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba30.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba30__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba31.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba31__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba32.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba32__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba33.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba33__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba34.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba34__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba35.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba35__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba36.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba36__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba37.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba37__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba38.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba38__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba39.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba39__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba40.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/ba40__t1.png",
+      "width": 84,
+      "height": 84
+    },
+    {
+      "name": "sky/wd1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd1__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd2.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd2__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd3.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd3__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd4.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd4__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd5.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd5__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd6.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd6__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd7.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/wd7__t1.png",
+      "width": 94,
+      "height": 94
+    },
+    {
+      "name": "sky/am.png",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "sky/am__t1.png",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "sky/pm.png",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "sky/pm__t1.png",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "sky/d0.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d0__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d1__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d2.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d2__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d3.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d3__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d4.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d4__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d5.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d5__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d6.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d6__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d7.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d7__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d8.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d8__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d9.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/d9__t1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/h0.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h0__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h1__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h2.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h2__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h3.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h3__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h4.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h4__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h5.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h5__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h6.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h6__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h7.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h7__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h8.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h8__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h9.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h9__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h10.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/h10__t1.png",
+      "width": 17,
+      "height": 24
+    },
+    {
+      "name": "sky/shade.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/shade__t1.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/adial.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky/ahour.png",
+      "width": 44,
+      "height": 172
+    },
+    {
+      "name": "sky/aminute.png",
+      "width": 36,
+      "height": 250
+    },
+    {
+      "name": "sky/ad0.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad1.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad2.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad3.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad4.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad5.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad6.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad7.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad8.png",
+      "width": 22,
+      "height": 30
+    },
+    {
+      "name": "sky/ad9.png",
+      "width": 22,
+      "height": 30
+    }
+  ],
+  "savePath": null,
+  "optimizePng": "lossless",
+  "themes": {
+    "accent": "#ececea",
+    "list": [
+      {
+        "name": "Inverted",
+        "color": "#c9cbc8"
+      }
+    ],
+    "recolored": [
+      "sky/dial.png",
+      "sky/lume.png",
+      "sky/hour.png",
+      "sky/hour_lume.png",
+      "sky/hour_shadow.png",
+      "sky/minute.png",
+      "sky/minute_lume.png",
+      "sky/minute_shadow.png",
+      "sky/second.png",
+      "sky/second_shadow.png",
+      "sky/st00.png",
+      "sky/st01.png",
+      "sky/st02.png",
+      "sky/st03.png",
+      "sky/st04.png",
+      "sky/st05.png",
+      "sky/st06.png",
+      "sky/st07.png",
+      "sky/st08.png",
+      "sky/st09.png",
+      "sky/st10.png",
+      "sky/st11.png",
+      "sky/st12.png",
+      "sky/st13.png",
+      "sky/st14.png",
+      "sky/st15.png",
+      "sky/st16.png",
+      "sky/st17.png",
+      "sky/st18.png",
+      "sky/st19.png",
+      "sky/st20.png",
+      "sky/st21.png",
+      "sky/st22.png",
+      "sky/st23.png",
+      "sky/st24.png",
+      "sky/st25.png",
+      "sky/st26.png",
+      "sky/st27.png",
+      "sky/st28.png",
+      "sky/st29.png",
+      "sky/st30.png",
+      "sky/st31.png",
+      "sky/st32.png",
+      "sky/st33.png",
+      "sky/st34.png",
+      "sky/st35.png",
+      "sky/st36.png",
+      "sky/st37.png",
+      "sky/st38.png",
+      "sky/st39.png",
+      "sky/st40.png",
+      "sky/ba00.png",
+      "sky/ba01.png",
+      "sky/ba02.png",
+      "sky/ba03.png",
+      "sky/ba04.png",
+      "sky/ba05.png",
+      "sky/ba06.png",
+      "sky/ba07.png",
+      "sky/ba08.png",
+      "sky/ba09.png",
+      "sky/ba10.png",
+      "sky/ba11.png",
+      "sky/ba12.png",
+      "sky/ba13.png",
+      "sky/ba14.png",
+      "sky/ba15.png",
+      "sky/ba16.png",
+      "sky/ba17.png",
+      "sky/ba18.png",
+      "sky/ba19.png",
+      "sky/ba20.png",
+      "sky/ba21.png",
+      "sky/ba22.png",
+      "sky/ba23.png",
+      "sky/ba24.png",
+      "sky/ba25.png",
+      "sky/ba26.png",
+      "sky/ba27.png",
+      "sky/ba28.png",
+      "sky/ba29.png",
+      "sky/ba30.png",
+      "sky/ba31.png",
+      "sky/ba32.png",
+      "sky/ba33.png",
+      "sky/ba34.png",
+      "sky/ba35.png",
+      "sky/ba36.png",
+      "sky/ba37.png",
+      "sky/ba38.png",
+      "sky/ba39.png",
+      "sky/ba40.png",
+      "sky/wd1.png",
+      "sky/wd2.png",
+      "sky/wd3.png",
+      "sky/wd4.png",
+      "sky/wd5.png",
+      "sky/wd6.png",
+      "sky/wd7.png",
+      "sky/am.png",
+      "sky/pm.png",
+      "sky/d0.png",
+      "sky/d1.png",
+      "sky/d2.png",
+      "sky/d3.png",
+      "sky/d4.png",
+      "sky/d5.png",
+      "sky/d6.png",
+      "sky/d7.png",
+      "sky/d8.png",
+      "sky/d9.png",
+      "sky/h0.png",
+      "sky/h1.png",
+      "sky/h2.png",
+      "sky/h3.png",
+      "sky/h4.png",
+      "sky/h5.png",
+      "sky/h6.png",
+      "sky/h7.png",
+      "sky/h8.png",
+      "sky/h9.png",
+      "sky/h10.png",
+      "sky/shade.png"
+    ]
+  },
+  "userImports": "import { Time as GlowTime } from '@zos/sensor'\nimport * as glowSensors from '@zos/sensor'",
+  "userCode": "// <night-glow>\n// At night (sunset to sunrise, from the watch's own weather data; 18:00 to 06:00 when it has none) every wake-up lights the luminous parts (markers, 12, hands) for 5 seconds; nothing else on the dial changes.\n{\n  const GLOW_MS = 5000\n  const glowClock = new GlowTime()\n  let glowTimer = null\n  // the glowing hands lie under the ordinary ones, in the same place: hiding the ordinary ones shows them\n  const glowPicture = (lit) => {\n    const s = LAYOUT.nightlume\n    W.nightlume.setProperty(ui.prop.MORE, { x: pxv(s.x), y: pxv(s.y), w: pxv(s.w), h: pxv(s.h), src: A(lit ? 'sky/lume.png' : 'sky/blank.png') })\n    W.dayhands.setProperty(ui.prop.VISIBLE, !lit)\n  }\n  const glowIsNight = () => {\n    let rise = 6 * 60, set = 18 * 60\n    try {\n      const forecast = new glowSensors.Weather().getForecast()\n      const today = forecast.tideData.data[0]\n      if (today.sunrise && today.sunset) { rise = today.sunrise.hour * 60 + today.sunrise.minute; set = today.sunset.hour * 60 + today.sunset.minute }\n    } catch (e) {}\n    const now = glowClock.getHours() * 60 + glowClock.getMinutes()\n    return now < rise || now >= set\n  }\n  // the little AM / PM needle: looked at when the watch wakes and once a minute\n  const ampmTurn = () => {\n    const s = LAYOUT.ampm\n    W.ampm.setProperty(ui.prop.MORE, { x: pxv(s.x), y: pxv(s.y), w: pxv(s.w), h: pxv(s.h), src: A(glowClock.getHours() < 12 ? 'sky/am.png' : 'sky/pm.png') })\n  }\n  const glowOff = () => {\n    if (glowTimer) { clearTimeout(glowTimer); glowTimer = null }\n    glowPicture(false)\n  }\n  const glowWake = () => {\n    ampmTurn()\n    glowOff()\n    if (!glowIsNight()) return\n    glowPicture(true)\n    glowTimer = setTimeout(glowOff, GLOW_MS)\n  }\n  ui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: glowWake, pause_call: glowOff })\n  glowClock.onPerMinute(ampmTurn)\n  glowWake()\n}\n// </night-glow>\n"
+}
