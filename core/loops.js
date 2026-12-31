@@ -55,5 +55,5 @@ const previewSource = () => ['loop-decoder.js', 'loop-player.js'].map((f, i) => 
   return (i ? s.slice(s.indexOf('/** The settings of the file in the points')).split('\n/**\n * o: {')[0] : s).replace(/^export /gm, '');
 }).join('\n') + '\nreturn { createLoop, createDrops, headOf, textOf, kindsFor, glowOf }';
 /** The encoder of own clips, for workers of the page. */
-const encoderSource = () => ({ rects: fs.readFileSync(path.join(DIR, 'encoder', 'rects.js'), 'utf8'), start: fs.readFileSync(path.join(DIR, 'encoder', 'start.js'), 'utf8') });
+const encoderSource = () => ({ rects: fs.readFileSync(path.join(DIR, 'encoder', 'rects.js'), 'utf8') });
 module.exports = { encoderSource, PRESETS, parseLoop, loopNames, watchLoopName, writeLoops, presetFile, previewSource };

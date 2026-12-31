@@ -3101,7 +3101,7 @@ app.whenReady().then(async () => {
         const cv = document.createElement('canvas'); cv.width = 480; cv.height = 571; const still = new Uint8Array(await (await new Promise((ok) => cv.toBlob(ok, 'image/jpeg'))).arrayBuffer());
         const out = {};
         for (const [k, parts, loop, mirror] of [['parts', true, true, false], ['round', false, true, true], ['once', false, false, false]]) {
-          const pics = move(80), plan = planLoop(80, parts, loop), bytes = await encodeLoop(pics, plan, still, { label: k, loop, mirror, recolour: mirror, extra: mirror ? 'snow' : '' });
+          const pics = move(80), plan = planLoop(80, parts, loop), bytes = await encodeLoop(pics, plan, still, { label: k, loop, mirror, recolour: mirror, extra: mirror ? 'snow' : '', smooth: k === 'round' ? 'blend' : k === 'once' ? 'lines' : 'none' });
           const rec = registerLoop(k + '.loop', b64Of(bytes)), r = loopRun({ id: k, loop: k + '.loop', speed: 1, colour: 0 }, 'gif', 432, 514); loopTo(r, 12);
           const d = r.base.cv.getContext('2d').getImageData(0, 0, 432, 514).data; let lit = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 150) lit++;
           out[k] = { n: rec.set.n, over: r.loop.over, lit, b64: b64Of(bytes) };
@@ -3113,6 +3113,8 @@ app.whenReady().then(async () => {
       for (const k of ['parts', 'round', 'once']) { try { const r = loops.parseLoop(Buffer.from(c[k].b64, 'base64')); sizes.push(r.movie.length); ok = ok && !!r.still; } catch (e) { ok = false; sizes.push(e.message); } delete c[k].b64; }
       // the square covers 60 x 60 of the grid, 7710 points of the screen
       check('own clips become backgrounds: by chance in parts, round and round, or once and then at rest', ok && c.parts.n.length === 3 && c.round.n.length === 1 && !c.round.over && c.once.over && ['parts', 'round', 'once'].every((k) => c[k].lit > 5500 && c[k].lit < 11000), JSON.stringify(c) + ' ' + sizes);
+      const f = await run(`return [100, 250, 400, 700].map((n) => loopFps(n, 'bip-max')).concat(clipTimes({ from: 0, to: 4, pace: 1, loop: true, fps: 10 }, 9).count);`);
+      check('more rectangles give fewer pictures a second, and the clip is cut into that many', f.join() === '24,20,14,9,40', f.join());
       const [t1, t2, t3, t4] = c.times;
       check('trim, slow motion, slow stop and the longest length of a clip', t1[0] === 8 && !t1[1] && t2[0] === 15 && t2[1] && t3[0] > 11 && Math.abs(t3[3] - 9) < 0.01 && t4[0] === 15 && t4[1], JSON.stringify(c.times));
     }

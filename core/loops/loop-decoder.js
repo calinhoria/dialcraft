@@ -4,7 +4,7 @@
  * No imports: the same file runs on the watch and in Node.
  */
 const WIDE = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 160, 432], HIGH = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 144, 240]
-const P = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, KEEP = 32768
+const P = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, HOLE = { x: 0, y: 0, w: 0, h: 0 }, KEEP = 32768
 
 export function headOf(buf) { const h = new Uint32Array(buf); if (h[0] !== 0x504f4f4c) throw new Error('not a loop file'); return h[1] }
 export function textOf(buf) { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return JSON.parse(s) }
@@ -42,7 +42,7 @@ export function createLoop(file, set, start, c, size, rnd, mine) {
     const a = offs[i], e = offs[i + 1]
     if (a < from || e > to) { from = a; to = Math.min(a + keep, offs[total]); file.read(buf, data + a, to - a) }
     let q = (a - from) >> 1, y = 0
-    const n = D[q++], end = q + n * 2, p = P, col = colours
+    const n = D[q++], end = q + n * 2, p = P, col = colours, hole = set.clear ? 255 : -1
     for (; q < end; q += 2) {
       const v = D[q], b = D[q + 1], d = (v / 432) | 0
       y += d
@@ -52,6 +52,7 @@ export function createLoop(file, set, start, c, size, rnd, mine) {
       if (mirror) { p.x1 = M[x2]; p.x2 = M[x] - 1 } else { p.x1 = X[x]; p.x2 = X[x2] - 1 }
       p.y1 = Y[y]; p.y2 = Y[y + HIGH[(b >> 8) & 15]] - 1
       if (p.x2 < p.x1 || p.y2 < p.y1) continue // nothing left of it on a smaller screen, or beside the canvas
+      if ((b & 255) === hole) { HOLE.x = p.x1; HOLE.y = p.y1; HOLE.w = p.x2 - p.x1 + 1; HOLE.h = p.y2 - p.y1 + 1; c.clear(HOLE); continue } // the still picture shows again
       p.color = col[b & 255]
       c.drawRect(p)
     }
@@ -78,7 +79,7 @@ export function createLoop(file, set, start, c, size, rnd, mine) {
       if (!total) return
       mirror = rnd() < (set.mirror || 0)
       if (set.colours > 1 && pick >= 0) { tint = Math.min(pick, set.colours - 1); colours.set(own.subarray(tint * 256, tint * 256 + 256)) } else if (set.colours > 1 && set.recolour) { let k = Math.floor(rnd() * (set.colours - (seen ? 1 : 0))); if (seen && k >= tint) k++; tint = k; seen = true; colours.set(own.subarray(tint * 256, tint * 256 + 256)) }
-      if (set.start) { c.clear({ x: 0, y: 0, w: W, h: H }); branch = -1; choose(); return } // the first picture lies under the canvas as an image
+      if (set.start) { c.clear({ x: 0, y: 0, w: W, h: H }); paint(0); branch = -1; choose(); return } // a picture lies under the canvas as an image; the first piece has what the first picture adds to it
       P.x1 = P.y1 = 0; P.x2 = W - 1; P.y2 = H - 1; P.color = tint ? colours[0] : set.base
       c.drawRect(P)
       paint(0)

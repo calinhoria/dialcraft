@@ -1,0 +1,13 @@
+// electron make.js: the waves clip through Dialcraft's import window at 450 rectangles with Blend colours, with a clock, saved and exported here (footage and result stay out of git)
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'../..');const {app,BrowserWindow}=require('electron');process.env.DIALCRAFT_HEADLESS='1';require(R+'/main.js');
+app.whenReady().then(async()=>{setTimeout(()=>app.exit(2),90000);const w=new BrowserWindow({width:1300,height:1000,show:false,webPreferences:{preload:R+'/preload.js',contextIsolation:true,offscreen:true,backgroundThrottling:false}});
+ w.webContents.on('console-message',(e)=>{if(e.level==='error'||e.level===3)console.log('RES CONSOLE',e.message)});
+ await w.loadFile(R+'/index.html');const run=(c)=>w.webContents.executeJavaScript(`(async()=>{${c}})()`,true);await new Promise(r=>setTimeout(r,1500));await run(`glyphFont='Oswald';await createProject('Waves Blend','bip-max','blank')`);
+ const b=fs.readFileSync(R+'/experiments/living-backgrounds/footage/waves.mp4').toString('base64');
+ const r=await run(`const s=atob('${b}'),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.pp=importClip(new File([u],'waves.mp4',{type:'video/mp4'}));for(let i=0;i<60&&!document.getElementById('clipModal');i++)await new Promise(r=>setTimeout(r,100));
+ const row=(t)=>[...document.querySelectorAll('#clipModal .row')].find(r=>r.textContent.startsWith(t)).querySelector('input,select');const x=row('Detail');x.value=450;x.dispatchEvent(new Event('input',{bubbles:true}));row('Vary speed').click();const y=row('Smoothing');y.value='blend';y.dispatchEvent(new Event('change',{bubbles:true}));
+ const B=()=>[...document.querySelectorAll('#clipModal button')].pop(),I=()=>document.querySelector('#clipModal .muted:not(span)').textContent;B().click();while(B().textContent!=='Use it')await new Promise(r=>setTimeout(r,50));const info=I();B().click();const e=await window.pp;
+ glyphOpts.size=76;glyphOpts.color='#ffffff';await applyPreset('clock');for(const q of elements())if(q.kind!=='LOOP')q.y-=150;await glyphGenNow();await loadAllImages();
+ const p={project,images:await exportImagesPayload(),fonts:fontRecords(),loops:loopRecords(),previewBase64:composePreviewB64()};
+ await API.saveProject({...p,savePath:${JSON.stringify(path.join(__dirname,'project'))}});const ex=await API.exportZeus({...p,outDir:${JSON.stringify(path.join(__dirname,'zeus'))}});return {info,set:projectLoops.get(e.loop).set,w:ex.warnings,err:ex.error,png:p.previewBase64}`);
+ fs.writeFileSync(__dirname+'/preview.png',Buffer.from(r.png,'base64'));delete r.png;console.log('RES',JSON.stringify(r));app.exit(0)});

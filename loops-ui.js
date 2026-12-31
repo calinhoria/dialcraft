@@ -58,7 +58,8 @@ function loopStillSoon(e) {
 async function settleLoops() { for (const e of elements()) if (e.kind === 'LOOP' && e.loop && !loopStillOk(e)) await fitLoopStill(e); }
 
 const loopCss = new Map();
-function cssOf(n) { let s = loopCss.get(n); if (!s) { if (loopCss.size > 8000) loopCss.clear(); s = '#' + (n & 0xffffff).toString(16).padStart(6, '0'); loopCss.set(n, s); } return s; }
+/** A canvas of the watch has 16 steps of red, green and blue (seen on a Bip Max), so the preview has them too. */
+function cssOf(n) { let s = loopCss.get(n); if (!s) { if (loopCss.size > 8000) loopCss.clear(); s = '#' + (n & 0xffffff).toString(16).padStart(6, '0').replace(/(.)./g, '$1'); loopCss.set(n, s); } return s; }
 /** The few calls of a watch canvas that the decoder uses, on a canvas of the page. */
 function watchCanvas(w, h) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -156,6 +157,11 @@ function pickLoopFile(layer) {
   inp.onchange = async () => { const f = inp.files[0]; if (f) { try { await openLoopFile(f, layer); } catch (e) { status(`${f.name}: ${e.message || e}`, true); } } };
   inp.click();
 }
+/** Size of the movie and its rectangles in a picture on average. */
+function loopFacts(rec) {
+  const s = rec.set, all = s.n.reduce((a, b) => a + b, 0), bytes = rec.bytes.length - (s.still || 0), movie = bytes - rec.start - s.colours * 1024 - (all + 2) * 4;
+  return `${Math.round(bytes / 1024)} KB, about ${Math.round((movie / all - 2) / 4)} rectangles a picture`;
+}
 function loopRows(frag, add, e) {
   const rec = projectLoops.get(e.loop), presets = META.loopPresets || [], own = [...projectLoops.keys()].filter((n) => !presets.some((p) => `${p.id}.loop` === n));
   add('Background', ctlSelect(e.loop || '', [...(e.loop ? [] : [{ value: '', label: '— pick one —' }]), ...presets.map((p) => ({ value: `${p.id}.loop`, label: p.label })), ...own.map((n) => ({ value: n, label: projectLoops.get(n).set.label || n }))], async (v) => {
@@ -173,17 +179,23 @@ function loopRows(frag, add, e) {
   if (rec && rec.set.sparks) add('Sparks', ctlCheck(e, 'extras'), 'Small lights that rise by chance, drawn live');
   const mb = rec ? (rec.bytes.length - (rec.set.still || 0)) / 1024 : 0;
   frag.appendChild(propNote(rec
-    ? `${mb < 1 ? 'Settings only: the watch draws every flake and drop itself.' : `${rec.set.once ? 'Plays once each time the watch wakes up, then rests on its last picture (here it repeats). ' : ''}${Math.round(mb)} KB in the watchface.`} On the always-on screen only the still picture can show: set “Show in” to Both for that, or leave it black.`
+    ? `${mb < 1 ? 'Settings only: the watch draws every flake and drop itself.' : `${rec.set.once ? 'Plays once each time the watch wakes up, then rests on its last picture (here it repeats). ' : ''}${loopFacts(rec)}, about ${Math.round(rec.set.fps * (+e.speed || 1))} pictures a second.`} On the always-on screen only the still picture can show: set “Show in” to Both for that, or leave it black.`
     : 'The file of this background is missing from the project: pick one above.'));
 }
 
 // ---- own clips: a video or an animated picture becomes a .loop file, all in the app ----
-const LW = 432, LH = 240, LFPS = 20, LRECTS = 232, LAHEAD = 10;   // the grid, pictures a second, rectangles a picture, pictures the encoder looks ahead
+const LW = 432, LH = 240, LRECTS = 250, LAHEAD = 10;   // the grid, rectangles a picture unless asked otherwise, pictures the encoder looks ahead
+/** Milliseconds of a picture on the watch: for the screen, and for every rectangle. Measured on a Bip Max (197, 229 and 279 rectangles) and, less surely, a Bip 6. */
+const LOOP_COST = { 'bip-max': [10, 0.1], 'bip-6': [16, 0.23] };
+/** Pictures a second that many rectangles leave time for: a tenth for the varying speed and a quarter for everything else the face does; never over 24. */
+function loopFps(rects, target = project && project.device) { const [base, each] = LOOP_COST[target] || LOOP_COST['bip-max']; return Math.max(3, Math.min(24, Math.floor(1000 / (1.1 * 1.25 * (base + each * rects))))); }
 const LOOP_EXTRAS = {
   snow: { drops: [{ n: 26, size: [1, 1.9], vx: [-6, 6], vy: [22, 60], sway: 5, wind: 34, colours: [0x8a9bb0, 0xffffff] }, { n: 8, size: [2.2, 3.6], vx: [-8, 8], vy: [60, 95], sway: 8, wind: 34, colours: [0xffffff] }] },
   rain: { drops: [{ n: 26, size: [1, 1.9], long: 16, vx: [-4, 4], vy: [520, 700], wind: 40, colours: [0x6f8494, 0xc8d8e4] }] },
   sparks: { sparks: { n: 10, x: [60, 372], y: [380, 514], size: [1, 2.4], vx: [-14, 14], vy: [-140, -60], sway: 9, life: [1.2, 3] }, glow: [0xffd257, 0xe8520f] },
 };
+/** Ways to hide that a canvas shows 16 steps of every colour, all done by the encoder: see rects.c. */
+const LOOP_SMOOTH = { none: {}, blend: { DIF: '3:1', EC: '.7' }, lines: { LINES: '4' } };
 /** One run of the encoder in a thread of its own. files: name -> bytes; gives the bytes of the file asked for. */
 function encoderRun(code, tool, env, args, files, want) {
   const body = `${code[tool]}
@@ -209,15 +221,15 @@ const joined = (list) => { const o = new Uint8Array(list.reduce((n, b) => n + b.
 function piecesOf(bin) { const f = []; for (let q = 0; q < bin.length;) { const e = q + 2 + 4 * (bin[q] | bin[q + 1] << 8); f.push(bin.slice(q, e)); q = e; } return f; }
 
 /** Which pictures of the clip follow each other: branches that all end on the picture they start from, or the clip once. mix: [picture, other picture, share of the other]. */
-function planLoop(count, parts, loop = true) {
+function planLoop(count, parts, loop = true, fps = 20) {
   if (!loop) return { hub: [0, 0, 0], branches: [Array.from({ length: count - 1 + LAHEAD }, (_, i) => [Math.min(count - 1, i + 1), 0, 0])], n: [count - 1] };
-  if (!parts || count < 70) {
-    const B = Math.max(2, Math.min(14, Math.floor(count / 4))), L = count - B;   // the end melts into what came before the start
+  if (!parts || count < fps * 3.5) {
+    const B = Math.max(2, Math.min(Math.round(fps * 0.7), Math.floor(count / 4))), L = count - B;   // the end melts into what came before the start
     const at = (i) => { i %= L; return i < L - B ? [i + B, i + B, 0] : [i + B, i - (L - B), (i - (L - B) + 1) / (B + 1)]; };
     return { hub: at(0), branches: [Array.from({ length: L + LAHEAD }, (_, i) => at(i + 1))], n: [L] };
   }
   // three stretches of the clip; each leaves the same moment and comes back to it, moving on all the time
-  const B = 12, n = Math.floor(count / 2), h = Math.max(B, Math.min(count - 1 - B, Math.floor(count / 2)));
+  const B = Math.max(2, Math.round(fps * 0.6)), n = Math.floor(count / 2), h = Math.max(B, Math.min(count - 1 - B, Math.floor(count / 2)));
   const branch = (a) => Array.from({ length: n + LAHEAD }, (_, k) => {
     const i = k + 1;
     if (i > n) return [Math.min(count - 1, h + i - n), h, 0];
@@ -230,38 +242,40 @@ function planLoop(count, parts, loop = true) {
 }
 /** pics: the pictures of the clip, RGB, LW x LH. Gives the .loop file. still: a JPEG of the hub in full detail. */
 async function encodeLoop(pics, plan, still, o, onStep) {
-  const code = await API.loopEncoder(), N = LW * LH, hub = pics[plan.hub[0]], start = !(o.mirror || o.recolour);
-  // a pixel that hardly leaves the first picture stays on it: no work for the noise of a camera
+  const code = await API.loopEncoder(), N = LW * LH, hub = pics[plan.hub[0]], start = !(o.mirror || o.recolour), under = start && o.plate ? o.plate : hub, rects = o.rects || LRECTS, smooth = LOOP_SMOOTH[o.smooth] || {};
+  // a pixel that hardly leaves the picture under the canvas stays on it: no work for the noise of a camera
   const picture = ([a, b, t]) => {
     const p = pics[a], q = pics[b], r = new Uint8Array(N * 3);
     for (let i = 0; i < N * 3; i += 3) {
       let v0 = p[i], v1 = p[i + 1], v2 = p[i + 2];
       if (t) { v0 += (q[i] - v0) * t; v1 += (q[i + 1] - v1) * t; v2 += (q[i + 2] - v2) * t; }
-      const d0 = v0 - hub[i], d1 = v1 - hub[i + 1], d2 = v2 - hub[i + 2], d = Math.max(Math.abs(d0), Math.abs(d1), Math.abs(d2)), w = d >= 14 ? 1 : d <= 5 ? 0 : (d - 5) / 9;
-      r[i] = hub[i] + d0 * w; r[i + 1] = hub[i + 1] + d1 * w; r[i + 2] = hub[i + 2] + d2 * w;
+      const d0 = v0 - under[i], d1 = v1 - under[i + 1], d2 = v2 - under[i + 2], d = Math.max(Math.abs(d0), Math.abs(d1), Math.abs(d2)), w = d >= 14 ? 1 : d <= 5 ? 0 : (d - 5) / 9;
+      r[i] = under[i] + d0 * w; r[i + 1] = under[i + 1] + d1 * w; r[i + 2] = under[i + 2] + d2 * w;
     }
     return r;
   };
-  const few = [hub];
-  for (let i = 0; i < pics.length; i += Math.max(2, Math.floor(pics.length / 60))) few.push(pics[i]);
-  while (few.length % 8 !== 1) few.push(pics[few.length % pics.length]);
-  const [pal, first] = await encoderRun(code, 'start', {}, ['in', 'pal', 'pic', 'idx'], { in: joined(few) }, ['pal', 'pic']);
-  let at = first, base = [0, 0, 0], head = new Uint8Array(2);
+  const pal = watchPalette(pics, start ? under : null, start ? 255 : 256);
+  let at = hub, base = [0, 0, 0], head = new Uint8Array(2);
   if (!start) {   // the first picture is painted too, from one colour: only then can it turn round or change its colours
     base = [0, 1, 2].map((c) => { const v = Array.from({ length: N / 16 }, (_, i) => hub[i * 48 + c]).sort((x, y) => x - y); return v[v.length >> 1]; });
     const flat = new Uint8Array(N * 3); for (let i = 0; i < N * 3; i++) flat[i] = base[i % 3];
-    const [bin, seen] = await encoderRun(code, 'rects', { IMG: 'img', PAL: 'pal', K: '1', MING: '300', SNAP: '1' }, ['in', '1100', 'out', 'shown'], { in: joined([hub]), img: flat, pal }, ['out', 'shown']);
+    const [bin, seen] = await encoderRun(code, 'rects', { IMG: 'img', PAL: 'pal', ...smooth, K: '1', MING: '300', SNAP: '1' }, ['in', '1100', 'out', 'shown'], { in: joined([hub]), img: flat, pal }, ['out', 'shown']);
+    head = piecesOf(bin)[0]; at = seen.slice(0, N * 3);
+  }
+  if (start && under !== hub) {   // the first picture over the empty background
+    const [bin, seen] = await encoderRun(code, 'rects', { IMG: 'img', PAL: 'pal', ...smooth, CLEAR: '1', K: '1', MING: '300', SNAP: '1' }, ['in', '1100', 'out', 'shown'], { in: joined([picture(plan.hub)]), img: under, pal }, ['out', 'shown']);
     head = piecesOf(bin)[0]; at = seen.slice(0, N * 3);
   }
   let done = 0;
   const branches = await Promise.all(plan.branches.map(async (list, k) => {
-    const [bin] = await encoderRun(code, 'rects', { IMG: 'img', PAL: 'pal', K: String(LAHEAD), MING: '1500', SNAP: '1' }, ['in', String(LRECTS), 'out'], { in: joined(list.map(picture)), img: at, pal }, ['out']);
+    const [bin] = await encoderRun(code, 'rects', { IMG: 'img', PAL: 'pal', ...smooth, ...(start ? { CLEAR: '1', UNDER: 'under' } : {}), K: String(LAHEAD), MING: String(Math.round(1500 * Math.min(1, LRECTS / rects))), SNAP: '1',
+      LESS: `${plan.n[k] - 1}:${-Math.round(rects * 0.6)}` /* the last picture may cost more: what it leaves undone would stay in the next round */ }, ['in', String(rects), 'out'], { in: joined(list.map(picture)), img: at, under, pal }, ['out']);
     if (onStep) onStep(++done / plan.branches.length);
     return piecesOf(bin).slice(0, plan.n[k]);
   }));
   const pieces = [head, ...branches.flat()], colours = [], turn = o.recolour ? [0, 60, 150, 240] : [0];
-  for (const deg of turn) for (let i = 0; i < 256; i++) colours.push(hueTurn(pal[i * 3] || 0, pal[i * 3 + 1] || 0, pal[i * 3 + 2] || 0, deg));
-  const set = { v: 1, name: o.label, label: o.label, fps: LFPS, n: plan.n, next: plan.n.map(() => 1), ...(start ? { start: 1 } : {}), base: start ? 0 : base[0] << 16 | base[1] << 8 | base[2], colours: turn.length,
+  for (const deg of turn) for (let i = 0; i < 256; i++) colours.push(watchColour(hueTurn(pal[i * 3] || 0, pal[i * 3 + 1] || 0, pal[i * 3 + 2] || 0, deg)));
+  const set = { v: 1, name: o.label, label: o.label, fps: o.fps || 20, n: plan.n, next: plan.n.map(() => 1), ...(start ? { start: 1, clear: 1 } : {}), base: start ? 0 : base[0] << 16 | base[1] << 8 | base[2], colours: turn.length,
     speed: o.steady ? [1, 1] : [0.85, 1.1], mirror: o.mirror ? 0.5 : 0, recolour: o.recolour ? 1 : 0, ...(o.loop === false ? { once: 1 } : {}), ...(LOOP_EXTRAS[o.extra] || {}), still: still.length };
   // the settings are read a byte at a time on the watch, so letters outside plain ASCII are written as their codes
   let text = JSON.stringify(set).replace(/[^\x20-\x7e]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')); text += ' '.repeat(-text.length & 3);
@@ -269,7 +283,29 @@ async function encodeLoop(pics, plan, still, o, onStep) {
   const bytes = (a) => new Uint8Array(new Uint32Array(a).buffer), plain = new TextEncoder();
   return joined([plain.encode('LOOP'), bytes([text.length]), plain.encode(text), bytes(colours), bytes(offs), ...pieces, still]);
 }
+/** The colours for a clip, out of the 4096 a canvas of the watch can show: the frequent ones and the ones far from all others. hub: what stays like it needs no colour. */
+function watchPalette(pics, hub, most) {
+  const count = new Float64Array(4096);
+  for (let k = 0; k < pics.length; k += Math.max(1, Math.floor(pics.length / 40))) {
+    const p = pics[k];
+    for (let i = 0; i < p.length; i += 9) {
+      const r = p[i], g = p[i + 1], b = p[i + 2];
+      if (hub && Math.max(Math.abs(r - hub[i]), Math.abs(g - hub[i + 1]), Math.abs(b - hub[i + 2])) < 8) continue;
+      count[Math.round(r / 17) << 8 | Math.round(g / 17) << 4 | Math.round(b / 17)]++;
+    }
+  }
+  const all = []; for (let i = 0; i < 4096; i++) if (count[i]) all.push({ r: (i >> 8) * 17, g: (i >> 4 & 15) * 17, b: (i & 15) * 17, n: Math.sqrt(count[i]), d: 1e6 });
+  const pal = [];
+  while (pal.length < most * 3) {
+    let m = null; for (const c of all) if (c.d > 0 && (!m || c.n * c.d > m.n * m.d)) m = c;
+    if (!m) break;
+    pal.push(m.r, m.g, m.b);
+    for (const c of all) { const r = c.r - m.r, g = c.g - m.g, b = c.b - m.b, l = 0.3 * r + 0.59 * g + 0.11 * b, d = 2 * l * l + (r - l) ** 2 + (b - l) ** 2; if (d < c.d) c.d = d; }
+  }
+  return new Uint8Array(pal.length ? pal : [0, 0, 0]);
+}
 /** A colour turned round the wheel; its brightness for the eye stays. */
+const watchColour = (n) => [16, 8, 0].reduce((o, s) => o | Math.round((n >> s & 255) / 17) * 17 << s, 0) >>> 0;
 function hueTurn(r, g, b, deg) {
   const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), k = (v) => Math.max(0, Math.min(255, Math.round(v)));
   return (k((0.299 + 0.701 * c + 0.168 * s) * r + (0.587 - 0.587 * c + 0.33 * s) * g + (0.114 - 0.114 * c - 0.497 * s) * b) << 16
@@ -303,6 +339,7 @@ const LMAX = 15;   // seconds a background lasts at most
  * pace 0.5: half as fast. loop: round and round; otherwise it plays once and rests on its last picture. stop: only then, it slows down to that rest.
  */
 function clipTimes(o, dur) {
+  const LFPS = o.fps || 20;
   const rest = o.loop ? 0 : 0.8, down = o.stop && !o.loop ? 0.5 : 0, area = 1 - down / 2, pace = o.pace || 1;
   const want = Math.max(0.3, Math.min(o.to, dur) - o.from), len = Math.min(want, (LMAX - rest) * pace * area), run = len / (pace * area), count = Math.max(8, Math.round((run + rest) * LFPS));
   const way = (u) => { if (u >= 1) return 1; let a = u; if (down && u > 1 - down) { const d = u - (1 - down); a -= d * d / (2 * down); } return a / area; };
@@ -313,7 +350,7 @@ async function clipToLoop(clip, o, onStep) {
   const times = clipTimes(o, clip.dur), count = times.count, pics = [];
   const cv = document.createElement('canvas'); cv.width = LW; cv.height = LH;
   const g = cv.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
-  const plan = planLoop(count, o.parts, o.loop);
+  const plan = planLoop(count, o.parts, o.loop, o.fps);
   const grab = async (t) => {
     clipDraw(g, await clip.at(t), clip, o, LW, LH);
     const d = g.getImageData(0, 0, LW, LH).data, p = new Uint8Array(LW * LH * 3);
@@ -334,8 +371,33 @@ async function clipToLoop(clip, o, onStep) {
   const big = document.createElement('canvas'); big.width = 480; big.height = 571;
   const bg = big.getContext('2d'); bg.imageSmoothingQuality = 'high';
   clipDraw(bg, await clip.at(times.src(plan.hub[0])), clip, o, 480, 571);
+  let plate = null;
+  if (!o.mirror && !o.recolour) {   // is it something that moves before a background that stands still? Then the background alone lies under the canvas
+    const at = Array.from({ length: Math.min(15, count) }, (_, i, a) => Math.floor((i + 0.5) * count / Math.min(15, count)));
+    const low = middle(at.map((i) => pics[i]), 3);
+    if (low.restless < 0.15) {
+      const list = [];
+      for (const i of at) { clipDraw(bg, await clip.at(times.src(i)), clip, o, 480, 571); list.push(bg.getImageData(0, 0, 480, 571).data); }
+      bg.putImageData(new ImageData(new Uint8ClampedArray(middle(list, 4).p), 480, 571), 0, 0); plate = low.p;
+    }
+  }
   const still = new Uint8Array(await (await new Promise((ok) => big.toBlob(ok, 'image/jpeg', 0.93))).arrayBuffer());
-  return encodeLoop(pics, plan, still, o, (p) => onStep && onStep(0.4 + 0.6 * p));
+  return encodeLoop(pics, plan, still, { ...o, plate }, (p) => onStep && onStep(0.4 + 0.6 * p));
+}
+/** The middle value of every pixel over some pictures, and how much of the picture has no value that it keeps half of the time. */
+function middle(list, step) {
+  const p = new Uint8Array(list[0].length), v = new Uint8Array(list.length), half = list.length >> 1; let restless = 0;
+  for (let i = 0; i < p.length; i += step) {
+    let still = true;
+    for (let c = 0; c < step; c++) {
+      for (let k = 0; k < v.length; k++) v[k] = list[k][i + c];
+      v.sort(); const m = p[i + c] = v[half];
+      let near = 0; for (let k = 0; k < v.length; k++) if (Math.abs(v[k] - m) < 14) near++;
+      if (near * 2 <= v.length) still = false;
+    }
+    if (!still) restless++;
+  }
+  return { p, restless: restless / (p.length / step) };
 }
 /** The part of the clip that fills a screen of 432 x 514 points, on a canvas of w x h pixels. */
 function clipDraw(g, im, clip, o, w, h) {
@@ -348,7 +410,7 @@ async function importClip(file, layer) {
   status(`Opening ${file.name}…`);
   const clip = await openClip(file);
   if (clip.dur < 0.5) { clip.close(); throw new Error('this clip is too short, it needs at least half a second'); }
-  const o = { from: 0, to: Math.min(clip.dur, 8), pace: 1, loop: true, stop: false, zoom: 1, fx: 0.5, fy: 0.5, parts: clip.dur >= 4, mirror: false, recolour: false, steady: false, extra: '', label: file.name.replace(/\.\w+$/, '').slice(0, 40) };
+  const o = { from: 0, to: Math.min(clip.dur, 8), rects: LRECTS, fps: loopFps(LRECTS), pace: 1, loop: true, stop: false, zoom: 1, fx: 0.5, fy: 0.5, parts: clip.dur >= 4, mirror: false, recolour: false, steady: false, smooth: 'none', extra: '', label: file.name.replace(/\.\w+$/, '').slice(0, 40) };
   const back = mkEl('div', 'modal-backdrop'), box = mkEl('div', 'modal'), stage = mkEl('div', 'imgfit-stage'), cv = document.createElement('canvas');
   back.id = 'clipModal'; cv.width = 432; cv.height = 514; stage.style.width = '252px'; stage.style.height = '300px'; cv.style.width = '252px'; cv.style.height = '300px'; stage.appendChild(cv);
   const title = mkEl('h3', '', 'Make a living background '); title.appendChild(mkEl('span', 'muted', file.name)); box.append(title, stage);
@@ -360,8 +422,8 @@ async function importClip(file, layer) {
   let started = false;
   const ends = {}, info = mkEl('div', 'muted'), result = () => {
     if (!started) return;
-    const t = clipTimes(o, clip.dur), parts = o.parts && o.loop, n = parts && t.count >= 70 ? t.count * 1.5 : t.count;
-    info.textContent = `${secs(t.secs)} on the watch, about ${Math.round(n * 0.95 / 10) * 10} KB.${t.cut ? ` The end is cut: a background lasts ${LMAX} seconds at most.` : ''}`;
+    const t = clipTimes(o, clip.dur), parts = o.parts && o.loop, n = parts && t.count >= o.fps * 3.5 ? t.count * 1.5 : t.count;
+    info.textContent = `${secs(t.secs)} on the watch, up to ${Math.max(1, Math.round(n * (o.rects * 4 + 6) / 10240)) * 10} KB.${t.cut ? ` The end is cut: a background lasts ${LMAX} seconds at most.` : ''}`;
   };
   const trim = (key, v) => {   // the start stays before the end, at most LMAX apart
     o[key] = v; const least = Math.min(0.5, clip.dur);
@@ -380,6 +442,10 @@ async function importClip(file, layer) {
   loopBox.onchange = () => { o.loop = loopBox.checked; only(); t0 = performance.now(); result(); };
   stopBox.onchange = () => { o.stop = stopBox.checked; t0 = performance.now(); result(); };
   partsBox.onchange = () => { o.parts = partsBox.checked; result(); };
+  row('Detail', range(100, 700, 10, o.rects, (v) => { o.rects = v; o.fps = loopFps(v); t0 = performance.now(); result(); return `${v} · ~${o.fps} fps`; }),
+    `Rectangles in every picture. More: sharper, but fewer pictures a second. Good for slow clips; fast ones look better with fewer.${LOOP_COST[project.device] ? '' : ' The speed is measured on a Bip Max, not on this watch.'}`);
+  const soft = document.createElement('select'); for (const [v, l] of [['none', 'Clean'], ['blend', 'Blend colours'], ['lines', 'Fine lines']]) { const p = document.createElement('option'); p.value = v; p.textContent = l; soft.appendChild(p); }
+  soft.onchange = () => { o.smooth = soft.value; }; row('Smoothing', soft, 'The watch shows only 16 steps of every colour here. Clean: flat areas, no pattern. Blend colours: neighbours make up for each other, closest to the clip and calmest; good for water, clouds, smoke; rendering takes longer. Fine lines: mixes colours with thin lines, like an old screen');
   row('Loop', loopBox, 'On: round and round, the join is smoothed. Off: it plays once each time the watch wakes up and rests on its last picture');
   row('Slow stop', stopBox, 'The movement slows down until it rests on the last picture');
   row('Zoom', range(1, 3, 0.05, 1, (v) => { o.zoom = v; return v.toFixed(2) + ' ×'; }), 'Drag the picture to move it');
@@ -421,7 +487,7 @@ async function importClip(file, layer) {
           if (still) { const k = Math.max(432 / still.naturalWidth, 514 / still.naturalHeight), w = still.naturalWidth * k, h = still.naturalHeight * k; g.drawImage(still, (432 - w) / 2, (514 - h) / 2, w, h); }
           if (r.base) g.drawImage(r.base.cv, 0, 0);
           if (r.top) g.drawImage(r.top.cv, 0, 0);
-        } else if (!go.disabled) { const t = clipTimes(o, clip.dur), im = await clip.at(t.src(Math.floor(sec * LFPS) % t.count)); if (live && !made) clipDraw(g, im, clip, o, 432, 514); }
+        } else if (!go.disabled) { const t = clipTimes(o, clip.dur), im = await clip.at(t.src(Math.floor(sec * o.fps) % t.count)); if (live && !made) clipDraw(g, im, clip, o, 432, 514); }
       } catch (e) { /* the settings changed in between */ }
       await new Promise((ok) => setTimeout(ok, 40));
     }
@@ -441,7 +507,7 @@ async function importClip(file, layer) {
         const bytes = await clipToLoop(clip, { ...o }, (p) => { if (stop) throw new Error('stopped'); info.textContent = p < 0.4 ? `Reading the clip… ${Math.round(p * 250)}%` : `Drawing it with rectangles… ${Math.round((p - 0.4) / 0.6 * 100)}%`; });
         if (stop) return;
         drop(); made = registerLoop(TRY, b64Of(bytes)); t0 = performance.now(); go.textContent = 'Use it';
-        info.textContent = `This is how the watch draws it: ${Math.round((bytes.length - made.set.still) / 1024)} KB. Change anything to go back to the clip.`;
+        info.textContent = `This is how the watch draws it: ${loopFacts(made)}, about ${made.set.fps} pictures a second. Change anything to go back to the clip.`;
       } catch (e) { if (stop) return; info.textContent = String(e.message || e); }
       go.disabled = false; rows().forEach((x) => { x.inert = false; }); cv.style.pointerEvents = '';
     };

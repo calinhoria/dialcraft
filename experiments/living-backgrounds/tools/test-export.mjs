@@ -10,5 +10,5 @@ s = s.slice(0, s.indexOf('const tap = ')) + `
 run(60); const r = U.reads; run(60); if (U.reads !== r) throw new Error('reads while it plays')
 d.pause_call(); const c0 = U.calls; run(5); if (U.calls !== c0 || U.q.length) throw new Error('works while the screen is off'); d.resume_call(); run(20)
 if (says.length) throw new Error(says.join(' | ')); if (!cv.some((c) => c.px.some((v) => v))) throw new Error('nothing drawn')
-process.stdout.write(t + ' fine: ' + U.w.map((w) => w.type).join(' ') + ', calls ' + U.calls + ', files read ' + U.reads + '\\n')`
+process.stdout.write(t + ' fine: ' + U.w.map((w) => w.type).join(' ') + ', calls ' + U.calls + ', files read ' + U.reads + ' ' + U.w.filter((w) => w.type === 'TEXT').map((w) => w.o.text).join() + '\\n')`
 const f = new URL('../build/test-export-run.mjs', import.meta.url); writeFileSync(f, s); await import(f)

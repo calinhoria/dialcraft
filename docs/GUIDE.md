@@ -209,6 +209,8 @@ by chance, at a speed that varies a little, so it does not repeat the same way. 
 | --- | --- |
 | Start, End | trim; a background lasts 15 seconds at most |
 | Slow motion | ¾, half or quarter speed; the pictures in between are mixed |
+| Detail | rectangles in every picture, 100 to 700, and the pictures a second that leaves time for (estimated from measurements on a Bip Max: 250 → 20, 400 → 14, 700 → 9). More is sharper but less fluid: good for slow clips |
+| Smoothing | what to do about the 16 steps of every colour the watch shows here. Clean: flat areas, no pattern. Blend colours: neighbouring rectangles make up for each other, closest to the clip and calmest, with a fine texture close up; rendering takes longer. Fine lines: mixes colours with thin lines, like an old screen. The number of rectangles and the speed on the watch stay the same |
 | Loop | on: round and round, the join is smoothed. Off: it plays once each time the watch wakes up and rests on its last picture |
 | Slow stop | only with Loop off: the movement slows down until it rests |
 | Zoom | drag the picture to move it |
@@ -217,7 +219,7 @@ by chance, at a speed that varies a little, so it does not repeat the same way. 
 | On top | snow, rain or sparks, drawn live |
 
 **Render** draws it the way the watch will and shows it in the dialog; **Use it** puts it on the face. A clip of 15 seconds takes about 15 seconds.
-Every picture is drawn with at most some 230 rectangles, so every clip costs the watch about the same; calm clips with a steady camera and light look best.
+What a clip costs the watch depends on its rectangles, not on what it shows; calm clips with a steady camera and light look best.
 A face can have four canvases: a living background takes one, and one more for sparks, snow or rain. On the always-on screen only the still picture can show
 (*Show in ▸ Both*). In code of your own, a background with a code handle has `W.<handle>.roll()`: everything anew by chance, for a tap.
 The file format is in [LOOPS.md](LOOPS.md).
