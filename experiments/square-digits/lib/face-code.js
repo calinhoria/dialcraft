@@ -1,6 +1,6 @@
 // The digits live: W.glow0 .. W.glow3 (the four Canvas layers) lie over the plain digits W.digit0 .. W.digit3. Every waking begins a new show by chance, in another colour if the face has more than one. Anything that fails here leaves the plain clock.
 const lgData = __DATA__, lgClock = new TfTime(), lgCell = { x: 0, y: 0, w: lgData.w, h: lgData.h }
-let lgPlay = null, lgTimer = null, lgOn = false, lgDue = 0, lgCount = 0, lgLate = 0, lgPace = 0, lgHue = 0, lgBag = [], lgSeen = ['', '', '', '']
+let lgPlay = null, lgTimer = null, lgOn = false, lgDue = 0, lgCount = 0, lgLate = 0, lgPace = 0, lgHue = 0, lgBag = [], lgSide = 0, lgSeen = ['', '', '', '']
 const lgSay = (e) => console.log('glow: ' + ((e && e.message) || e))
 const lgPad = (n) => (n < 10 ? '0' + n : '' + n)
 const lgHour = () => { if (lgClock.getFormatHour) return lgClock.getFormatHour(); return lgClock.getHours() } // 12 or 24 hours, as the watch is set
@@ -9,7 +9,7 @@ const lgDigits = (all) => { // the plain digits: of this time, in this colour
   for (let i = 0; i < 4; i++) {
     if (!all && lgSeen[i] === s[i]) continue
     lgSeen[i] = s[i]; W['digit' + i].setProperty(ui.prop.MORE, { x: lgData.x[i] + lgData.dx, y: lgData.y[i] + lgData.dy, src: 'images/digit_' + lgHue + '_' + s[i] + '.png' })
-    if (lgPlay) lgPlay.show(i, s[i])
+    if (lgPlay) lgData.sweep && all ? lgPlay.show(i, s[i], lgSide, lgSide === 2 ? (i < 2 ? 6 + i : 0) : i % 2 === lgSide ? 0 : 6 + (i >> 1)) : lgPlay.show(i, s[i]) // a sweep runs over the screen from one side: left, right or below; no two late digits begin in the same picture, a first picture is the heaviest
   }
 }
 const lgNext = () => { // every colour once before one comes again, and never the same twice in a row
@@ -40,7 +40,7 @@ const lgOpen = () => {
   if (W.hourPreview) { for (let i = 0; i < 4; i++) W['digit' + i].setProperty(ui.prop.VISIBLE, false); W.hourPreview.setProperty(ui.prop.VISIBLE, true); W.minutePreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie, still pictures show instead
   if (lgOn) return
   try {
-    lgNext(); lgDigits(true)
+    lgSide = Math.floor(Math.random() * 3); lgNext(); lgDigits(true)
     const c = []
     for (let i = 0; i < 4; i++) {
       const k = 'glow' + i

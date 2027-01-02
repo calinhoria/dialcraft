@@ -6,20 +6,20 @@ const LG_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, LG_HOLE = { x: 0, y: 0
 function createGlow(file, set, start, hue, c, rnd) {
   const each = set.show + set.loop, pieces = set.digits.length * set.shows * each, at = start + set.hues * 1024, data = at + (pieces + 1) * 4
   const colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + hue * 1024, 1024)), stat = { rects: 0 }
-  const places = c.map((v) => ({ c: v, digit: null, show: -1, frame: 0, offs: null, bytes: null }))
+  const places = c.map((v) => ({ c: v, digit: null, show: -1, frame: 0, wait: 0, offs: null, bytes: null }))
   const wipe = (p) => { LG_HOLE.x = 0; LG_HOLE.y = 0; LG_HOLE.w = set.cell[0]; LG_HOLE.h = set.cell[1]; p.c.clear(LG_HOLE) }
   return {
     set, stat, places,
     /** Another digit at a place: its picture is swept clean and one of its shows begins, never the one that another place plays or that was here before. */
-    show(i, digit) {
+    show(i, digit, want, wait) { // want: the show it should play, if no other place with this digit has it; wait: pictures until it begins
       const p = places[i]
       if (p.digit === digit) return false
       const free = []
       for (let s = 0; s < set.shows; s++) if (!places.some((o) => o !== p && o.digit === digit && o.show === s)) free.push(s)
-      const s = free.length ? free[Math.floor(rnd() * free.length)] : 0, first = (set.digits.indexOf(digit) * set.shows + s) * each
+      const s = free.indexOf(want) >= 0 ? want : free.length ? free[Math.floor(rnd() * free.length)] : 0, first = (set.digits.indexOf(digit) * set.shows + s) * each
       p.digit = null; p.bytes = null; wipe(p)
       const offs = new Uint32Array(file.read(new ArrayBuffer((each + 1) * 4), at + first * 4, (each + 1) * 4)), size = offs[each] - offs[0]
-      p.bytes = new Uint8Array(file.read(new ArrayBuffer(size), data + offs[0], size)); p.offs = offs; p.show = s; p.frame = 0; p.digit = digit
+      p.bytes = new Uint8Array(file.read(new ArrayBuffer(size), data + offs[0], size)); p.offs = offs; p.show = s; p.frame = 0; p.wait = wait || 0; p.digit = digit
       return true
     },
     /** The next picture of every place. As few steps as possible: they are what costs time on the watch. */
@@ -28,7 +28,7 @@ function createGlow(file, set, start, hue, c, rnd) {
       stat.rects = 0
       for (let i = 0; i < places.length; i++) {
         const p = places[i]
-        if (p.digit === null) continue
+        if (p.digit === null || (p.wait > 0 && p.wait--)) continue
         const D = p.bytes, v = p.c
         let q = p.offs[p.frame] - p.offs[0], k = 0
         const n = D[q] + D[q + 1] * 256
