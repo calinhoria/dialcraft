@@ -1,0 +1,3711 @@
+{
+  "version": 1,
+  "name": "Sky Windows",
+  "device": "bip-max",
+  "appId": 2283759,
+  "vender": "dialcraft",
+  "description": "The time is cut out of a dark card, and real clouds drift behind it under the sky of the hour.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gCard": "Card",
+    "gSky": "Sky",
+    "gClouds": "Clouds",
+    "gClock": "Digit windows",
+    "gDate": "Date",
+    "gAod": "Clock AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "el_card",
+      "kind": "IMG",
+      "name": "Card",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gCard",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "card.png"
+    },
+    {
+      "id": "el_sky_1",
+      "kind": "IMG",
+      "name": "Sky 1",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sky0",
+      "src": "sky_6_0.png"
+    },
+    {
+      "id": "el_sky_2",
+      "kind": "IMG",
+      "name": "Sky 2",
+      "x": 216,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sky1",
+      "src": "sky_6_0.png"
+    },
+    {
+      "id": "el_sky_3",
+      "kind": "IMG",
+      "name": "Sky 3",
+      "x": 40,
+      "y": 282,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sky2",
+      "src": "sky_6_2.png"
+    },
+    {
+      "id": "el_sky_4",
+      "kind": "IMG",
+      "name": "Sky 4",
+      "x": 216,
+      "y": 282,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gSky",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sky3",
+      "src": "sky_6_2.png"
+    },
+    {
+      "id": "el_cloud_movie_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Cloud movie (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "clouds.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_clouds_cool_preview_only_",
+      "kind": "IMG_ANIM",
+      "name": "Clouds, cool (preview only)",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "frames": [
+        "preview_cool_0__src.png",
+        "preview_cool_1__src.png",
+        "preview_cool_2__src.png",
+        "preview_cool_3__src.png",
+        "preview_cool_4__src.png",
+        "preview_cool_5__src.png",
+        "preview_cool_6__src.png",
+        "preview_cool_7__src.png",
+        "preview_cool_8__src.png",
+        "preview_cool_9__src.png",
+        "preview_cool_10__src.png",
+        "preview_cool_11__src.png",
+        "preview_cool_12__src.png",
+        "preview_cool_13__src.png",
+        "preview_cool_14__src.png",
+        "preview_cool_15__src.png",
+        "preview_cool_16__src.png",
+        "preview_cool_17__src.png",
+        "preview_cool_18__src.png",
+        "preview_cool_19__src.png",
+        "preview_cool_20__src.png",
+        "preview_cool_21__src.png",
+        "preview_cool_22__src.png",
+        "preview_cool_23__src.png",
+        "preview_cool_24__src.png",
+        "preview_cool_25__src.png",
+        "preview_cool_26__src.png",
+        "preview_cool_27__src.png",
+        "preview_cool_28__src.png",
+        "preview_cool_29__src.png",
+        "preview_cool_30__src.png",
+        "preview_cool_31__src.png",
+        "preview_cool_32__src.png",
+        "preview_cool_33__src.png",
+        "preview_cool_34__src.png",
+        "preview_cool_35__src.png",
+        "preview_cool_36__src.png",
+        "preview_cool_37__src.png",
+        "preview_cool_38__src.png",
+        "preview_cool_39__src.png",
+        "preview_cool_40__src.png",
+        "preview_cool_41__src.png",
+        "preview_cool_42__src.png",
+        "preview_cool_43__src.png",
+        "preview_cool_44__src.png",
+        "preview_cool_45__src.png",
+        "preview_cool_46__src.png",
+        "preview_cool_47__src.png",
+        "preview_cool_48__src.png",
+        "preview_cool_49__src.png",
+        "preview_cool_50__src.png",
+        "preview_cool_51__src.png",
+        "preview_cool_52__src.png",
+        "preview_cool_53__src.png",
+        "preview_cool_54__src.png",
+        "preview_cool_55__src.png",
+        "preview_cool_56__src.png",
+        "preview_cool_57__src.png",
+        "preview_cool_58__src.png",
+        "preview_cool_59__src.png",
+        "preview_cool_60__src.png",
+        "preview_cool_61__src.png",
+        "preview_cool_62__src.png",
+        "preview_cool_63__src.png",
+        "preview_cool_64__src.png",
+        "preview_cool_65__src.png",
+        "preview_cool_66__src.png",
+        "preview_cool_67__src.png",
+        "preview_cool_68__src.png",
+        "preview_cool_69__src.png",
+        "preview_cool_70__src.png",
+        "preview_cool_71__src.png",
+        "preview_cool_72__src.png",
+        "preview_cool_73__src.png",
+        "preview_cool_74__src.png",
+        "preview_cool_75__src.png",
+        "preview_cool_76__src.png",
+        "preview_cool_77__src.png",
+        "preview_cool_78__src.png",
+        "preview_cool_79__src.png",
+        "preview_cool_80__src.png",
+        "preview_cool_81__src.png",
+        "preview_cool_82__src.png",
+        "preview_cool_83__src.png",
+        "preview_cool_84__src.png",
+        "preview_cool_85__src.png",
+        "preview_cool_86__src.png",
+        "preview_cool_87__src.png",
+        "preview_cool_88__src.png",
+        "preview_cool_89__src.png",
+        "preview_cool_90__src.png",
+        "preview_cool_91__src.png",
+        "preview_cool_92__src.png",
+        "preview_cool_93__src.png",
+        "preview_cool_94__src.png",
+        "preview_cool_95__src.png",
+        "preview_cool_96__src.png",
+        "preview_cool_97__src.png",
+        "preview_cool_98__src.png",
+        "preview_cool_99__src.png",
+        "preview_cool_100__src.png",
+        "preview_cool_101__src.png",
+        "preview_cool_102__src.png",
+        "preview_cool_103__src.png",
+        "preview_cool_104__src.png",
+        "preview_cool_105__src.png",
+        "preview_cool_106__src.png",
+        "preview_cool_107__src.png",
+        "preview_cool_108__src.png",
+        "preview_cool_109__src.png",
+        "preview_cool_110__src.png",
+        "preview_cool_111__src.png",
+        "preview_cool_112__src.png",
+        "preview_cool_113__src.png",
+        "preview_cool_114__src.png",
+        "preview_cool_115__src.png",
+        "preview_cool_116__src.png",
+        "preview_cool_117__src.png",
+        "preview_cool_118__src.png",
+        "preview_cool_119__src.png",
+        "preview_cool_120__src.png",
+        "preview_cool_121__src.png",
+        "preview_cool_122__src.png",
+        "preview_cool_123__src.png",
+        "preview_cool_124__src.png",
+        "preview_cool_125__src.png",
+        "preview_cool_126__src.png",
+        "preview_cool_127__src.png",
+        "preview_cool_128__src.png",
+        "preview_cool_129__src.png",
+        "preview_cool_130__src.png",
+        "preview_cool_131__src.png",
+        "preview_cool_132__src.png",
+        "preview_cool_133__src.png",
+        "preview_cool_134__src.png",
+        "preview_cool_135__src.png",
+        "preview_cool_136__src.png",
+        "preview_cool_137__src.png",
+        "preview_cool_138__src.png",
+        "preview_cool_139__src.png",
+        "preview_cool_140__src.png",
+        "preview_cool_141__src.png",
+        "preview_cool_142__src.png",
+        "preview_cool_143__src.png",
+        "preview_cool_144__src.png",
+        "preview_cool_145__src.png",
+        "preview_cool_146__src.png",
+        "preview_cool_147__src.png",
+        "preview_cool_148__src.png",
+        "preview_cool_149__src.png",
+        "preview_cool_150__src.png",
+        "preview_cool_151__src.png",
+        "preview_cool_152__src.png",
+        "preview_cool_153__src.png",
+        "preview_cool_154__src.png",
+        "preview_cool_155__src.png",
+        "preview_cool_156__src.png",
+        "preview_cool_157__src.png",
+        "preview_cool_158__src.png",
+        "preview_cool_159__src.png",
+        "preview_cool_160__src.png",
+        "preview_cool_161__src.png",
+        "preview_cool_162__src.png",
+        "preview_cool_163__src.png",
+        "preview_cool_164__src.png",
+        "preview_cool_165__src.png",
+        "preview_cool_166__src.png",
+        "preview_cool_167__src.png",
+        "preview_cool_168__src.png",
+        "preview_cool_169__src.png",
+        "preview_cool_170__src.png",
+        "preview_cool_171__src.png",
+        "preview_cool_172__src.png",
+        "preview_cool_173__src.png",
+        "preview_cool_174__src.png",
+        "preview_cool_175__src.png",
+        "preview_cool_176__src.png",
+        "preview_cool_177__src.png",
+        "preview_cool_178__src.png",
+        "preview_cool_179__src.png",
+        "preview_cool_180__src.png",
+        "preview_cool_181__src.png",
+        "preview_cool_182__src.png",
+        "preview_cool_183__src.png",
+        "preview_cool_184__src.png",
+        "preview_cool_185__src.png",
+        "preview_cool_186__src.png",
+        "preview_cool_187__src.png",
+        "preview_cool_188__src.png",
+        "preview_cool_189__src.png",
+        "preview_cool_190__src.png",
+        "preview_cool_191__src.png",
+        "preview_cool_192__src.png",
+        "preview_cool_193__src.png",
+        "preview_cool_194__src.png",
+        "preview_cool_195__src.png",
+        "preview_cool_196__src.png",
+        "preview_cool_197__src.png",
+        "preview_cool_198__src.png",
+        "preview_cool_199__src.png",
+        "preview_cool_200__src.png",
+        "preview_cool_201__src.png",
+        "preview_cool_202__src.png",
+        "preview_cool_203__src.png",
+        "preview_cool_204__src.png",
+        "preview_cool_205__src.png",
+        "preview_cool_206__src.png",
+        "preview_cool_207__src.png",
+        "preview_cool_208__src.png",
+        "preview_cool_209__src.png",
+        "preview_cool_210__src.png",
+        "preview_cool_211__src.png",
+        "preview_cool_212__src.png",
+        "preview_cool_213__src.png",
+        "preview_cool_214__src.png",
+        "preview_cool_215__src.png",
+        "preview_cool_216__src.png",
+        "preview_cool_217__src.png",
+        "preview_cool_218__src.png",
+        "preview_cool_219__src.png",
+        "preview_cool_220__src.png",
+        "preview_cool_221__src.png",
+        "preview_cool_222__src.png",
+        "preview_cool_223__src.png",
+        "preview_cool_224__src.png",
+        "preview_cool_225__src.png",
+        "preview_cool_226__src.png",
+        "preview_cool_227__src.png",
+        "preview_cool_228__src.png",
+        "preview_cool_229__src.png",
+        "preview_cool_230__src.png",
+        "preview_cool_231__src.png"
+      ],
+      "fps": 15,
+      "repeat": 0,
+      "step": 1,
+      "animPrefix": "",
+      "handle": "cloudsCool",
+      "previewOnly": true
+    },
+    {
+      "id": "el_clouds_warm_preview_only_",
+      "kind": "IMG_ANIM",
+      "name": "Clouds, warm (preview only)",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": false,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "frames": [
+        "preview_warm_0__src.png",
+        "preview_warm_1__src.png",
+        "preview_warm_2__src.png",
+        "preview_warm_3__src.png",
+        "preview_warm_4__src.png",
+        "preview_warm_5__src.png",
+        "preview_warm_6__src.png",
+        "preview_warm_7__src.png",
+        "preview_warm_8__src.png",
+        "preview_warm_9__src.png",
+        "preview_warm_10__src.png",
+        "preview_warm_11__src.png",
+        "preview_warm_12__src.png",
+        "preview_warm_13__src.png",
+        "preview_warm_14__src.png",
+        "preview_warm_15__src.png",
+        "preview_warm_16__src.png",
+        "preview_warm_17__src.png",
+        "preview_warm_18__src.png",
+        "preview_warm_19__src.png",
+        "preview_warm_20__src.png",
+        "preview_warm_21__src.png",
+        "preview_warm_22__src.png",
+        "preview_warm_23__src.png",
+        "preview_warm_24__src.png",
+        "preview_warm_25__src.png",
+        "preview_warm_26__src.png",
+        "preview_warm_27__src.png",
+        "preview_warm_28__src.png",
+        "preview_warm_29__src.png",
+        "preview_warm_30__src.png",
+        "preview_warm_31__src.png",
+        "preview_warm_32__src.png",
+        "preview_warm_33__src.png",
+        "preview_warm_34__src.png",
+        "preview_warm_35__src.png",
+        "preview_warm_36__src.png",
+        "preview_warm_37__src.png",
+        "preview_warm_38__src.png",
+        "preview_warm_39__src.png",
+        "preview_warm_40__src.png",
+        "preview_warm_41__src.png",
+        "preview_warm_42__src.png",
+        "preview_warm_43__src.png",
+        "preview_warm_44__src.png",
+        "preview_warm_45__src.png",
+        "preview_warm_46__src.png",
+        "preview_warm_47__src.png",
+        "preview_warm_48__src.png",
+        "preview_warm_49__src.png",
+        "preview_warm_50__src.png",
+        "preview_warm_51__src.png",
+        "preview_warm_52__src.png",
+        "preview_warm_53__src.png",
+        "preview_warm_54__src.png",
+        "preview_warm_55__src.png",
+        "preview_warm_56__src.png",
+        "preview_warm_57__src.png",
+        "preview_warm_58__src.png",
+        "preview_warm_59__src.png",
+        "preview_warm_60__src.png",
+        "preview_warm_61__src.png",
+        "preview_warm_62__src.png",
+        "preview_warm_63__src.png",
+        "preview_warm_64__src.png",
+        "preview_warm_65__src.png",
+        "preview_warm_66__src.png",
+        "preview_warm_67__src.png",
+        "preview_warm_68__src.png",
+        "preview_warm_69__src.png",
+        "preview_warm_70__src.png",
+        "preview_warm_71__src.png",
+        "preview_warm_72__src.png",
+        "preview_warm_73__src.png",
+        "preview_warm_74__src.png",
+        "preview_warm_75__src.png",
+        "preview_warm_76__src.png",
+        "preview_warm_77__src.png",
+        "preview_warm_78__src.png",
+        "preview_warm_79__src.png",
+        "preview_warm_80__src.png",
+        "preview_warm_81__src.png",
+        "preview_warm_82__src.png",
+        "preview_warm_83__src.png",
+        "preview_warm_84__src.png",
+        "preview_warm_85__src.png",
+        "preview_warm_86__src.png",
+        "preview_warm_87__src.png",
+        "preview_warm_88__src.png",
+        "preview_warm_89__src.png",
+        "preview_warm_90__src.png",
+        "preview_warm_91__src.png",
+        "preview_warm_92__src.png",
+        "preview_warm_93__src.png",
+        "preview_warm_94__src.png",
+        "preview_warm_95__src.png",
+        "preview_warm_96__src.png",
+        "preview_warm_97__src.png",
+        "preview_warm_98__src.png",
+        "preview_warm_99__src.png",
+        "preview_warm_100__src.png",
+        "preview_warm_101__src.png",
+        "preview_warm_102__src.png",
+        "preview_warm_103__src.png",
+        "preview_warm_104__src.png",
+        "preview_warm_105__src.png",
+        "preview_warm_106__src.png",
+        "preview_warm_107__src.png",
+        "preview_warm_108__src.png",
+        "preview_warm_109__src.png",
+        "preview_warm_110__src.png",
+        "preview_warm_111__src.png",
+        "preview_warm_112__src.png",
+        "preview_warm_113__src.png",
+        "preview_warm_114__src.png",
+        "preview_warm_115__src.png",
+        "preview_warm_116__src.png",
+        "preview_warm_117__src.png",
+        "preview_warm_118__src.png",
+        "preview_warm_119__src.png",
+        "preview_warm_120__src.png",
+        "preview_warm_121__src.png",
+        "preview_warm_122__src.png",
+        "preview_warm_123__src.png",
+        "preview_warm_124__src.png",
+        "preview_warm_125__src.png",
+        "preview_warm_126__src.png",
+        "preview_warm_127__src.png",
+        "preview_warm_128__src.png",
+        "preview_warm_129__src.png",
+        "preview_warm_130__src.png",
+        "preview_warm_131__src.png",
+        "preview_warm_132__src.png",
+        "preview_warm_133__src.png",
+        "preview_warm_134__src.png",
+        "preview_warm_135__src.png",
+        "preview_warm_136__src.png",
+        "preview_warm_137__src.png",
+        "preview_warm_138__src.png",
+        "preview_warm_139__src.png",
+        "preview_warm_140__src.png",
+        "preview_warm_141__src.png",
+        "preview_warm_142__src.png",
+        "preview_warm_143__src.png",
+        "preview_warm_144__src.png",
+        "preview_warm_145__src.png",
+        "preview_warm_146__src.png",
+        "preview_warm_147__src.png",
+        "preview_warm_148__src.png",
+        "preview_warm_149__src.png",
+        "preview_warm_150__src.png",
+        "preview_warm_151__src.png",
+        "preview_warm_152__src.png",
+        "preview_warm_153__src.png",
+        "preview_warm_154__src.png",
+        "preview_warm_155__src.png",
+        "preview_warm_156__src.png",
+        "preview_warm_157__src.png",
+        "preview_warm_158__src.png",
+        "preview_warm_159__src.png",
+        "preview_warm_160__src.png",
+        "preview_warm_161__src.png",
+        "preview_warm_162__src.png",
+        "preview_warm_163__src.png",
+        "preview_warm_164__src.png",
+        "preview_warm_165__src.png",
+        "preview_warm_166__src.png",
+        "preview_warm_167__src.png",
+        "preview_warm_168__src.png",
+        "preview_warm_169__src.png",
+        "preview_warm_170__src.png",
+        "preview_warm_171__src.png",
+        "preview_warm_172__src.png",
+        "preview_warm_173__src.png",
+        "preview_warm_174__src.png",
+        "preview_warm_175__src.png",
+        "preview_warm_176__src.png",
+        "preview_warm_177__src.png",
+        "preview_warm_178__src.png",
+        "preview_warm_179__src.png",
+        "preview_warm_180__src.png",
+        "preview_warm_181__src.png",
+        "preview_warm_182__src.png",
+        "preview_warm_183__src.png",
+        "preview_warm_184__src.png",
+        "preview_warm_185__src.png",
+        "preview_warm_186__src.png",
+        "preview_warm_187__src.png",
+        "preview_warm_188__src.png",
+        "preview_warm_189__src.png",
+        "preview_warm_190__src.png",
+        "preview_warm_191__src.png",
+        "preview_warm_192__src.png",
+        "preview_warm_193__src.png",
+        "preview_warm_194__src.png",
+        "preview_warm_195__src.png",
+        "preview_warm_196__src.png",
+        "preview_warm_197__src.png",
+        "preview_warm_198__src.png",
+        "preview_warm_199__src.png",
+        "preview_warm_200__src.png",
+        "preview_warm_201__src.png",
+        "preview_warm_202__src.png",
+        "preview_warm_203__src.png",
+        "preview_warm_204__src.png",
+        "preview_warm_205__src.png",
+        "preview_warm_206__src.png",
+        "preview_warm_207__src.png",
+        "preview_warm_208__src.png",
+        "preview_warm_209__src.png",
+        "preview_warm_210__src.png",
+        "preview_warm_211__src.png",
+        "preview_warm_212__src.png",
+        "preview_warm_213__src.png",
+        "preview_warm_214__src.png",
+        "preview_warm_215__src.png",
+        "preview_warm_216__src.png",
+        "preview_warm_217__src.png",
+        "preview_warm_218__src.png",
+        "preview_warm_219__src.png",
+        "preview_warm_220__src.png",
+        "preview_warm_221__src.png",
+        "preview_warm_222__src.png",
+        "preview_warm_223__src.png",
+        "preview_warm_224__src.png",
+        "preview_warm_225__src.png",
+        "preview_warm_226__src.png",
+        "preview_warm_227__src.png",
+        "preview_warm_228__src.png",
+        "preview_warm_229__src.png",
+        "preview_warm_230__src.png",
+        "preview_warm_231__src.png"
+      ],
+      "fps": 15,
+      "repeat": 0,
+      "step": 1,
+      "animPrefix": "",
+      "handle": "cloudsWarm",
+      "previewOnly": true
+    },
+    {
+      "id": "el_clouds_1",
+      "kind": "CANVAS",
+      "name": "Clouds 1",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "handle": "cloud0"
+    },
+    {
+      "id": "el_clouds_2",
+      "kind": "CANVAS",
+      "name": "Clouds 2",
+      "x": 216,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "handle": "cloud1"
+    },
+    {
+      "id": "el_clouds_3",
+      "kind": "CANVAS",
+      "name": "Clouds 3",
+      "x": 40,
+      "y": 282,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "handle": "cloud2"
+    },
+    {
+      "id": "el_clouds_4",
+      "kind": "CANVAS",
+      "name": "Clouds 4",
+      "x": 216,
+      "y": 282,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 176,
+      "h": 206,
+      "handle": "cloud3"
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 40,
+      "y": 26,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 40,
+      "y": 282,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hour",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "window_0.png",
+        "window_1.png",
+        "window_2.png",
+        "window_3.png",
+        "window_4.png",
+        "window_5.png",
+        "window_6.png",
+        "window_7.png",
+        "window_8.png",
+        "window_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "hour"
+    },
+    {
+      "id": "el_minute",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 40,
+      "y": 282,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "window_0.png",
+        "window_1.png",
+        "window_2.png",
+        "window_3.png",
+        "window_4.png",
+        "window_5.png",
+        "window_6.png",
+        "window_7.png",
+        "window_8.png",
+        "window_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "minute"
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 108,
+      "y": 239,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 244,
+      "y": 239,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 108,
+      "y": 239,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ],
+      "handle": "week"
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 244,
+      "y": 239,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false,
+      "handle": "day"
+    }
+  ],
+  "images": [
+    {
+      "name": "window_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_4.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_5.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_6.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_7.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_8.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_9.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_4.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_5.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_6.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_7.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_8.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_9.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "card.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sky_0_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_0_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_0_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_0_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_1_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_1_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_1_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_1_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_2_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_2_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_3_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_3_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_4_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_4_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_5_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_5_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_6_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_6_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_7_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_7_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_8_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_8_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_9_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_9_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_10_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_10_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_11_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_11_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_12_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_12_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_12_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "sky_12_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "preview_cool_0__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_1__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_2__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_3__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_4__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_5__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_6__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_7__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_8__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_9__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_10__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_11__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_12__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_13__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_14__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_15__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_16__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_17__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_18__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_19__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_20__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_21__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_22__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_23__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_24__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_25__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_26__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_27__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_28__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_29__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_30__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_31__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_32__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_33__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_34__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_35__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_36__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_37__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_38__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_39__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_40__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_41__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_42__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_43__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_44__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_45__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_46__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_47__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_48__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_49__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_50__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_51__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_52__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_53__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_54__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_55__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_56__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_57__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_58__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_59__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_60__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_61__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_62__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_63__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_64__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_65__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_66__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_67__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_68__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_69__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_70__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_71__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_72__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_73__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_74__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_75__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_76__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_77__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_78__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_79__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_80__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_81__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_82__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_83__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_84__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_85__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_86__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_87__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_88__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_89__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_90__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_91__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_92__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_93__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_94__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_95__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_96__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_97__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_98__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_99__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_100__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_101__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_102__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_103__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_104__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_105__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_106__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_107__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_108__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_109__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_110__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_111__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_112__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_113__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_114__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_115__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_116__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_117__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_118__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_119__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_120__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_121__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_122__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_123__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_124__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_125__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_126__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_127__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_128__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_129__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_130__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_131__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_132__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_133__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_134__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_135__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_136__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_137__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_138__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_139__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_140__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_141__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_142__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_143__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_144__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_145__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_146__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_147__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_148__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_149__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_150__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_151__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_152__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_153__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_154__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_155__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_156__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_157__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_158__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_159__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_160__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_161__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_162__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_163__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_164__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_165__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_166__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_167__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_168__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_169__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_170__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_171__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_172__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_173__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_174__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_175__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_176__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_177__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_178__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_179__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_180__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_181__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_182__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_183__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_184__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_185__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_186__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_187__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_188__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_189__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_190__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_191__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_192__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_193__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_194__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_195__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_196__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_197__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_198__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_199__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_200__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_201__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_202__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_203__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_204__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_205__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_206__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_207__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_208__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_209__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_210__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_211__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_212__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_213__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_214__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_215__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_216__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_217__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_218__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_219__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_220__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_221__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_222__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_223__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_224__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_225__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_226__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_227__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_228__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_229__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_230__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_cool_231__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_0__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_1__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_2__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_3__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_4__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_5__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_6__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_7__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_8__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_9__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_10__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_11__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_12__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_13__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_14__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_15__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_16__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_17__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_18__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_19__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_20__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_21__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_22__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_23__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_24__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_25__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_26__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_27__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_28__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_29__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_30__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_31__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_32__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_33__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_34__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_35__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_36__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_37__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_38__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_39__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_40__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_41__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_42__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_43__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_44__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_45__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_46__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_47__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_48__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_49__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_50__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_51__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_52__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_53__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_54__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_55__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_56__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_57__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_58__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_59__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_60__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_61__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_62__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_63__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_64__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_65__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_66__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_67__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_68__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_69__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_70__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_71__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_72__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_73__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_74__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_75__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_76__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_77__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_78__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_79__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_80__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_81__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_82__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_83__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_84__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_85__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_86__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_87__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_88__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_89__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_90__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_91__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_92__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_93__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_94__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_95__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_96__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_97__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_98__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_99__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_100__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_101__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_102__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_103__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_104__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_105__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_106__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_107__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_108__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_109__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_110__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_111__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_112__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_113__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_114__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_115__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_116__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_117__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_118__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_119__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_120__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_121__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_122__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_123__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_124__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_125__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_126__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_127__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_128__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_129__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_130__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_131__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_132__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_133__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_134__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_135__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_136__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_137__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_138__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_139__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_140__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_141__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_142__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_143__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_144__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_145__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_146__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_147__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_148__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_149__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_150__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_151__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_152__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_153__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_154__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_155__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_156__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_157__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_158__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_159__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_160__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_161__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_162__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_163__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_164__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_165__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_166__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_167__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_168__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_169__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_170__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_171__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_172__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_173__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_174__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_175__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_176__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_177__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_178__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_179__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_180__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_181__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_182__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_183__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_184__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_185__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_186__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_187__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_188__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_189__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_190__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_191__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_192__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_193__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_194__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_195__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_196__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_197__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_198__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_199__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_200__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_201__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_202__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_203__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_204__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_205__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_206__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_207__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_208__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_209__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_210__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_211__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_212__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_213__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_214__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_215__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_216__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_217__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_218__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_219__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_220__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_221__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_222__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_223__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_224__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_225__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_226__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_227__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_228__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_229__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_230__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_warm_231__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "week_0.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_1.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_2.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_3.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_4.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_5.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_6.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "day_0.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_1.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_2.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_3.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_4.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_5.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_6.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_7.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_8.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_9.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 31,
+      "height": 36
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { closeSync as swClose, openAssetsSync as swOpenFile, readSync as swRead } from '@zos/fs'\nimport { Time as SwTime } from '@zos/sensor'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction swFile(path) {\n  return { read(buffer, at, length) {\n    const fd = swOpenFile({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = swRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { swClose({ fd }) }\n    return buffer\n  } }\n}\n\n/**\n * Clouds: one movie of ready rectangles in grey steps, a part of it for each of the four canvases. The greys get their colours from a table, so one movie serves every hour.\n * file: { read(buffer, at, length) }, set: its settings, start: where the colours begin.\n */\nconst CL_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, CL_HOLE = { x: 0, y: 0, w: 0, h: 0 }\nfunction createClouds(file, set, start, canvases) {\n  const total = set.n.reduce((a, b) => a + b, 0) + 1, greys = new Uint32Array(file.read(new ArrayBuffer(1024), start, 1024)), offs = new Uint32Array(file.read(new ArrayBuffer((total + 1) * 4), start + 1024, (total + 1) * 4)), data = start + 1024 + (total + 1) * 4\n  const colours = new Uint32Array(256), whole = set.n[0], length = set.n[1]\n  const parts = canvases.map((c, i) => { const first = set.digits['' + i].first, from = offs[first], size = offs[first + whole + length] - from; return { c, first, from, bytes: new Uint8Array(file.read(new ArrayBuffer(size), data + from, size)) } })\n  function paint(p, n) { // five bytes each: x1 y1 x2 y2 colour; as few steps as possible, they are what costs time on the watch\n    const D = p.bytes, c = p.c, r = CL_RECT, h = CL_HOLE, col = colours\n    let q = offs[p.first + n] - p.from\n    const end = q + 2 + (D[q] + D[q + 1] * 256) * 5\n    for (q += 2; q < end; q += 5) {\n      const k = D[q + 4]\n      if (k === 255) { h.x = D[q]; h.y = D[q + 1]; h.w = D[q + 2] - h.x + 1; h.h = D[q + 3] - h.y + 1; c.clear(h) } else { r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = col[k]; c.drawRect(r) }\n    }\n  }\n  return {\n    length, frame: 0,\n    /** The colours of the 16 greys. What is painted keeps its old ones until whole(). */\n    dye(table) { for (let k = 0; k < 256; k++) colours[k] = table[Math.round((greys[k] & 255) / 17)] },\n    /** All places in one go, as they are when the round begins. */\n    whole() { for (const p of parts) { CL_HOLE.x = 0; CL_HOLE.y = 0; CL_HOLE.w = set.cell[0]; CL_HOLE.h = set.cell[1]; p.c.clear(CL_HOLE); for (let n = 0; n < whole; n++) paint(p, n) } this.frame = 0 },\n    step() { for (let i = 0; i < 4; i++) paint(parts[i], whole + this.frame); if (++this.frame >= length) this.frame = 0 },\n  }\n}\n",
+  "userCode": "// Sky Windows. From below: the card, the date, W.sky0 .. 3 (still sky), W.cloud0 .. 3 (canvases), W.hour and W.minute (card with the digits cut out).\n// If anything fails here the still sky shows through the digits: the time is drawn by the watch itself and can always be read.\nconst swTime = new SwTime(), swData = {\"date\":{\"left\":[131.0,109.0,134.0,115.0,92.0,106.0,115.0],\"right\":[61.0,55.0,59.0,59.0,61.5,59.5,60.0,60.0,60.5,60.0],\"back\":136,\"week\":{\"y\":239,\"week_en\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"],\"week_tc\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"],\"week_sc\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"]},\"day\":{\"day_startY\":239,\"day_zero\":1,\"day_space\":0,\"day_en_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_sc_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_tc_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_follow\":0,\"day_is_character\":false}},\"keys\":[[0,[142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,148,171,226,157,180,230,166,187,233,173,193,236,180,199,239,187,206,242,195,212,245,205,220,248,216,228,252,226,236,255]],[300,[142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,148,171,226,157,180,230,166,187,233,173,193,236,180,199,239,187,206,242,195,212,245,205,220,248,216,228,252,226,236,255]],[370,[206,158,186,206,158,186,206,158,186,206,158,186,206,158,186,206,158,186,211,161,185,220,167,184,226,173,184,230,178,184,235,183,184,239,188,184,243,194,185,246,201,190,249,207,195,252,214,200]],[432,[248,188,172,248,188,172,248,188,172,248,188,172,248,188,172,248,188,172,249,191,172,251,197,172,252,202,173,253,206,176,254,211,179,254,215,182,255,220,187,255,227,197,255,235,206,255,242,216]],[540,[214,206,222,214,206,222,214,206,222,214,206,222,214,206,222,214,206,222,219,210,221,228,217,220,234,222,221,239,227,223,244,232,225,249,237,227,252,241,230,253,246,239,254,250,247,255,255,255]],[750,[172,204,246,172,204,246,172,204,246,172,204,246,172,204,246,172,204,246,179,208,247,190,215,249,200,220,251,207,225,252,214,230,253,221,235,254,229,240,255,237,245,255,246,250,255,255,255,255]],[990,[190,190,208,190,190,208,190,190,208,190,190,208,190,190,208,190,190,208,196,195,208,207,202,208,216,209,209,224,216,211,232,223,213,240,229,215,247,236,218,250,241,225,252,247,231,255,252,238]],[1100,[246,176,142,246,176,142,246,176,142,246,176,142,246,176,142,246,176,142,248,180,141,251,187,140,252,192,141,253,197,142,254,202,144,254,207,145,255,213,149,255,221,161,255,230,172,255,238,184]],[1175,[244,124,108,244,124,108,244,124,108,244,124,108,244,124,108,244,124,108,246,129,107,249,138,106,251,146,106,252,153,107,253,161,108,254,169,109,255,178,114,255,192,126,255,206,138,255,220,150]],[1245,[162,124,192,162,124,192,162,124,192,162,124,192,162,124,192,162,124,192,167,129,195,176,138,200,183,146,205,190,154,211,197,162,216,203,170,222,211,180,228,220,193,234,229,205,240,238,218,246]],[1310,[142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,148,171,226,157,180,230,166,187,233,173,193,236,180,199,239,187,206,242,195,212,245,205,220,248,216,228,252,226,236,255]],[1440,[142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,142,166,224,148,171,226,157,180,230,166,187,233,173,193,236,180,199,239,187,206,242,195,212,245,205,220,248,216,228,252,226,236,255]]],\"change\":[227,355,402,457,527,675,885,1027,1095,1150,1197,1242,1295],\"sky\":[[\"images/sky_0_0.png\",\"images/sky_0_1.png\",\"images/sky_0_2.png\",\"images/sky_0_3.png\"],[\"images/sky_1_0.png\",\"images/sky_1_1.png\",\"images/sky_1_2.png\",\"images/sky_1_3.png\"],[\"images/sky_2_0.png\",\"images/sky_2_0.png\",\"images/sky_2_2.png\",\"images/sky_2_2.png\"],[\"images/sky_3_0.png\",\"images/sky_3_0.png\",\"images/sky_3_2.png\",\"images/sky_3_2.png\"],[\"images/sky_4_0.png\",\"images/sky_4_0.png\",\"images/sky_4_2.png\",\"images/sky_4_2.png\"],[\"images/sky_5_0.png\",\"images/sky_5_0.png\",\"images/sky_5_2.png\",\"images/sky_5_2.png\"],[\"images/sky_6_0.png\",\"images/sky_6_0.png\",\"images/sky_6_2.png\",\"images/sky_6_2.png\"],[\"images/sky_7_0.png\",\"images/sky_7_0.png\",\"images/sky_7_2.png\",\"images/sky_7_2.png\"],[\"images/sky_8_0.png\",\"images/sky_8_0.png\",\"images/sky_8_2.png\",\"images/sky_8_2.png\"],[\"images/sky_9_0.png\",\"images/sky_9_0.png\",\"images/sky_9_2.png\",\"images/sky_9_2.png\"],[\"images/sky_10_0.png\",\"images/sky_10_0.png\",\"images/sky_10_2.png\",\"images/sky_10_2.png\"],[\"images/sky_11_0.png\",\"images/sky_11_0.png\",\"images/sky_11_2.png\",\"images/sky_11_2.png\"],[\"images/sky_12_0.png\",\"images/sky_12_1.png\",\"images/sky_12_2.png\",\"images/sky_12_3.png\"]],\"stars\":[[8,0,22,62,16,5],[17,0,159,13,-13,5],[26,1,165,19,-14,7],[41,1,45,11,14,5],[62,0,157,23,-14,8],[75,1,47,69,14,7],[85,1,36,71,13,7],[134,0,163,74,-13,6],[141,1,145,82,-14,8],[155,1,45,13,14,8],[172,1,156,8,-13,6],[196,0,20,29,16,7],[205,1,29,50,13,5],[215,1,46,56,15,6]],\"chance\":0.24,\"glow\":[16777215,13430527,10075135,7838207],\"warm\":[[345,490],[1055,1220]],\"digits\":{\"hour\":{\"hour_startX\":40,\"hour_startY\":26,\"hour_zero\":1,\"hour_space\":0,\"hour_array\":[\"images/window_0.png\",\"images/window_1.png\",\"images/window_2.png\",\"images/window_3.png\",\"images/window_4.png\",\"images/window_5.png\",\"images/window_6.png\",\"images/window_7.png\",\"images/window_8.png\",\"images/window_9.png\"],\"hour_follow\":0},\"minute\":{\"minute_startX\":40,\"minute_startY\":282,\"minute_zero\":1,\"minute_space\":0,\"minute_array\":[\"images/window_0.png\",\"images/window_1.png\",\"images/window_2.png\",\"images/window_3.png\",\"images/window_4.png\",\"images/window_5.png\",\"images/window_6.png\",\"images/window_7.png\",\"images/window_8.png\",\"images/window_9.png\"],\"minute_follow\":0}}}, swCell = { x: 0, y: 0, w: 176, h: 206 }, swTable = new Array(16).fill(0)\nlet swFilm = null, swTimer = null, swOn = false, swDue = 0, swLate = 0, swPace = 0, swGrace = 0, swSky = -1, swDyed = 0, swFresh = false, swNight = false, swDay = 0, swWish = null, swTail = []\nconst swSay = (e) => console.log('sky: ' + ((e && e.message) || e))\nconst swDelete = (w) => { if (w) try { ui.deleteWidget(w) } catch (e) { swSay(e) } }\nconst swDrop = () => { swFilm = null; swWish = null; swTail = []; for (let i = 0; i < 4; i++) { const w = W['cloud' + i]; W['cloud' + i] = null; swDelete(w) } }\nconst swStop = () => { swOn = false; if (swTimer) clearTimeout(swTimer); swTimer = null }\n// Out of view (screen off, an app open) the face holds nothing: the canvases and the movie go, an app that paints needs that memory.\nconst swRelease = () => { swStop(); swDrop() }\n\n// The nearest of the 4096 colours of a canvas. A little too bright or too dark is no harm, a wrong tint is: white clouds must not turn green.\nconst swStep = (r, g, b) => {\n  let least = 1e9, out = 0\n  for (let k = 0; k < 8; k++) {\n    const R = Math.min(15, Math.floor(r / 17) + (k & 1)) * 17, G = Math.min(15, Math.floor(g / 17) + (k >> 1 & 1)) * 17, B = Math.min(15, Math.floor(b / 17) + (k >> 2)) * 17, x = R - r, y = G - g, z = B - b\n    const e = (x + y + z) * (x + y + z) / 9 + (x - y) * (x - y) * 2 + (y - z) * (y - z) + Math.max(0, y - (x + z) / 2) ** 2 * 3\n    if (e < least) { least = e; out = R * 65536 + G * 256 + B }\n  }\n  return out\n}\n// The still sky and the colours of the clouds for this minute. Gives true when something is different.\nconst swDress = () => {\n  const m = swTime.getHours() * 60 + swTime.getMinutes(), K = swData.keys\n  let k = 0, s = 0, other = false\n  while (k < K.length - 2 && K[k + 1][0] <= m) k++\n  const a = K[k], b = K[k + 1], u = (m - a[0]) / (b[0] - a[0]), mix = (i) => a[1][i] * (1 - u) + b[1][i] * u\n  for (let i = 0; i < 16; i++) { const c = swStep(mix(i * 3), mix(i * 3 + 1), mix(i * 3 + 2)); if (swTable[i] !== c) { swTable[i] = c; other = true } }\n  while (s < swData.change.length && m >= swData.change[s]) s++\n  s %= swData.sky.length\n  if (s !== swSky) { swSky = s; other = true; for (let i = 0; i < 4; i++) W['sky' + i].setProperty(ui.prop.MORE, { x: i % 2 ? 216 : 40, y: i > 1 ? 282 : 26, src: swData.sky[s][i] }) }\n  swNight = s === 0\n  swDyed = Date.now()\n  return other\n}\n\n// A shooting star: about once a minute at night, on a path where the movie has open sky for that long. Its tail is wiped again, the still sky is under it.\nconst swStar = () => {\n  const p = swWish, c = W['cloud' + p[1]], n = swFilm.frame - p[0]\n  if (n < 0) return\n  for (const t of swTail) c.clear(t)\n  swTail = []\n  for (let k = 3; k >= 0; k--) {\n    const at = n - k\n    if (at < 0 || at > 8) continue\n    const size = k ? 2 : 3, x = p[2] + at * p[4], y = p[3] + at * p[5]\n    for (let q = k ? 1 : 0; q >= 0; q--) { // two dots for each step of the tail\n      const X = x - (q * p[4] >> 1), Y = y - (q * p[5] >> 1)\n      c.drawRect({ x1: X, y1: Y, x2: X + size - 1, y2: Y + size - 1, color: swData.glow[k] }); swTail.push({ x: X, y: Y, w: size, h: size })\n    }\n  }\n  if (!swTail.length) swWish = null\n}\n\nconst swPlay = () => {\n  if (swFilm.frame === 0) { // between two rounds: new colours, and then the whole picture at once, never a patchwork\n    if (swFresh || (Date.now() - swDyed > 240000 && swDress())) { swFilm.dye(swTable); swFilm.whole(); swFresh = false; swGrace = 2; return }\n    swWish = swNight && Math.random() < swData.chance ? swData.stars[Math.floor(Math.random() * swData.stars.length)] : null\n  }\n  swFilm.step()\n  if (swWish) swStar()\n}\nconst swTick = () => {\n  swTimer = null\n  if (!swOn || !swFilm) return\n  const now = Date.now()\n  try { swPlay() } catch (e) { swSay(e); swRelease(); return }\n  const late = now - swDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  if (swGrace) swGrace--; else swLate += ((late ? 1 : 0) - swLate) * 0.05\n  if (swLate > 0.3 && swPace < 125) { swPace = Math.max(swPace, 62) + 4; swLate = 0 }\n  const wait = Math.max(62, swPace)\n  swDue = late ? now + wait : swDue + wait\n  swTimer = setTimeout(swTick, Math.max(1, swDue - Date.now()))\n}\n// SAT is shorter than MON: on a new day the date is put in the middle again.\nconst swDate = () => {\n  if (W.cloudsCool) return // the preview shows a date of its own\n  const n = swTime.getDate(), k = swTime.getDay() % 7, v = swData.date // 1 Monday .. 7 Sunday\n  if (!(n > 0 && k >= 0) || swDay === n * 8 + k) return\n  const x = Math.round(216 - (v.right[n % 10] - v.left[(k + 6) % 7]) / 2)\n  swDay = n * 8 + k\n  let old = W.week\n  W.week = ui.createWidget(ui.widget.IMG_WEEK, { ...v.week, x: x - v.back, show_level: ui.show_level.ONLY_NORMAL }); swDelete(old)\n  old = W.day\n  W.day = ui.createWidget(ui.widget.IMG_DATE, { ...v.day, day_startX: x, day_align: ui.align.LEFT, show_level: ui.show_level.ONLY_NORMAL }); swDelete(old)\n}\nconst swOpen = () => {\n  try { swDate() } catch (e) { swSay(e) }\n  try { swDress() } catch (e) { swSay(e) }\n  if (W.cloudsCool) { const t = swTime.getHours() * 60 + swTime.getMinutes(), w = swData.warm.some((p) => t >= p[0] && t < p[1]); W.cloudsCool.setProperty(ui.prop.VISIBLE, !w); W.cloudsWarm.setProperty(ui.prop.VISIBLE, w); return } // only in the preview of Dialcraft: it cannot read the movie, these layers show it instead\n  if (swFilm) return\n  let fresh = false\n  try {\n    const c = []\n    for (let i = 0; i < 4; i++) {\n      const k = 'cloud' + i\n      if (!W[k]) { W[k] = ui.createWidget(ui.widget.CANVAS, { x: i % 2 ? 216 : 40, y: i > 1 ? 282 : 26, w: 176, h: 206, show_level: ui.show_level.ONLY_NORMAL }); fresh = true }\n      W[k].clear(swCell); c.push(W[k])\n    }\n    const file = swFile('loops/clouds.bin'), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    swFilm = createClouds(file, set, 8 + len, c)\n    swFresh = true\n  } catch (e) { swSay(e); swDrop() }\n  if (fresh) for (const k of ['hour', 'minute']) { // new canvases lie on top of everything: the card is laid over them again, and only then the old one goes\n    const old = W[k]\n    W[k] = ui.createWidget(ui.widget.IMG_TIME, { ...swData.digits[k], [k + '_align']: ui.align.LEFT, show_level: ui.show_level.ONLY_NORMAL })\n    swDelete(old)\n  }\n}\nconst swStart = () => { if (swOn || !swFilm) return; swOn = true; swDue = Date.now(); swTimer = setTimeout(swTick, 1) }\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: () => { swOpen(); swStart() }, pause_call: swRelease })\nswOpen()\nswStart()\n"
+}

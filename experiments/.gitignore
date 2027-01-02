@@ -1,0 +1,9 @@
+# made again by the scripts in tools/
+build/
+__pycache__/
+# downloaded or supplied clips: not to be passed on
+footage/
+# tries that no face uses
+burning-timber/art/timber-[abde].png
+burning-timber/assets/ready*.loop
+burning-timber/assets/timber-fire82.loop

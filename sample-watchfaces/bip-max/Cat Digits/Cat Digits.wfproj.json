@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "name": "Cat Digits",
+  "device": "bip-max",
+  "appId": 2314519,
+  "vender": "dialcraft",
+  "description": "Plush digits with three cats: one walks by or one sleeps in front of them, and one peeks out of the holes.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gDigits": "Digits",
+    "gCats": "Cats",
+    "gAod": "Digits AOD"
+  },
+  "elements": [
+    {
+      "id": "elmydq95ku2kr",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_movies_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Movies (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gCats",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "cats.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_room",
+      "kind": "IMG",
+      "name": "Room",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "room",
+      "src": "back.png"
+    },
+    {
+      "id": "el_hour",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 36,
+      "y": 28,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "digit_0.png",
+        "digit_1.png",
+        "digit_2.png",
+        "digit_3.png",
+        "digit_4.png",
+        "digit_5.png",
+        "digit_6.png",
+        "digit_7.png",
+        "digit_8.png",
+        "digit_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 36,
+      "y": 28,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 36,
+      "y": 248,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "digit_0.png",
+        "digit_1.png",
+        "digit_2.png",
+        "digit_3.png",
+        "digit_4.png",
+        "digit_5.png",
+        "digit_6.png",
+        "digit_7.png",
+        "digit_8.png",
+        "digit_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 36,
+      "y": 248,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_sleeping_cat",
+      "kind": "IMG",
+      "name": "Sleeping cat",
+      "x": 110,
+      "y": 427,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gCats",
+      "alpha": 255,
+      "w": 209,
+      "h": 80,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sleeper",
+      "src": "sleeper.png"
+    },
+    {
+      "id": "el_sleeping_cat_preview_only_",
+      "kind": "IMG",
+      "name": "Sleeping cat (preview only)",
+      "x": 114,
+      "y": 426,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gCats",
+      "alpha": 255,
+      "w": 202,
+      "h": 74,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "inPreview",
+      "src": "cat.png",
+      "previewOnly": true
+    }
+  ],
+  "images": [
+    {
+      "name": "digit_0.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_1.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_2.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_3.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_4.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_5.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_6.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_7.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_8.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "digit_9.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_0.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_1.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_2.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_3.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_4.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_5.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_6.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_7.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_8.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "aod_9.png",
+      "width": 176,
+      "height": 220
+    },
+    {
+      "name": "cat.png",
+      "width": 202,
+      "height": 74
+    },
+    {
+      "name": "rim_0.png",
+      "width": 86,
+      "height": 146
+    },
+    {
+      "name": "rim_6.png",
+      "width": 83,
+      "height": 103
+    },
+    {
+      "name": "rim_8.png",
+      "width": 88,
+      "height": 99
+    },
+    {
+      "name": "rim_9.png",
+      "width": 85,
+      "height": 103
+    },
+    {
+      "name": "back.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sleeper.png",
+      "width": 209,
+      "height": 80
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { Time as TfTime } from '@zos/sensor'\nimport { closeSync as tfClose, openAssetsSync as tfOpen, readSync as tfRead } from '@zos/fs'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction tfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = tfOpen({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = tfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { tfClose({ fd }) }\n    return buffer\n  } }\n}\n\n/**\n * Cats as rectangles: a file with several short movies (tools/face.py), each drawn on its own canvas, mirrored if wanted.\n * A picture: number of rectangles, then two 16-bit words each: (steps down * 432 + x), (width << 12 | height << 8 | colour); colour 255: hole, 254: only further down.\n */\nconst CT_W = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 160, 432], CT_H = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 144, 240]\nconst CT_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, CT_HOLE = { x: 0, y: 0, w: 0, h: 0 }\nfunction createCat(file, movie, start, canvas, mirror) {\n  const words = new Uint16Array(file.read(new ArrayBuffer(movie.size), start + movie.at, movie.size)), W = movie.box[2], H = movie.box[3], colours = movie.colours\n  let at = 0, frame = 0\n  return {\n    /** The next picture; false when the movie is over. */\n    step() {\n      if (frame >= movie.frames) return false\n      const r = CT_RECT, h = CT_HOLE\n      let y = 0\n      for (let n = words[at++]; n > 0; n--) {\n        const p = words[at++], q = words[at++], k = q & 255, x0 = p % 432\n        y = (y + (p - x0) / 432) % 240\n        if (k === 254) continue\n        const w = Math.min(CT_W[q >> 12], W - x0), t = Math.min(CT_H[(q >> 8) & 15], H - y), x = mirror ? W - x0 - w : x0\n        if (k === 255) { h.x = x; h.y = y; h.w = w; h.h = t; canvas.clear(h) } else { r.x1 = x; r.y1 = y; r.x2 = x + w - 1; r.y2 = y + t - 1; r.color = colours[k]; canvas.drawRect(r) }\n      }\n      frame++\n      return true\n    },\n  }\n}\n",
+  "userCode": "// Every waking shows one of two scenes, by chance: the tabby walks by (from the left or the right by chance), or the grey cat sleeps on the carpet and moves now and then. Between two shows 5 to 10 seconds of rest.\n// Once a minute, in such a rest, the tabby peeks out of a digit with a hole. Only one cat moves at a time. If anything fails here, the clock with the sleeping cat stays as it is.\nconst ctData = {\"movie\":\"cats.bin\",\"x\":[36,212],\"y\":[28,248],\"holes\":{\"0\":{\"cat\":[53,73],\"rim\":[45,36]},\"6\":{\"cat\":[56,118],\"rim\":[50,106]},\"8\":{\"cat\":[53,123],\"rim\":[44,111]},\"9\":{\"cat\":[49,44],\"rim\":[42,32]}},\"walk\":[0,295],\"cat\":[114,426]}, ctClock = new TfTime()\nlet ctW = [], ctSet = null, ctFile = null, ctStart = 0, ctPlay = null, ctShow = '', ctScene = 'sleep', ctSame = 0, ctPlace = -1, ctTime = '', ctTimer = null, ctOn = false, ctDue = 0, ctRest = 0, ctPeekAt = 0, ctCount = 0\nconst ctSay = (e) => console.log('cats: ' + ((e && e.message) || e))\nconst ctPad = (n) => (n < 10 ? '0' + n : '' + n)\nconst ctNow = () => ctPad(ctClock.getFormatHour ? ctClock.getFormatHour() : ctClock.getHours()) + ctPad(ctClock.getMinutes()) // 12 or 24 hours, as the watch is set\nconst ctHoles = (s) => [0, 1, 2, 3].filter((i) => ctData.holes[s[i]])\nconst ctImg = (o) => ui.createWidget(ui.widget.IMG, Object.assign({ show_level: ui.show_level.ONLY_NORMAL }, o))\nconst ctCanvas = (x, y, b) => { const c = ui.createWidget(ui.widget.CANVAS, { x, y, w: b[2], h: b[3], show_level: ui.show_level.ONLY_NORMAL }); c.clear({ x: 0, y: 0, w: b[2], h: b[3] }); return c }\n// A canvas cannot be moved on the watch: every show makes its own, at the right place, and takes it away at its end. Order: canvas, then what lies in front of it.\n// The scene of the next waking, chosen while nobody looks, so its first picture is right: by chance, but not the same three times in a row\nconst ctNext = () => { const n = ctSame >= 2 ? (ctScene === 'walk' ? 'sleep' : 'walk') : Math.random() < 0.5 ? 'walk' : 'sleep'; ctSame = n === ctScene ? ctSame + 1 : 1; ctScene = n; W.sleeper.setProperty(ui.prop.VISIBLE, n === 'sleep') }\nconst ctClear = () => { const o = ctW; ctW = []; for (const w of o.reverse()) try { ui.deleteWidget(w) } catch (e) { ctSay(e) } }\nconst ctBegin = (show) => {\n  ctClear()\n  const b = ctSet[show].box\n  let c = null, mirror = false\n  ctPlace = -1\n  if (show === 'peek') {\n    const s = ctNow(), free = ctHoles(s), i = free[Math.floor(Math.random() * free.length)], h = ctData.holes[s[i]], x = ctData.x[i % 2], y = ctData.y[i < 2 ? 0 : 1]\n    ctPlace = i; ctTime = s\n    ctW.push(c = ctCanvas(x + h.cat[0], y + h.cat[1], b)); ctW.push(ctImg({ x: x + h.rim[0], y: y + h.rim[1], src: 'images/rim_' + s[i] + '.png' }))\n    ctPeekAt = (Math.floor(Date.now() / 60000) + 1 + Math.random() * 0.85) * 60000 // a chance moment of the next minute\n  } else if (show === 'walk') { mirror = Math.random() < 0.5; ctW.push(c = ctCanvas(ctData.walk[0], ctData.walk[1], b)) } else ctW.push(c = ctCanvas(ctData.cat[0], ctData.cat[1], b))\n  if (show === 'peek' && ctScene === 'sleep') ctW.push(ctImg({ x: ctData.cat[0], y: ctData.cat[1], src: 'images/cat.png' })) // the sleeping cat in front\n  ctShow = show; ctPlay = createCat(ctFile, ctSet[show], ctStart, c, mirror)\n}\nconst ctEnd = (now) => {\n  ctRest = ctShow === 'peek' ? Math.max(ctRest, now + 2000) : now + 5000 + Math.random() * 5000\n  ctPlay = null; ctShow = ''; ctPlace = -1; ctClear()\n}\nconst ctStop = () => { ctOn = false; if (ctTimer) clearTimeout(ctTimer); ctTimer = null }\n// Out of view (screen off, an app open) the face holds nothing: canvases, pictures above them and the movie go.\nconst ctRelease = () => { const was = ctOn; ctStop(); ctPlay = null; ctShow = ''; ctFile = null; ctClear(); if (was) ctNext() }\nconst ctTick = () => {\n  ctTimer = null\n  if (!ctOn) return\n  const now = Date.now()\n  let wait = 83\n  try {\n    if (ctPlay) {\n      const gone = ctPlace >= 0 && ctCount++ % 4 === 0 && ctNow()[ctPlace] !== ctTime[ctPlace] // the digit it sits in has changed\n      if (gone || !ctPlay.step()) ctEnd(now)\n    }\n    if (!ctPlay) {\n      if (now >= ctPeekAt && ctHoles(ctNow()).length) { ctBegin('peek'); wait = 600 } else if (now >= ctRest) { ctBegin(ctScene); wait = 1 } else { wait = Math.min(ctRest - now, now >= ctPeekAt ? 1000 : ctPeekAt - now); ctDue = now } // lies still: nothing to do until then\n    }\n  } catch (e) { ctSay(e); ctRelease(); W.sleeper.setProperty(ui.prop.VISIBLE, true); return }\n  ctDue = now - ctDue > 20 ? now + wait : ctDue + wait // an even pace, nothing is rushed to catch up\n  ctTimer = setTimeout(ctTick, Math.max(1, ctDue - Date.now()))\n}\nconst ctOpen = () => {\n  if (W.inPreview || ctOn) return // the preview of Dialcraft cannot read the movies: the still picture stays\n  try {\n    ctClear()\n    const file = tfFile('loops/' + ctData.movie), len = headOf(file.read(new ArrayBuffer(8), 0, 8))\n    ctSet = textOf(file.read(new ArrayBuffer(len), 8, len)).movies; ctFile = file; ctStart = 8 + len\n    ctRest = 0\n    ctBegin(ctScene === 'sleep' && Date.now() >= ctPeekAt && ctHoles(ctNow()).length && Math.random() < 0.5 ? 'peek' : ctScene) // the sleeper's scene begins now and then with the peek\n  } catch (e) { ctSay(e); ctRelease(); W.sleeper.setProperty(ui.prop.VISIBLE, true); return }\n  ctOn = true; ctDue = Date.now(); ctTimer = setTimeout(ctTick, 1)\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: ctOpen, pause_call: ctRelease })\nif (!W.inPreview) ctNext()\nctOpen()\n"
+}

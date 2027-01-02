@@ -1,0 +1,2015 @@
+{
+  "version": 1,
+  "name": "Dark Forest",
+  "device": "bip-max",
+  "appId": 2437999,
+  "vender": "dialcraft",
+  "description": "The digits are windows into a forest at night. Every time you look, something else happens in there, and it is over within five seconds.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gForest": "Forest",
+    "gClock": "Clock",
+    "gDate": "Date",
+    "gAod": "Clock AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "el_forest",
+      "kind": "IMG",
+      "name": "Forest",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gForest",
+      "alpha": 255,
+      "w": 352,
+      "h": 462,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "scene",
+      "src": "scene_night.png"
+    },
+    {
+      "id": "el_movies_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Movies (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gForest",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "dark.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_events_behind_the_digits_preview_only_",
+      "kind": "IMG_ANIM",
+      "name": "Events behind the digits (preview only)",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gForest",
+      "alpha": 255,
+      "frames": [
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_4__src.png",
+        "preview_scene_4__src.png",
+        "preview_scene_6__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_9__src.png",
+        "preview_scene_10__src.png",
+        "preview_scene_11__src.png",
+        "preview_scene_12__src.png",
+        "preview_scene_12__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_19__src.png",
+        "preview_scene_20__src.png",
+        "preview_scene_21__src.png",
+        "preview_scene_22__src.png",
+        "preview_scene_23__src.png",
+        "preview_scene_24__src.png",
+        "preview_scene_25__src.png",
+        "preview_scene_26__src.png",
+        "preview_scene_27__src.png",
+        "preview_scene_28__src.png",
+        "preview_scene_29__src.png",
+        "preview_scene_30__src.png",
+        "preview_scene_31__src.png",
+        "preview_scene_32__src.png",
+        "preview_scene_33__src.png",
+        "preview_scene_34__src.png",
+        "preview_scene_35__src.png",
+        "preview_scene_36__src.png",
+        "preview_scene_37__src.png",
+        "preview_scene_38__src.png",
+        "preview_scene_39__src.png",
+        "preview_scene_40__src.png",
+        "preview_scene_41__src.png",
+        "preview_scene_42__src.png",
+        "preview_scene_43__src.png",
+        "preview_scene_44__src.png",
+        "preview_scene_45__src.png",
+        "preview_scene_46__src.png",
+        "preview_scene_47__src.png",
+        "preview_scene_48__src.png",
+        "preview_scene_49__src.png",
+        "preview_scene_50__src.png",
+        "preview_scene_51__src.png",
+        "preview_scene_52__src.png",
+        "preview_scene_53__src.png",
+        "preview_scene_54__src.png",
+        "preview_scene_55__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_57__src.png",
+        "preview_scene_58__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_65__src.png",
+        "preview_scene_65__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_86__src.png",
+        "preview_scene_87__src.png",
+        "preview_scene_88__src.png",
+        "preview_scene_89__src.png",
+        "preview_scene_90__src.png",
+        "preview_scene_91__src.png",
+        "preview_scene_92__src.png",
+        "preview_scene_93__src.png",
+        "preview_scene_94__src.png",
+        "preview_scene_95__src.png",
+        "preview_scene_96__src.png",
+        "preview_scene_97__src.png",
+        "preview_scene_98__src.png",
+        "preview_scene_99__src.png",
+        "preview_scene_100__src.png",
+        "preview_scene_101__src.png",
+        "preview_scene_102__src.png",
+        "preview_scene_103__src.png",
+        "preview_scene_104__src.png",
+        "preview_scene_105__src.png",
+        "preview_scene_106__src.png",
+        "preview_scene_107__src.png",
+        "preview_scene_108__src.png",
+        "preview_scene_109__src.png",
+        "preview_scene_110__src.png",
+        "preview_scene_111__src.png",
+        "preview_scene_112__src.png",
+        "preview_scene_113__src.png",
+        "preview_scene_114__src.png",
+        "preview_scene_115__src.png",
+        "preview_scene_116__src.png",
+        "preview_scene_117__src.png",
+        "preview_scene_118__src.png",
+        "preview_scene_119__src.png",
+        "preview_scene_120__src.png",
+        "preview_scene_121__src.png",
+        "preview_scene_122__src.png",
+        "preview_scene_9__src.png",
+        "preview_scene_10__src.png",
+        "preview_scene_11__src.png",
+        "preview_scene_12__src.png",
+        "preview_scene_12__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_4__src.png",
+        "preview_scene_4__src.png",
+        "preview_scene_6__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_57__src.png",
+        "preview_scene_58__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_59__src.png",
+        "preview_scene_65__src.png",
+        "preview_scene_65__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_14__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_16__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png",
+        "preview_scene_0__src.png"
+      ],
+      "fps": 15,
+      "repeat": 0,
+      "step": 1,
+      "animPrefix": "",
+      "handle": "filmScene",
+      "previewOnly": true
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 40,
+      "y": 282,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 40,
+      "y": 26,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 40,
+      "y": 282,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "window_0.png",
+        "window_1.png",
+        "window_2.png",
+        "window_3.png",
+        "window_4.png",
+        "window_5.png",
+        "window_6.png",
+        "window_7.png",
+        "window_8.png",
+        "window_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hour",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 40,
+      "y": 26,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "window_0.png",
+        "window_1.png",
+        "window_2.png",
+        "window_3.png",
+        "window_4.png",
+        "window_5.png",
+        "window_6.png",
+        "window_7.png",
+        "window_8.png",
+        "window_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_claw_preview_only_",
+      "kind": "IMG_ANIM",
+      "name": "Claw (preview only)",
+      "x": 254,
+      "y": 392,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "frames": [
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_160__src.png",
+        "preview_claw_161__src.png",
+        "preview_claw_162__src.png",
+        "preview_claw_163__src.png",
+        "preview_claw_164__src.png",
+        "preview_claw_165__src.png",
+        "preview_claw_166__src.png",
+        "preview_claw_167__src.png",
+        "preview_claw_168__src.png",
+        "preview_claw_169__src.png",
+        "preview_claw_170__src.png",
+        "preview_claw_171__src.png",
+        "preview_claw_172__src.png",
+        "preview_claw_173__src.png",
+        "preview_claw_174__src.png",
+        "preview_claw_175__src.png",
+        "preview_claw_176__src.png",
+        "preview_claw_177__src.png",
+        "preview_claw_178__src.png",
+        "preview_claw_179__src.png",
+        "preview_claw_180__src.png",
+        "preview_claw_181__src.png",
+        "preview_claw_182__src.png",
+        "preview_claw_183__src.png",
+        "preview_claw_184__src.png",
+        "preview_claw_185__src.png",
+        "preview_claw_186__src.png",
+        "preview_claw_187__src.png",
+        "preview_claw_188__src.png",
+        "preview_claw_189__src.png",
+        "preview_claw_190__src.png",
+        "preview_claw_191__src.png",
+        "preview_claw_192__src.png",
+        "preview_claw_193__src.png",
+        "preview_claw_194__src.png",
+        "preview_claw_195__src.png",
+        "preview_claw_196__src.png",
+        "preview_claw_197__src.png",
+        "preview_claw_198__src.png",
+        "preview_claw_199__src.png",
+        "preview_claw_200__src.png",
+        "preview_claw_201__src.png",
+        "preview_claw_202__src.png",
+        "preview_claw_203__src.png",
+        "preview_claw_204__src.png",
+        "preview_claw_205__src.png",
+        "preview_claw_206__src.png",
+        "preview_claw_207__src.png",
+        "preview_claw_208__src.png",
+        "preview_claw_209__src.png",
+        "preview_claw_210__src.png",
+        "preview_claw_211__src.png",
+        "preview_claw_212__src.png",
+        "preview_claw_213__src.png",
+        "preview_claw_214__src.png",
+        "preview_claw_215__src.png",
+        "preview_claw_216__src.png",
+        "preview_claw_217__src.png",
+        "preview_claw_218__src.png",
+        "preview_claw_219__src.png",
+        "preview_claw_220__src.png",
+        "preview_claw_221__src.png",
+        "preview_claw_222__src.png",
+        "preview_claw_223__src.png",
+        "preview_claw_224__src.png",
+        "preview_claw_225__src.png",
+        "preview_claw_226__src.png",
+        "preview_claw_227__src.png",
+        "preview_claw_228__src.png",
+        "preview_claw_160__src.png",
+        "preview_claw_230__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png",
+        "preview_claw_0__src.png"
+      ],
+      "fps": 15,
+      "repeat": 0,
+      "step": 1,
+      "animPrefix": "",
+      "handle": "filmClaw",
+      "previewOnly": true
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 108,
+      "y": 239,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 244,
+      "y": 239,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 108,
+      "y": 239,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ],
+      "handle": "week"
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 244,
+      "y": 239,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false,
+      "handle": "day"
+    }
+  ],
+  "images": [
+    {
+      "name": "window_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_4.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_5.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_6.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_7.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_8.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "window_9.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_4.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_5.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_6.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_7.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_8.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "glass_9.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_4.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_5.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_6.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_7.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_8.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "aod_9.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "scene_night.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_lit.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_weak.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_glow1.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_glow2.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_glow3.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_far1.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "scene_far2.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "trees_0.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "trees_1.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "trees_2.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "trees_3.png",
+      "width": 176,
+      "height": 206
+    },
+    {
+      "name": "preview_scene_0__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_claw_0__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_scene_4__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_6__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_9__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_10__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_11__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_12__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_14__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_16__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_19__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_20__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_21__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_22__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_23__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_24__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_25__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_26__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_27__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_28__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_29__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_30__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_31__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_32__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_33__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_34__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_35__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_36__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_37__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_38__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_39__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_40__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_41__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_42__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_43__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_44__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_45__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_46__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_47__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_48__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_49__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_50__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_51__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_52__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_53__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_54__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_55__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_57__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_58__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_59__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_65__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_86__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_87__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_88__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_89__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_90__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_91__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_92__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_93__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_94__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_95__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_96__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_97__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_98__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_99__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_100__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_101__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_102__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_103__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_104__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_105__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_106__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_107__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_108__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_109__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_110__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_111__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_112__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_113__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_114__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_115__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_116__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_117__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_118__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_119__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_120__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_121__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_scene_122__src.png",
+      "width": 352,
+      "height": 462
+    },
+    {
+      "name": "preview_claw_160__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_161__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_162__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_163__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_164__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_165__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_166__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_167__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_168__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_169__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_170__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_171__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_172__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_173__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_174__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_175__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_176__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_177__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_178__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_179__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_180__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_181__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_182__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_183__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_184__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_185__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_186__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_187__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_188__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_189__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_190__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_191__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_192__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_193__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_194__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_195__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_196__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_197__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_198__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_199__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_200__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_201__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_202__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_203__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_204__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_205__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_206__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_207__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_208__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_209__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_210__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_211__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_212__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_213__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_214__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_215__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_216__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_217__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_218__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_219__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_220__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_221__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_222__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_223__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_224__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_225__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_226__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_227__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_228__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "preview_claw_230__src.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "name": "week_0.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_1.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_2.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_3.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_4.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_5.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "week_6.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "day_0.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_1.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_2.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_3.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_4.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_5.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_6.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_7.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_8.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "day_9.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 124,
+      "height": 36
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 31,
+      "height": 36
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 31,
+      "height": 36
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { closeSync as dfClose, openAssetsSync as dfOpenFile, readSync as dfRead } from '@zos/fs'\nimport { Time as DfTime } from '@zos/sensor'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction dfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = dfOpenFile({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = dfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { dfClose({ fd }) }\n    return buffer\n  } }\n}\n",
+  "userCode": "// Dark Forest. From below: W.scene (the forest as a still picture: night, or for a moment lit), W.hour and W.minute (black card with the digits cut out, drawn by the watch itself), the date.\n// Above them, made here and only while the face is seen: four canvases, and the trees in front and the card once more, so that what the canvases show stays behind trees and inside the digits.\n// If anything fails these go, and the still forest with the time remains.\nconst dfTime = new DfTime(), dfData = {\"date\":{\"left\":[131.0,109.0,134.0,115.0,92.0,106.0,115.0],\"right\":[61.0,55.0,59.0,59.0,61.5,59.5,60.0,60.0,60.5,60.0],\"back\":136,\"week\":{\"y\":239,\"week_en\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"],\"week_tc\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"],\"week_sc\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"]},\"day\":{\"day_startY\":239,\"day_zero\":1,\"day_space\":0,\"day_en_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_sc_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_tc_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_follow\":0,\"day_is_character\":false}},\"head\":-53,\"spots\":{\"00\":{\"eyes\":[[\"y15\",-50,-28],[\"y15\",46,-28],[\"y11\",55,5],[\"y11\",-53,11],[\"y8\",46,38],[\"y8\",-44,44],[\"r14\",28,65],[\"r14\",-35,62],[\"r9\",10,77],[\"r9\",-47,-7]],\"peek\":[[\"pd\",22,-76],[\"pu\",-11,89]],\"claws\":[[\"l\",66,56],[\"q\",18,38],[\"r\",-72,48]],\"fig\":{\"beast\":[51,44,51,15],\"tall\":[63,28,51,-5],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",-20]},\"01\":{\"eyes\":[[\"y15\",25,8],[\"y15\",16,41],[\"y11\",16,-28],[\"y11\",25,74],[\"y8\",10,62],[\"y8\",31,29],[\"r14\",28,53],[\"r14\",28,-13],[\"r9\",4,89],[\"r9\",10,32]],\"peek\":[[\"pd\",-26,-76],[\"pu\",16,83]],\"claws\":[[\"l\",52,68],[\"r\",-12,32]],\"fig\":{\"beast\":[30,50,27,12],\"tall\":[39,28,33,16],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",40]},\"02\":{\"eyes\":[[\"y15\",40,-28],[\"y15\",28,2],[\"y11\",-35,62],[\"y11\",13,74],[\"y8\",55,74],[\"y8\",7,35],[\"r14\",-47,77],[\"r14\",34,77],[\"r9\",43,-7],[\"r9\",-17,89]],\"peek\":[[\"pd\",43,68],[\"pu\",-35,83]],\"claws\":[[\"d\",50,50],[\"r\",-72,74],[\"q\",-60,52]],\"fig\":{\"beast\":[27,44,36,12],\"tall\":[27,28,24,25],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",20]},\"10\":{\"eyes\":[[\"y15\",-47,23],[\"y15\",-38,56],[\"y11\",37,56],[\"y11\",-11,74],[\"y8\",-47,-25],[\"y8\",19,71],[\"r14\",-44,41],[\"r14\",-26,68],[\"r9\",40,8],[\"r9\",-50,-1]],\"peek\":[[\"pd\",1,-76],[\"pu\",4,83]],\"claws\":[[\"u\",-26,94],[\"d\",6,46],[\"q\",8,44]],\"fig\":{\"beast\":[-42,48,-45,20],\"tall\":[-36,32,-39,3],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",-4]},\"11\":{\"eyes\":[[\"y15\",13,-28],[\"y15\",25,2],[\"y11\",13,32],[\"y11\",25,62],[\"y8\",4,83],[\"y8\",10,-7],[\"r14\",10,53],[\"r14\",28,-19],[\"r9\",28,23],[\"r9\",13,11]],\"peek\":[[\"pd\",-26,-76],[\"pu\",34,83]],\"claws\":[[\"r\",-14,64],[\"l\",52,44],[\"u\",-28,-42]],\"fig\":{\"beast\":[21,48,18,17],\"tall\":[21,32,12,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",20]},\"12\":{\"eyes\":[[\"y15\",28,2],[\"y15\",4,26],[\"y11\",-17,47],[\"y11\",-41,68],[\"y8\",1,71],[\"y8\",40,74],[\"r14\",-23,77],[\"r14\",16,14],[\"r9\",37,-28],[\"r9\",19,77]],\"peek\":[[\"pd\",61,68],[\"pu\",-53,83]],\"claws\":[[\"r\",-72,82],[\"q\",-64,56],[\"u\",-10,-42]],\"fig\":{\"beast\":[6,66,24,47],\"tall\":[21,32,21,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",20]},\"13\":{\"eyes\":[[\"y15\",13,-28],[\"y15\",-5,-4],[\"y11\",28,5],[\"y11\",37,59],[\"y8\",-47,65],[\"y8\",-14,74],[\"r14\",16,71],[\"r14\",4,-16],[\"r9\",40,26],[\"r9\",16,-7]],\"peek\":[[\"pd\",-26,56],[\"pu\",1,83]],\"claws\":[[\"u\",-40,94],[\"d\",-28,46],[\"q\",6,46]],\"fig\":{\"beast\":[33,66,21,17],\"tall\":[30,32,24,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",28]},\"14\":{\"eyes\":[[\"y15\",-47,26],[\"y15\",28,32],[\"y11\",31,71],[\"y11\",-17,38],[\"y8\",-32,-7],[\"y8\",-17,-28],[\"r14\",10,41],[\"r14\",31,50],[\"r9\",37,2],[\"r9\",-41,8]],\"peek\":[[\"pd\",13,-76],[\"pu\",-38,44]],\"claws\":[[\"u\",-22,62],[\"r\",6,78],[\"q\",-42,-32]],\"fig\":{\"beast\":[-36,48,-18,20],\"tall\":[-33,32,-21,6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",4]},\"15\":{\"eyes\":[[\"y15\",-35,-28],[\"y15\",-17,-4],[\"y11\",22,-1],[\"y11\",37,59],[\"y8\",-47,65],[\"y8\",-14,74],[\"r14\",16,71],[\"r14\",-41,-7],[\"r9\",40,26],[\"r9\",4,-4]],\"peek\":[[\"pd\",-26,56],[\"pu\",1,83]],\"claws\":[[\"u\",-40,94],[\"d\",-28,46],[\"q\",6,46]],\"fig\":{\"beast\":[33,66,27,44],\"tall\":[30,50,24,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b4\",12]},\"16\":{\"eyes\":[[\"y15\",-41,-7],[\"y15\",-47,29],[\"y11\",34,2],[\"y11\",34,68],[\"y8\",-32,65],[\"y8\",1,77],[\"r14\",-2,-4],[\"r14\",-23,5],[\"r9\",40,35],[\"r9\",-44,-28]],\"peek\":[[\"pd\",19,-10],[\"pu\",22,83]],\"claws\":[[\"u\",-30,92],[\"d\",6,50],[\"q\",18,44]],\"fig\":{\"beast\":[-39,48,-33,14],\"tall\":[-30,32,-33,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",8]},\"17\":{\"eyes\":[[\"y15\",22,-1],[\"y15\",7,29],[\"y11\",-5,59],[\"y11\",34,-28],[\"y8\",-23,80],[\"y8\",-44,-28],[\"r14\",13,14],[\"r14\",1,44],[\"r9\",-11,71],[\"r9\",-53,-70]],\"peek\":[[\"pd\",-17,-76],[\"pu\",-2,83]],\"claws\":[[\"q\",-36,62],[\"r\",-40,72],[\"l\",32,48]],\"fig\":{\"beast\":[12,48,27,23],\"tall\":[21,32,21,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",16]},\"18\":{\"eyes\":[[\"y15\",-38,-16],[\"y15\",22,-1],[\"y11\",-47,20],[\"y11\",-44,59],[\"y8\",40,62],[\"y8\",-11,77],[\"r14\",-17,2],[\"r14\",19,74],[\"r9\",37,-28],[\"r9\",-56,41]],\"peek\":[[\"pd\",1,-10],[\"pu\",4,83]],\"claws\":[[\"u\",-34,94],[\"d\",-8,54],[\"q\",16,46]],\"fig\":{\"beast\":[-45,48,-36,29],\"tall\":[-36,32,-33,-6],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",-4]},\"19\":{\"eyes\":[[\"y15\",-41,-7],[\"y15\",28,2],[\"y11\",34,50],[\"y11\",10,71],[\"y8\",-32,74],[\"y8\",-17,8],[\"r14\",-11,77],[\"r14\",25,62],[\"r9\",37,-28],[\"r9\",40,26]],\"peek\":[[\"pd\",-44,59],[\"pu\",-53,80]],\"claws\":[[\"d\",-28,50],[\"u\",-50,94],[\"q\",-66,64]],\"fig\":{\"beast\":[30,63,18,47],\"tall\":[30,32,33,21],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b1\",-8]},\"20\":{\"eyes\":[[\"y15\",46,-28],[\"y15\",55,5],[\"y11\",46,38],[\"y11\",-38,56],[\"y8\",28,65],[\"y8\",-11,74],[\"r14\",13,77],[\"r14\",52,-13],[\"r9\",-38,20],[\"r9\",49,20]],\"peek\":[[\"pd\",-2,-76],[\"pu\",1,83]],\"claws\":[[\"u\",30,92],[\"d\",4,50],[\"l\",-22,16]],\"fig\":{\"beast\":[54,32,51,16],\"tall\":[63,16,45,-13],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b1\",8]},\"21\":{\"eyes\":[[\"y15\",13,-28],[\"y15\",25,2],[\"y11\",13,32],[\"y11\",25,62],[\"y8\",4,83],[\"y8\",10,-7],[\"r14\",10,53],[\"r14\",28,-19],[\"r9\",28,23],[\"r9\",13,11]],\"peek\":[[\"pd\",-2,-76],[\"pu\",34,83]],\"claws\":[[\"r\",-16,70],[\"l\",50,72]],\"fig\":{\"beast\":[30,32,21,4],\"tall\":[39,16,33,-16],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",36]},\"22\":{\"eyes\":[[\"y15\",40,-28],[\"y15\",28,2],[\"y11\",4,26],[\"y11\",-17,47],[\"y8\",-41,68],[\"y8\",1,71],[\"r14\",40,74],[\"r14\",-23,77],[\"r9\",16,14],[\"r9\",19,77]],\"peek\":[[\"pd\",61,68],[\"pu\",-53,83]],\"claws\":[[\"d\",48,50],[\"q\",-30,20],[\"u\",0,-42]],\"fig\":{\"beast\":[30,23,33,-11],\"tall\":[30,16,30,-22],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",20]},\"23\":{\"eyes\":[[\"y15\",13,-28],[\"y15\",-5,-4],[\"y11\",28,5],[\"y11\",49,26],[\"y8\",37,59],[\"y8\",-47,65],[\"r14\",-14,74],[\"r14\",16,71],[\"r9\",55,47],[\"r9\",16,-7]],\"peek\":[[\"pd\",-26,56],[\"pu\",1,83]],\"claws\":[[\"r\",-32,8],[\"u\",36,92],[\"d\",6,48]],\"fig\":{\"beast\":[30,29,18,-11],\"tall\":[27,16,27,-16],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",28]},\"24\":{\"eyes\":[[\"y15\",28,32],[\"y15\",-20,38],[\"y11\",31,71],[\"y11\",-35,-1],[\"y8\",-20,-28],[\"y8\",58,41],[\"r14\",7,41],[\"r14\",37,47],[\"r9\",37,-1],[\"r9\",-38,26]],\"peek\":[[\"pd\",13,-76],[\"pu\",-32,44]],\"claws\":[[\"r\",6,78],[\"l\",54,80],[\"u\",-22,60]],\"fig\":{\"beast\":[39,47,30,37],\"tall\":[-27,22,-18,2],\"who\":[\"tall\"]},\"bolt\":[\"b0\",8]},\"25\":{\"eyes\":[[\"y15\",-29,-13],[\"y15\",4,-4],[\"y11\",37,5],[\"y11\",52,32],[\"y8\",37,59],[\"y8\",-47,65],[\"r14\",-14,74],[\"r14\",16,71],[\"r9\",-17,-1],[\"r9\",22,-1]],\"peek\":[[\"pd\",-26,56],[\"pu\",1,83]],\"claws\":[[\"u\",40,90],[\"d\",6,48],[\"q\",6,46]],\"fig\":{\"beast\":[39,47,24,37],\"tall\":[-21,4,-12,-19],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b4\",12]},\"30\":{\"eyes\":[[\"y15\",-53,14],[\"y15\",46,38],[\"y11\",-44,47],[\"y11\",28,65],[\"y8\",-23,68],[\"y8\",4,77],[\"r14\",-47,29],[\"r14\",40,53],[\"r9\",-35,59],[\"r9\",-11,74]],\"peek\":[[\"pd\",-14,-76],[\"pu\",22,83]],\"claws\":[[\"d\",-6,48],[\"q\",8,44],[\"u\",-26,94]],\"fig\":{\"beast\":[-36,31,-27,-12],\"tall\":[-36,21,-33,-17],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",4]},\"31\":{\"eyes\":[[\"y15\",13,-28],[\"y15\",19,8],[\"y11\",13,44],[\"y11\",25,74],[\"y8\",28,-13],[\"y8\",28,29],[\"r14\",10,-7],[\"r14\",10,23],[\"r9\",10,65],[\"r9\",28,53]],\"peek\":[[\"pd\",-23,-76],[\"pu\",4,83]],\"claws\":[[\"r\",-16,60],[\"l\",50,14]],\"fig\":{\"beast\":[21,31,15,6],\"tall\":[24,15,6,-11],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",4]},\"32\":{\"eyes\":[[\"y15\",22,11],[\"y15\",-2,32],[\"y11\",-23,53],[\"y11\",1,71],[\"y8\",-44,74],[\"y8\",40,74],[\"r14\",-20,77],[\"r14\",19,77],[\"r9\",28,-16],[\"r9\",10,20]],\"peek\":[[\"pd\",61,68],[\"pu\",52,83]],\"claws\":[[\"r\",-72,72],[\"q\",-62,54],[\"d\",64,50]],\"fig\":{\"beast\":[27,40,12,-18],\"tall\":[27,15,21,-5],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",20]},\"33\":{\"eyes\":[[\"y15\",13,-28],[\"y15\",-5,-4],[\"y11\",46,35],[\"y11\",-47,65],[\"y8\",28,5],[\"y8\",31,65],[\"r14\",-14,74],[\"r14\",13,77],[\"r9\",16,-7],[\"r9\",49,56]],\"peek\":[[\"pd\",1,62],[\"pu\",-35,83]],\"claws\":[[\"d\",-6,48],[\"u\",-46,92],[\"q\",-68,48]],\"fig\":{\"beast\":[18,25,9,-9],\"tall\":[24,15,24,-5],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b4\",20]},\"34\":{\"eyes\":[[\"y15\",-50,26],[\"y15\",22,38],[\"y11\",31,71],[\"y11\",-20,38],[\"y8\",31,5],[\"y8\",-35,-1],[\"r14\",55,41],[\"r14\",31,50],[\"r9\",-20,-28],[\"r9\",-38,35]],\"peek\":[[\"pd\",28,-1],[\"pu\",-62,47]],\"claws\":[[\"u\",-50,62],[\"d\",26,-18],[\"q\",8,10]],\"fig\":{\"beast\":[-33,43,-21,24],\"tall\":[-30,21,-21,7],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",8]},\"35\":{\"eyes\":[[\"y15\",-29,-16],[\"y15\",1,-4],[\"y11\",46,35],[\"y11\",-47,65],[\"y8\",31,65],[\"y8\",-14,74],[\"r14\",13,77],[\"r14\",22,5],[\"r9\",49,56],[\"r9\",-20,-1]],\"peek\":[[\"pd\",16,-10],[\"pu\",-35,83]],\"claws\":[[\"d\",-6,48],[\"u\",-46,92],[\"q\",-68,48]],\"fig\":{\"beast\":[-21,22,-24,-15],\"tall\":[-21,3,-24,-29],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b4\",12]},\"36\":{\"eyes\":[[\"y15\",-29,-1],[\"y15\",-53,17],[\"y11\",49,35],[\"y11\",-41,47],[\"y8\",31,2],[\"y8\",34,68],[\"r14\",-23,71],[\"r14\",7,77],[\"r9\",4,-4],[\"r9\",46,56]],\"peek\":[[\"pd\",19,-10],[\"pu\",-11,83]],\"claws\":[[\"d\",-4,50],[\"u\",-30,92],[\"r\",-72,50]],\"fig\":{\"beast\":[-36,31,-27,-9],\"tall\":[-30,15,-33,-14],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b0\",8]},\"37\":{\"eyes\":[[\"y15\",19,2],[\"y15\",4,32],[\"y11\",-8,62],[\"y11\",-26,83],[\"y8\",28,-22],[\"y8\",7,53],[\"r14\",13,17],[\"r14\",-14,74],[\"r9\",-2,44],[\"r9\",22,-10]],\"peek\":[[\"pd\",-23,-76],[\"pu\",-2,83]],\"claws\":[[\"q\",-36,62],[\"l\",26,60],[\"r\",-36,64]],\"fig\":{\"beast\":[21,31,18,0],\"tall\":[24,15,21,-5],\"who\":[\"tall\"]},\"bolt\":[\"b2\",16]},\"38\":{\"eyes\":[[\"y15\",-29,-4],[\"y15\",-47,20],[\"y11\",25,-4],[\"y11\",49,35],[\"y8\",-44,59],[\"y8\",34,68],[\"r14\",-11,77],[\"r14\",-56,41],[\"r9\",-2,5],[\"r9\",46,56]],\"peek\":[[\"pd\",7,62],[\"pu\",16,83]],\"claws\":[[\"d\",-8,50],[\"u\",-36,94],[\"r\",-74,60]],\"fig\":{\"beast\":[-36,31,-21,-21],\"tall\":[-27,15,-33,-17],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b2\",-24]},\"39\":{\"eyes\":[[\"y15\",-29,5],[\"y15\",43,38],[\"y11\",25,5],[\"y11\",25,62],[\"y8\",-5,74],[\"y8\",-44,71],[\"r14\",-2,11],[\"r14\",-26,77],[\"r9\",34,50],[\"r9\",13,71]],\"peek\":[[\"pd\",-14,-76],[\"pu\",-17,17]],\"claws\":[[\"r\",-66,66],[\"d\",-10,50],[\"q\",-60,54]],\"fig\":{\"beast\":[27,43,18,39],\"tall\":[27,18,24,-5],\"who\":[\"beast\",\"tall\"]},\"bolt\":[\"b1\",-8]}}}, dfX = [40, 216, 40, 216], dfY = [26, 26, 282, 282], dfStep = 62\nconst dfRect = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, dfHole = { x: 0, y: 0, w: 0, h: 0 }, dfCell = { x: 0, y: 0, w: 176, h: 206 }, dfBlack = { x1: 0, y1: 0, x2: 175, y2: 205, color: 0 }\nlet dfFilm = null, dfTop = null, dfRun = [null, null, null, null], dfStorm = null, dfSwap = null, dfTimer = null, dfOn = false, dfDue = 0, dfLate = 0, dfPace = 0\nlet dfNext = 0, dfStormAt = 0, dfTurn = 0, dfLast = '', dfFirst = false, dfFlashed = false, dfSeen = '', dfScene = 'night', dfDay = 0\nconst dfSay = (e) => console.log('forest: ' + ((e && e.message) || e))\nconst dfDelete = (w) => { if (w) try { ui.deleteWidget(w) } catch (e) { dfSay(e) } }\nconst dfAny = (a) => a[Math.floor(Math.random() * a.length)], dfFrom = (a, b) => a + Math.random() * (b - a)\nconst dfLight = (name) => { if (dfScene === name) return; dfScene = name; W.scene.setProperty(ui.prop.MORE, { x: 40, y: 26, src: 'images/scene_' + name + '.png' }) }\n// ---- the time as the watch shows it, four digits\nconst dfDigits = () => { const h = dfTime.getFormatHour ? dfTime.getFormatHour() : dfTime.getHours(), m = dfTime.getMinutes(); return '' + Math.floor(h / 10) + h % 10 + Math.floor(m / 10) + m % 10 }\nconst dfChanging = () => { // the places that are different in the next minute\n  const t = dfDigits(), h = dfTime.getHours(), m = dfTime.getMinutes()\n  if (m % 10 < 9) return [3]\n  if (m < 59) return [2, 3]\n  if (h === 12) return [0, 1, 2, 3] // 13 or 01\n  const twelve = +t.slice(0, 2) !== h, n = (h + 1) % 24, s = twelve ? n % 12 || 12 : n, o = [2, 3]\n  if (Math.floor(s / 10) !== +t[0]) o.push(0)\n  if (s % 10 !== +t[1]) o.push(1)\n  return o\n}\nconst dfSetTurn = () => { // when to begin with the next minute. Date.now() counts whole minutes as the clock does; where it does not, the seconds of the clock say how far off it is\n  const n = Date.now(), at = n % 60000, off = (((at - dfTime.getSeconds() * 1000) % 60000) + 60000) % 60000, edge = off < 1100 || off > 59900 ? 0 : off - 1000\n  let wait = (((edge - at) % 60000) + 60000) % 60000\n  if (wait < 1) wait = 60000\n  dfTurn = n + (wait > 5 * dfStep ? wait - 4 * dfStep : wait + 30) // just awake and the minute is nearly over: then right after it\n}\n// ---- movies: ready rectangles of five bytes, x1 y1 x2 y2 colour, moved by dx, dy and kept inside the cell\nconst dfOpenFilm = () => {\n  const file = dfFile('loops/dark.bin'), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len)), total = set.n[0] + 1, at = 8 + len\n  return { file, ev: set.ev, keep: {}, col: new Uint32Array(file.read(new ArrayBuffer(1024), at, 1024)), offs: new Uint32Array(file.read(new ArrayBuffer((total + 1) * 4), at + 1024, (total + 1) * 4)), data: at + 1024 + (total + 1) * 4 }\n}\nconst dfMovie = (name) => {\n  const f = dfFilm\n  if (!f.keep[name]) { const e = f.ev[name], from = f.offs[e[0]], size = f.offs[e[0] + e[1]] - from; f.keep[name] = { name, first: e[0], n: e[1], from, bytes: new Uint8Array(f.file.read(new ArrayBuffer(size), f.data + from, size)) } }\n  return f.keep[name]\n}\nconst dfPaint = (i, r) => {\n  const m = r.m, D = m.bytes, c = dfTop.c[i], col = dfFilm.col, p = dfRect, h = dfHole, dx = r.dx, dy = r.dy\n  let q = dfFilm.offs[m.first + r.k] - m.from\n  const end = q + 2 + (D[q] + D[q + 1] * 256) * 5\n  for (q += 2; q < end; q += 5) {\n    let a = D[q] + dx, b = D[q + 1] + dy, x = D[q + 2] + dx, y = D[q + 3] + dy\n    if (a < 0) a = 0\n    if (b < 0) b = 0\n    if (x > 175) x = 175\n    if (y > 205) y = 205\n    if (x < a || y < b) continue\n    if (D[q + 4] === 255) { h.x = a; h.y = b; h.w = x - a + 1; h.h = y - b + 1; c.clear(h) } else { p.x1 = a; p.y1 = b; p.x2 = x; p.y2 = y; p.color = col[D[q + 4]]; c.drawRect(p) }\n  }\n}\n// ---- one movie at a place. hold: the last picture stays until dfEnd. over: it lies on top of trees and card (claws)\nconst dfCover = (i, on) => { const t = dfTop; if (t.on[i] === on) return; t.on[i] = on; t.tree[i].setProperty(ui.prop.VISIBLE, on); t.card[i].setProperty(ui.prop.VISIBLE, on) }\nconst dfCard = (i, glass) => { const src = 'images/' + (glass ? 'glass_' : 'window_') + dfSeen[i] + '.png'; if (dfTop.src[i] === src) return; dfTop.src[i] = src; dfTop.card[i].setProperty(ui.prop.MORE, { x: dfX[i], y: dfY[i], src }) }\nconst dfEnd = (i) => { const r = dfRun[i]; if (!r) return; dfRun[i] = null; dfTop.c[i].clear(dfCell); dfCover(i, true); if (r.glass) dfTop.tree[i].setProperty(ui.prop.VISIBLE, true); dfCard(i, false); if (!dfStorm && !dfRun.some((q) => q && q.m === r.m)) delete dfFilm.keep[r.m.name] }\nconst dfBegin = (i, name, o) => { dfEnd(i); const m = dfMovie(name); dfTop.c[i].clear(dfCell); if (o && o.over) dfCover(i, false); if (o && o.glass) { dfCard(i, true); dfTop.tree[i].setProperty(ui.prop.VISIBLE, false) } dfRun[i] = { m, k: 0, dx: (o && o.dx) || 0, dy: (o && o.dy) || 0, hold: !!(o && o.hold), glass: !!(o && o.glass), fast: !!(o && o.fast) } }\nconst dfPlay = () => { for (let i = 0; i < 4; i++) { const r = dfRun[i]; if (!r) continue; if (r.k < r.m.n) { dfPaint(i, r); r.k++; if (r.fast && r.k % 3 === 2 && r.k < r.m.n) { dfPaint(i, r); r.k++ } } else if (!r.hold) dfEnd(i) } }\n// ---- shows. Nobody looks at a watch for longer than about five seconds: with every waking one whole show runs at once, drawn by lot, and is over before the arm goes down\nconst dfSpot = (i) => dfData.spots[i + dfSeen[i]]\nconst dfMix = (a) => { const o = a.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t } return o }\nconst dfBody = (i) => { const w = dfSpot(i).fig.who; return w.length < 2 ? w[0] : Math.random() < 0.65 ? 'beast' : 'tall' }\nconst dfPlan = (len) => {\n  const P = { len, k: 0, at: {}, need: {} }, on = (k, f) => { (P.at[k] = P.at[k] || []).push(f) }\n  P.play = (k, i, name, o) => { P.need[name] = 1; on(k, () => dfBegin(i, name, o)) }\n  P.sky = (k, name) => on(k, () => dfLight(name))\n  P.end = (k, places) => on(k, () => places.forEach(dfEnd))\n  P.flicker = (k) => { P.sky(k, 'far1'); P.sky(k + 2, 'far2'); P.sky(k + 3, 'night') }\n  P.body = (k, i, who, near) => { const g = dfSpot(i).fig[who], n = near ? 2 : 0; P.play(k, i, who + (near ? '_near' : '_far'), { dx: g[n], dy: g[n + 1], hold: true }) }\n  P.strike = (k, bolts, who) => { // the whole forest in bright light: bolts, and far away someone: [place, who]\n    for (const i of bolts) { const b = dfSpot(i).bolt; P.play(k - 1, i, b[0], { dx: b[1], hold: true }) }\n    for (const w of who) P.body(k, w[0], w[1], false)\n    P.sky(k, 'lit'); P.end(k + 4, bolts.concat(who.map((w) => w[0]))); P.sky(k + 4, 'glow2'); P.sky(k + 6, 'glow3'); P.sky(k + 8, 'night')\n  }\n  P.near = (k, who) => { // half light, half a second: now they stand right in front\n    who.forEach((w, n) => P.body(n > 1 ? k : k - 1, w[0], w[1], true))\n    P.sky(k, 'weak'); P.end(k + 8, who.map((w) => w[0])); P.sky(k + 8, 'glow1'); P.sky(k + 10, 'glow2'); P.sky(k + 12, 'glow3'); P.sky(k + 14, 'night')\n  }\n  P.eyes = (k, i, big) => { const all = dfSpot(i).eyes, l = all.filter((e) => e[0] === 'y15' || e[0] === 'r14'), e = dfAny(big && l.length ? l : all); P.play(k, i, e[0], { dx: e[1], dy: e[2] }) }\n  P.stare = (k, i, who) => { const g = dfSpot(i).fig[who]; if (who === 'beast') P.play(k, i, 'stare', { dx: g[0], dy: g[1] + dfData.head }) }\n  return P\n}\nconst dfAll = [0, 1, 2, 3]\nconst dfShows = {\n  hunt: () => { // a bolt, someone far away, the light runs around the digits, eyes, and there it stands\n    const P = dfPlan(68), b = dfAny(dfAll), f = dfAny(dfAll.filter((i) => i !== b)), who = dfBody(f), ring = [0, 1, 3, 2], a = ring.indexOf(b)\n    P.flicker(0); P.strike(6, [b], [[f, who]])\n    for (let n = 0; n < 4; n++) { const i = ring[(a + n) % 4]; P.play(15 + n * 5, i, 'run' + dfSeen[i], { glass: true }) }\n    P.stare(39, f, who); P.near(53, [[f, who]]); return P\n  },\n  watchers: () => { // eyes open in every digit. In the flash they are gone, and two stand there\n    const P = dfPlan(66), o = dfMix(dfAll), w = [[o[0], dfBody(o[0])], [o[1], dfBody(o[1])]]\n    o.forEach((i, n) => P.eyes(n * 4, i, true))\n    P.end(37, dfAll); P.strike(38, [o[2]], w); P.stare(48, o[0], w[0][1]); P.stare(50, o[1], w[1][1]); return P\n  },\n  claws: () => { // hands close around three digits, and in the fourth stands who they belong to\n    const P = dfPlan(72), o = dfMix(dfAll.filter((i) => dfSpot(i).claws.length)), h = o.slice(0, 3), r = dfAny(dfAll.filter((i) => h.indexOf(i) < 0))\n    h.forEach((i, n) => { const e = dfAny(dfSpot(i).claws); P.play(n, i, 'claw_' + e[0], { dx: e[1], dy: e[2], over: true }) })\n    P.flicker(20); P.near(38, [[r, dfBody(r)]]); return P\n  },\n  walker: () => { // it walks through the lower digits, something looks down at it, and then it is above\n    const P = dfPlan(74), u = dfMix([0, 1])\n    P.flicker(0); P.play(1, 2, 'walk2', { fast: true }); P.play(1, 3, 'walk3', { fast: true }); P.eyes(14, u[1], true); P.near(60, [[u[0], dfBody(u[0])]]); return P\n  },\n  peekers: () => { // heads look around the edge, one digit after the other, until the bolt strikes\n    const P = dfPlan(66), o = dfMix(dfAll)\n    o.slice(0, 3).forEach((i, n) => { const e = dfSpot(i).peek; if (e.length) { const q = dfAny(e); P.play(n * 8, i, q[0], { dx: q[1], dy: q[2] }) } else P.eyes(n * 8, i, true) })\n    P.end(54, dfAll); P.strike(55, [o[3]], [[o[1], dfBody(o[1])]]); return P\n  },\n  storm: () => { // bolt after bolt, and the light runs around all digits at once\n    const P = dfPlan(62), o = dfMix(dfAll)\n    P.strike(2, [o[0]], []); P.strike(20, [o[1]], [[o[2], dfBody(o[2])]]); P.strike(38, [o[3], o[2]], [])\n    dfAll.forEach((i, n) => P.play(47 + n, i, 'run' + dfSeen[i], { glass: true })); return P\n  },\n  closer: () => { // with every flash there are more of them, and they are nearer\n    const P = dfPlan(60), o = dfMix(dfAll), w = o.map((i) => [i, dfBody(i)])\n    P.strike(3, [], [w[0]]); P.strike(19, [], [w[1], w[2]])\n    w.forEach((q, n) => P.stare(28 + n, q[0], q[1])); P.near(44, w); return P\n  },\n}\nconst dfFlash = () => { const P = dfPlan(11), o = dfMix(dfAll); P.strike(2, [o[0]], [[o[1], dfBody(o[1])]]); return P } // all there is time for before a new minute\nconst dfNames = Object.keys(dfShows); let dfBag = []\nconst dfKin = { watchers: 'eyes', claws: 'claw', walker: 'walk', peekers: 'peek' } // not the same again right after its show\nconst dfLong = (len) => len * Math.max(dfStep, dfPace) + 300\nconst dfShow = (left) => { // every show comes once before one comes again, in an order by lot\n  if (!dfBag.length) { dfBag = dfMix(dfNames); if (dfBag[0] === dfLast) dfBag.push(dfBag.shift()) }\n  if (!dfFirst && dfKin[dfBag[0]] === dfLast) return false\n  const P = dfShows[dfBag[0]]()\n  if (left < dfLong(P.len)) return false\n  dfLast = dfBag.shift(); dfStorm = P; dfFirst = false\n  for (const n in P.need) dfMovie(n)\n  return true\n}\nconst dfStormStep = () => {\n  const s = dfStorm, f = s.at[s.k]\n  if (f) for (const g of f) g()\n  if (++s.k > s.len) { dfCalm(); for (const n in dfFilm.keep) delete dfFilm.keep[n]; dfNext = dfFirst ? dfTurn + 1500 : Date.now() + dfFrom(3000, 6000); dfStormAt = Date.now() + dfFrom(12000, 20000) }\n}\nconst dfCalm = () => { dfStorm = null; for (let i = 0; i < 4; i++) dfEnd(i); dfLight('night') }\n// ---- what comes next. Nothing starts at a place whose digit changes before it would be over\nconst dfFree = (name, left, soon) => [0, 1, 2, 3].filter((i) => !dfRun[i] && (soon.indexOf(i) < 0 || dfFilm.ev[name][1] * dfStep + 400 < left))\nconst dfQuiet = (left, soon) => { const k = dfAny(['mist', 'sway']), p = dfFree(k + 0, left, soon); if (p.length) { const i = dfAny(p); dfBegin(i, k + i) } return p.length ? k : '' }\nconst dfMake = {\n  eyes: (left, soon) => { const p = dfFree('y15', left, soon); if (!p.length) return false; const i = dfAny(p), e = dfAny(dfSpot(i).eyes); dfBegin(i, e[0], { dx: e[1], dy: e[2] }); return true },\n  peek: (left, soon) => { const p = dfFree('pd', left, soon).filter((i) => dfSpot(i).peek.length); if (!p.length) return false; const i = dfAny(p), e = dfAny(dfSpot(i).peek); dfBegin(i, e[0], { dx: e[1], dy: e[2] }); return true },\n  claw: (left, soon) => { const p = dfFree('claw_d', left, soon).filter((i) => dfSpot(i).claws.length); if (!p.length) return false; const i = dfAny(p), e = dfAny(dfSpot(i).claws); dfBegin(i, 'claw_' + e[0], { dx: e[1], dy: e[2], over: true }); return true },\n  walk: (left, soon) => { if (dfFree('walk2', left, soon).filter((i) => i > 1).length < 2) return false; dfBegin(2, 'walk2'); dfBegin(3, 'walk3'); return true },\n  mist: (left, soon) => { const p = dfFree('mist0', left, soon); if (!p.length) return false; const i = dfAny(p); dfBegin(i, 'mist' + i); return true },\n  sway: (left, soon) => { const p = dfFree('sway0', left, soon); if (!p.length) return false; const i = dfAny(p); dfBegin(i, 'sway' + i); return true },\n}\nconst dfOdds = ['eyes', 'eyes', 'eyes', 'eyes', 'eyes', 'peek', 'peek', 'peek', 'claw', 'claw', 'claw', 'mist', 'mist', 'sway', 'walk', 'walk']\nconst dfChoose = (now) => {\n  const left = dfTurn - now, soon = dfChanging()\n  if (dfFirst) { // just woken: a whole show, or when the minute is nearly over one flash, and the show right after the new digit\n    if (dfShow(left)) return\n    if (left > dfLong(11) && !dfFlashed) { dfFlashed = true; dfStorm = dfFlash(); for (const n in dfStorm.need) dfMovie(n); return }\n    dfNext = dfTurn + 1500; return\n  }\n  if (now >= dfStormAt && dfShow(left)) return\n  let odds = dfOdds.filter((k) => k !== dfLast && k !== dfKin[dfLast])\n  while (odds.length) {\n    const k = dfAny(odds)\n    if (!dfMake[k](left, soon)) { odds = odds.filter((q) => q !== k); continue }\n    dfLast = k\n    if ((k === 'eyes' || k === 'peek' || k === 'claw') && Math.random() < 0.35) dfQuiet(left, soon)\n    return\n  }\n  dfNext = Math.min(now + 2500, dfTurn + 1500)\n}\n// ---- a new minute: the forest in the changing digits goes dark, the watch puts the new digit there, its line and then the forest come out of the dark\nconst dfSwapStep = (now) => {\n  const s = dfSwap, all = (f) => { for (const i of s.p) f(i) }\n  if (s.k === 0) { if (dfStorm) dfCalm(); all((i) => { dfBegin(i, 'dim' + i + 'out', { hold: true }) }) }\n  if (s.k === 2) { all((i) => { dfEnd(i); dfCover(i, false); dfTop.c[i].drawRect(dfBlack) }); s.black = now }\n  if (s.k >= 2 && !s.seen) { const t = dfDigits(); if (t !== dfSeen || now - s.black > 1800) { s.seen = s.k; if (t !== dfSeen) { dfSeen = t; for (let i = 0; i < 4; i++) if (s.p.indexOf(i) < 0 && !dfRun[i]) dfCard(i, false) } } }\n  if (s.seen && s.k === s.seen + 2) all((i) => { dfCard(i, false); dfCover(i, true); dfRun[i] = { m: dfMovie('dim' + i + 'in'), k: 0, dx: 0, dy: 0, hold: false } })\n  if (s.seen && s.k > s.seen + 2 && !s.p.some((i) => dfRun[i])) { dfSwap = null; dfSetTurn(); dfNext = dfFirst ? now + 130 : Math.max(dfNext, now + 900) }\n  s.k++\n}\nconst dfBusy = () => !!(dfStorm || dfSwap || dfRun[0] || dfRun[1] || dfRun[2] || dfRun[3])\nconst dfWork = (now) => {\n  if (!dfSwap) {\n    const t = dfDigits()\n    if (t !== dfSeen) { dfCalm(); dfSwap = { p: [0, 1, 2, 3].filter((i) => t[i] !== dfSeen[i]), k: 2 } } // the clock was set, or the turn was missed\n    else if (now >= dfTurn - 8) dfSwap = { p: dfChanging(), k: 0 }\n  }\n  const was = dfBusy()\n  if (dfSwap) dfSwapStep(now)\n  if (dfStorm) dfStormStep()\n  if (!dfBusy() && now >= dfNext) dfChoose(now)\n  dfPlay()\n  if (was && !dfBusy() && !dfFirst) dfNext = Math.max(dfNext, now + dfFrom(3000, 6000))\n}\nconst dfTick = () => {\n  dfTimer = null\n  if (!dfOn || !dfTop) return\n  const now = Date.now(), still = !dfBusy()\n  try { dfWork(now) } catch (e) { dfSay(e); dfRelease(); return }\n  if (!dfBusy()) { dfDue = Math.max(now + 20, Math.min(dfNext, dfTurn)); dfTimer = setTimeout(dfTick, Math.max(1, dfDue - Date.now())); return } // nothing to draw: sleep until something happens\n  const late = !still && now - dfDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  dfLate += ((late ? 1 : 0) - dfLate) * 0.05\n  if (dfLate > 0.3 && dfPace < 125) { dfPace = Math.max(dfPace, dfStep) + 4; dfLate = 0 }\n  const wait = Math.max(dfStep, dfPace)\n  dfDue = still || late ? now + wait : dfDue + wait\n  dfTimer = setTimeout(dfTick, Math.max(1, dfDue - Date.now()))\n}\n// ---- seen and not seen. Out of view the face holds nothing: an app that paints needs that memory\nconst dfRelease = () => {\n  dfOn = false\n  if (dfTimer) clearTimeout(dfTimer)\n  dfTimer = null; dfStorm = null; dfSwap = null; dfRun = [null, null, null, null]; dfFilm = null\n  const t = dfTop\n  dfTop = null\n  if (t) for (const w of t.c.concat(t.tree, t.card)) dfDelete(w)\n  try { dfLight('night') } catch (e) { dfSay(e) }\n}\n// SAT is shorter than MON: on a new day the date is put in the middle again.\nconst dfDate = () => {\n  const n = dfTime.getDate(), k = dfTime.getDay() % 7, v = dfData.date // 1 Monday .. 7 Sunday\n  if (!(n > 0 && k >= 0) || dfDay === n * 8 + k) return\n  const x = Math.round(216 - (v.right[n % 10] - v.left[(k + 6) % 7]) / 2)\n  dfDay = n * 8 + k\n  let old = W.week\n  W.week = ui.createWidget(ui.widget.IMG_WEEK, { ...v.week, x: x - v.back, show_level: ui.show_level.ONLY_NORMAL }); dfDelete(old)\n  old = W.day\n  W.day = ui.createWidget(ui.widget.IMG_DATE, { ...v.day, day_startX: x, day_align: ui.align.LEFT, show_level: ui.show_level.ONLY_NORMAL }); dfDelete(old)\n}\nconst dfOpen = () => {\n  if (W.filmScene) { W.filmScene.setProperty(ui.prop.VISIBLE, true); W.filmClaw.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movies, these layers show them instead\n  try { dfDate() } catch (e) { dfSay(e) }\n  if (dfTop) return\n  const t = { c: [], tree: [], card: [], on: [true, true, true, true], src: [] }\n  dfTop = t\n  try {\n    dfFilm = dfOpenFilm()\n    dfSeen = dfDigits()\n    for (let i = 0; i < 4; i++) { const c = ui.createWidget(ui.widget.CANVAS, { x: dfX[i], y: dfY[i], w: 176, h: 206, show_level: ui.show_level.ONLY_NORMAL }); t.c.push(c); c.clear(dfCell) }\n    for (let i = 0; i < 4; i++) {\n      t.src.push('images/window_' + dfSeen[i] + '.png')\n      t.tree.push(ui.createWidget(ui.widget.IMG, { x: dfX[i], y: dfY[i], w: 176, h: 206, src: 'images/trees_' + i + '.png', show_level: ui.show_level.ONLY_NORMAL }))\n      t.card.push(ui.createWidget(ui.widget.IMG, { x: dfX[i], y: dfY[i], w: 176, h: 206, src: t.src[i], show_level: ui.show_level.ONLY_NORMAL }))\n    }\n  } catch (e) { dfSay(e); dfRelease() }\n}\nconst dfStart = () => {\n  if (dfOn || !dfTop) return\n  const now = Date.now()\n  dfOn = true; dfFirst = true; dfSetTurn(); dfFlashed = false; dfNext = now + 250; dfStormAt = now; dfDue = Math.min(dfNext, dfTurn)\n  dfTimer = setTimeout(dfTick, Math.max(1, dfDue - now))\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: () => { dfOpen(); dfStart() }, pause_call: dfRelease })\ndfOpen()\ndfStart()\n"
+}
