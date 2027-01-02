@@ -6,7 +6,7 @@ const LG_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, LG_HOLE = { x: 0, y: 0
 function createGlow(file, set, start, hue, c, rnd) {
   const each = set.show + set.loop, pieces = set.digits.length * set.shows * each, at = start + set.hues * 1024, data = at + (pieces + 1) * 4
   const colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + hue * 1024, 1024)), stat = { rects: 0, spot: null }, white = set.white || 999, spot = { i: 0, x: 0, y: 0 }
-  const places = c.map((v) => ({ c: v, digit: null, show: -1, frame: 0, jump: 0, wait: 0, offs: null, bytes: null }))
+  const places = c.map((v) => ({ c: v, digit: null, show: -1, frame: 0, jump: 0, wait: 0, offs: null, bytes: null, colours }))
   const wipe = (p) => { LG_HOLE.x = 0; LG_HOLE.y = 0; LG_HOLE.w = set.cell[0]; LG_HOLE.h = set.cell[1]; p.c.clear(LG_HOLE) }
   return {
     set, stat, places,
@@ -23,6 +23,8 @@ function createGlow(file, set, start, hue, c, rnd) {
       p.digit = digit
       return true
     },
+    /** A place gets a colour of its own, whatever the others have. */
+    paint(i, h) { places[i].colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + h * 1024, 1024)) },
     /** The next picture of every place. As few steps as possible: they are what costs time on the watch. */
     step() {
       const r = LG_RECT, h = LG_HOLE
@@ -36,7 +38,7 @@ function createGlow(file, set, start, hue, c, rnd) {
         q += 2
         for (const end = q + n * 5; q < end; q += 5) {
           if ((k = D[q + 4]) === 255) { h.x = D[q]; h.y = D[q + 1]; h.w = D[q + 2] - h.x + 1; h.h = D[q + 3] - h.y + 1; v.clear(h) } else {
-            r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = colours[k]; v.drawRect(r)
+            r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = p.colours[k]; v.drawRect(r)
             if (k >= white && (!stat.spot || rnd() < 0.2)) { spot.i = i; spot.x = (r.x1 + r.x2) >> 1; spot.y = (r.y1 + r.y2) >> 1; stat.spot = spot } // a mirror that just flashed: a place for a star
           }
         }
