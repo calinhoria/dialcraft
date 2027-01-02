@@ -2547,59 +2547,110 @@ function composeStoreShotB64() {
 }
 
 // ---- the store GIF (showcase.gif): the face's own code on a virtual clock, written as a GIF ----
-// One shared palette (exact when the frames use <= 255 colours, otherwise the most used 4-bit colours), index 255 is transparent, and a pixel
-// that did not change since the last frame is left transparent, so a face where little moves stays small.
-function gifLzw(idx, minCode) {
-  const clear = 1 << minCode, eoi = clear + 1, out = [];
-  let size = minCode + 1, next = eoi + 1, cur = 0, bits = 0, dict = new Map();
-  const emit = (c) => { cur |= c << bits; bits += size; while (bits >= 8) { out.push(cur & 255); cur >>>= 8; bits -= 8; } };
-  emit(clear);
-  let prefix = idx[0];
-  for (let i = 1; i < idx.length; i++) {
-    const k = idx[i], key = (prefix << 8) | k, f = dict.get(key);
-    if (f !== undefined) { prefix = f; continue; }
-    emit(prefix);
-    if (next >= 4096) { emit(clear); dict = new Map(); size = minCode + 1; next = eoi + 1; }
-    else { if (next >= (1 << size)) size++; dict.set(key, next++); }
-    prefix = k;
-  }
-  emit(prefix); emit(eoi);
-  if (bits > 0) out.push(cur & 255);
-  return out;
-}
-function gifEncode(frames, w, h, delayMs) {
-  // palette
-  const exact = new Map();
-  for (const f of frames) { const p = f.data; for (let i = 0; i < p.length; i += 4) { const k = (p[i] << 16) | (p[i + 1] << 8) | p[i + 2]; exact.set(k, (exact.get(k) || 0) + 1); if (exact.size > 4096) break; } if (exact.size > 4096) break; }
-  let pal = [];
-  if (exact.size <= 255) pal = [...exact.keys()];
-  else {
-    const bins = new Map();
-    for (const f of frames) { const p = f.data; for (let i = 0; i < p.length; i += 16) { const k = ((p[i] >> 4) << 8) | ((p[i + 1] >> 4) << 4) | (p[i + 2] >> 4); const b = bins.get(k) || [0, 0, 0, 0]; b[0]++; b[1] += p[i]; b[2] += p[i + 1]; b[3] += p[i + 2]; bins.set(k, b); } }
-    pal = [...bins.values()].sort((a, b) => b[0] - a[0]).slice(0, 255).map((b) => ((Math.round(b[1] / b[0]) << 16) | (Math.round(b[2] / b[0]) << 8) | Math.round(b[3] / b[0])));
-  }
-  const pr = pal.map((k) => [k >> 16, (k >> 8) & 255, k & 255]), cache = new Map();
-  const nearest = (r, g, b) => {
-    const key = (r << 16) | (g << 8) | b, c = cache.get(key); if (c !== undefined) return c;
-    let best = 0, bd = 1e9;
-    for (let i = 0; i < pr.length; i++) { const dr = pr[i][0] - r, dg = pr[i][1] - g, db = pr[i][2] - b, dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; best = i; if (!dd) break; } }
-    cache.set(key, best); return best;
-  };
-  const out = [71, 73, 70, 56, 57, 97, w & 255, w >> 8, h & 255, h >> 8, 0xF7, 0, 0];
-  for (let i = 0; i < 256; i++) out.push(...(pr[i] || [0, 0, 0]));
-  out.push(0x21, 0xFF, 11, ...[...'NETSCAPE2.0'].map((c) => c.charCodeAt(0)), 3, 1, 0, 0, 0);
+// One shared palette of 255 colours, index 255 is transparent. Every picture holds only the rectangle that changed, a point that stays is transparent, and a
+// picture that equals the one before only makes that one last longer. `tol` is how far a point may be from its own colour (0: not at all): the LZW then
+// takes the longest run it already knows that is close enough. The distance is always to the true picture, so nothing adds up from picture to picture.
+function gifPalette(frames) {
+  // median cut over 5-bit colours, each counted where it newly appears, then a few rounds that move every colour to the middle of what it stands for
+  const sum = new Float64Array(32768 * 4), all = [];
   let prev = null;
   for (const f of frames) {
-    const delay = Math.max(2, Math.round((f.delayMs || delayMs) / 10));   // 1/100 s
-    const p = f.data, idx = new Uint8Array(w * h), now = new Uint8Array(w * h);
-    for (let i = 0, j = 0; j < w * h; i += 4, j++) {
-      now[j] = p[i + 3] < 128 ? 255 : nearest(p[i], p[i + 1], p[i + 2]);   // outside the screen shape: transparent
-      idx[j] = prev && prev[j] === now[j] ? 255 : now[j];
+    const p = f.data;
+    for (let i = 0; i < p.length; i += 4) {
+      if (p[i + 3] < 128 || (prev && prev[i] === p[i] && prev[i + 1] === p[i + 1] && prev[i + 2] === p[i + 2])) continue;
+      const k = (((p[i] >> 3) << 10) | ((p[i + 1] >> 3) << 5) | (p[i + 2] >> 3)) * 4;
+      sum[k] += p[i]; sum[k + 1] += p[i + 1]; sum[k + 2] += p[i + 2]; sum[k + 3]++;
     }
-    prev = now;
-    out.push(0x21, 0xF9, 4, (1 << 2) | 1, delay & 255, delay >> 8, 255, 0);
-    out.push(0x2C, 0, 0, 0, 0, w & 255, w >> 8, h & 255, h >> 8, 0, 8);
-    const data = gifLzw(idx, 8);
+    prev = p;
+  }
+  for (let k = 0; k < sum.length; k += 4) { const n = sum[k + 3]; if (n) all.push([sum[k] / n, sum[k + 1] / n, sum[k + 2] / n, Math.pow(n, 0.6)]); }   // large areas count less than their size, small bright things stay
+  const box = (a) => {
+    const m = [0, 0, 0], v = [0, 0, 0];
+    let w = 0;
+    for (const x of a) { w += x[3]; for (let i = 0; i < 3; i++) m[i] += x[i] * x[3]; }
+    for (let i = 0; i < 3; i++) m[i] /= w || 1;
+    for (const x of a) for (let i = 0; i < 3; i++) v[i] += (x[i] - m[i]) ** 2 * x[3];
+    const axis = v.indexOf(Math.max(...v));
+    return { a, m, axis, err: a.length > 1 ? v[axis] : 0 };
+  };
+  const boxes = [box(all)];
+  while (boxes.length < 255) {
+    const i = boxes.reduce((b, x, k) => (x.err > boxes[b].err ? k : b), 0), x = boxes[i];
+    if (!x.err) break;
+    const lo = x.a.filter((q) => q[x.axis] <= x.m[x.axis]), hi = x.a.filter((q) => q[x.axis] > x.m[x.axis]);
+    if (!lo.length || !hi.length) x.err = 0; else boxes.splice(i, 1, box(lo), box(hi));
+  }
+  let pal = boxes.map((b) => b.m);
+  const near = (x) => { let b = 0, bd = 1e9; for (let i = 0; i < pal.length; i++) { const q = pal[i], d = (q[0] - x[0]) ** 2 + (q[1] - x[1]) ** 2 + (q[2] - x[2]) ** 2; if (d < bd) { bd = d; b = i; } } return b; };
+  for (let round = 0; round < 4; round++) {
+    const t = pal.map(() => [0, 0, 0, 0]);
+    for (const x of all) { const q = t[near(x)]; for (let i = 0; i < 3; i++) q[i] += x[i] * x[3]; q[3] += x[3]; }
+    pal = pal.map((q, i) => (t[i][3] ? [t[i][0] / t[i][3], t[i][1] / t[i][3], t[i][2] / t[i][3]] : q));
+  }
+  pal = pal.map((q) => q.map(Math.round));
+  const dist = new Float32Array(65536).fill(1e9);   // [what shows << 8 | what should show], green counts most, as for the eye
+  for (let a = 0; a < pal.length; a++) for (let b = 0; b < pal.length; b++) dist[(a << 8) | b] = Math.sqrt((2 * (pal[a][0] - pal[b][0]) ** 2 + 4 * (pal[a][1] - pal[b][1]) ** 2 + 3 * (pal[a][2] - pal[b][2]) ** 2) / 9);
+  return { pal, dist, near, known: new Int16Array(262144).fill(-1) };
+}
+// a picture in the numbers of the palette
+function gifIndex(f, P) {
+  const p = f.data, out = new Uint8Array(p.length / 4);
+  for (let i = 0, j = 0; i < p.length; i += 4, j++) {
+    if (p[i + 3] < 128) { out[j] = 255; continue; }   // outside the screen shape: transparent
+    const k = ((p[i] >> 2) << 12) | ((p[i + 1] >> 2) << 6) | (p[i + 2] >> 2);
+    if (P.known[k] < 0) P.known[k] = P.near([p[i], p[i + 1], p[i + 2]]);
+    out[j] = P.known[k];
+  }
+  return out;
+}
+// want: the picture, show: what the GIF shows so far (brought up to date here); only the rectangle x0, y0, w, h is written
+function gifLzw(want, show, W, x0, y0, w, h, dist, tol, out) {
+  const first = new Int16Array(4096), next = new Int16Array(4096), up = new Int16Array(4096).fill(-1), col = new Uint8Array(4096), n = w * h, pos = new Int32Array(n);
+  for (let i = 0; i < 256; i++) col[i] = i;
+  for (let i = 0; i < n; i++) pos[i] = (y0 + Math.floor(i / w)) * W + x0 + (i % w);
+  let size = 9, top = 258, cur = 0, bits = 0, last = -1, left = 0, best = 0, len = 0, err = 0;
+  const emit = (c) => { cur |= c << bits; bits += size; while (bits >= 8) { out.push(cur & 255); cur >>>= 8; bits -= 8; } };
+  const reset = () => { emit(256); first.fill(-1); size = 9; top = 258; last = -1; };
+  const off = (k, j) => (want[j] === 255 ? (k === 255 ? 0 : 1e9) : dist[((k === 255 ? show[j] : k) << 8) | want[j]]);
+  const walk = (node, i, l, e) => {   // the longest known run from point i that is close enough, the nearest one of that length
+    if (l > len || (l === len && e < err)) { best = node; len = l; err = e; }
+    if (i + l >= n || left-- <= 0) return;
+    for (let c = first[node]; c >= 0; c = next[c]) { const d = off(col[c], pos[i + l]); if (d <= tol) walk(c, i, l + 1, e + d * d); }
+  };
+  reset();
+  for (let i = 0; i < n; i += len) {
+    len = 0; left = 400;
+    if (off(255, pos[i]) <= tol) walk(255, i, 1, 0);
+    if (want[pos[i]] !== 255) walk(want[pos[i]], i, 1, 0);
+    let m = best;
+    for (let q = i + len - 1; q >= i; q--) { if (col[m] !== 255) show[pos[q]] = col[m]; if (q > i) m = up[m]; }
+    if (last >= 0) { if (top >= (1 << size) && size < 12) size++; col[top] = col[m]; up[top] = last; next[top] = first[last]; first[last] = top++; }
+    emit(best); last = best;
+    if (top >= 4096) reset();
+  }
+  emit(257);
+  if (bits > 0) out.push(cur & 255);
+}
+// pics: [{ idx: gifIndex, ms }]
+function gifEncode(pics, w, h, P, tol) {
+  const out = [71, 73, 70, 56, 57, 97, w & 255, w >> 8, h & 255, h >> 8, 0xF7, 0, 0];
+  for (let i = 0; i < 256; i++) out.push(...(P.pal[i] || [0, 0, 0]));
+  out.push(0x21, 0xFF, 11, ...[...'NETSCAPE2.0'].map((c) => c.charCodeAt(0)), 3, 1, 0, 0, 0);
+  const show = new Uint8Array(w * h).fill(255);
+  let at = 0, time = 0, sent = 0;   // at: where the delay of the last picture stands; the delays are 1/100 s and keep to the real time together
+  for (const { idx, ms } of pics) {
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j++) if (idx[j] !== 255 && P.dist[(show[j] << 8) | idx[j]] > tol) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+    time += ms;
+    const delay = Math.max(2, Math.round(time / 10) - sent);
+    sent += delay;
+    if (x1 < 0 && at) { const d = Math.min(65535, (out[at] | (out[at + 1] << 8)) + delay); out[at] = d & 255; out[at + 1] = d >> 8; continue; }
+    if (x1 < 0) x0 = y0 = x1 = y1 = 0;
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, data = [];
+    out.push(0x21, 0xF9, 4, (1 << 2) | 1);
+    at = out.length;
+    out.push(delay & 255, delay >> 8, 255, 0, 0x2C, x0 & 255, x0 >> 8, y0 & 255, y0 >> 8, bw & 255, bw >> 8, bh & 255, bh >> 8, 0, 8);
+    gifLzw(idx, show, w, x0, y0, bw, bh, P.dist, tol, data);
     for (let i = 0; i < data.length; i += 255) { const n = Math.min(255, data.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(data[i + j]); }
     out.push(0);
   }
@@ -2648,48 +2699,42 @@ function recordScenes(scenes) {
 }
 // is anything on the face moving by itself (code, frame animations)?
 function faceMoves() { return !!((project.userCode || '').trim() || (project.userCodeBefore || '').trim()) || elements().some((e) => (e.kind === 'IMG_ANIM' || (e.kind === 'LOOP' && e.loop && e.show !== 'aod')) && e.visible !== false); }
+// does its code play a .loop movie? Then every waking has an opening worth showing
+function faceWakes() { return !!(project.userCode || '').trim() && loopRecords().length > 0; }
 // frames: the scenes' frames, `per` of them per scene. fx: { fade: cross-fade steps between scenes, fadeMs: length of the whole fade, aod: the always-on frame
-// (shown last, held holdMs), loop: also fade from the last frame back to the first }. A fade step is a blend of two neighbouring frames, so it
-// costs a whole frame: when the GIF is over the console's 1 MB the ladder gives up colours first, then fade steps, then the length of each clip.
-function fitGif(frames, dt, firstKeep = 8, per = 1, fx = {}) {
-  const d = dev(), LIM = 1000 * 1024, F = fx.fade || 0;
-  const clone = (f, mask) => {
-    const o = new ImageData(new Uint8ClampedArray(f.data), f.width, f.height), a = o.data;
-    if (mask !== 0xFF) for (let i = 0; i < a.length; i += 4) { a[i] &= mask; a[i + 1] &= mask; a[i + 2] &= mask; }
-    if (f.delayMs) o.delayMs = f.delayMs;
-    return o;
-  };
-  const blend = (x, y, t, ms) => { const o = new ImageData(x.width, x.height), X = x.data, Y = y.data, O = o.data; for (let i = 0; i < O.length; i++) O[i] = X[i] + (Y[i] - X[i]) * t; o.delayMs = ms; return o; };
+// (shown last, held holdMs), loop: also fade from the last frame back to the first, wake: every scene is a waking, which begins with a cut }. The console
+// takes less than 1 MB: what gives way is a list of tries, [scenes, frames of each, fade steps, tol], from the best to the smallest.
+function fitGif(frames, dt, per = 1, fx = {}) {
+  const d = dev(), LIM = 980000, F = fx.fade || 0, S = Math.ceil(frames.length / per);
+  const P = gifPalette(fx.aod ? [...frames, fx.aod] : frames), known = new Map();
+  const pic = (f, ms) => { if (!known.has(f)) known.set(f, gifIndex(f, P)); return { idx: known.get(f), ms }; };
+  const blend = (x, y, t) => { const o = new ImageData(x.width, x.height), X = x.data, Y = y.data, O = o.data; for (let i = 0; i < O.length; i++) O[i] = X[i] + (Y[i] - X[i]) * t; return o; };
   // the final sequence: n frames of every scene, a cross-fade between neighbours, the always-on frame last
-  const assemble = (n, fadeN, mask) => {
-    const clips = [];
-    for (let s = 0; s * per < frames.length; s++) clips.push(frames.slice(s * per, s * per + Math.min(n, per)).map((f) => clone(f, mask)));
-    if (fx.aod) { const a = clone(fx.aod, mask); a.delayMs = fx.holdMs || dt; clips.push([a]); }
-    const out = [];
+  const assemble = (scenes, n, fadeN) => {
+    const clips = [], out = [];
+    for (let s = 0; s < scenes; s++) clips.push(frames.slice(s * per, s * per + n).map((f) => ({ f, ms: dt })));
+    if (fx.wake) out.push(pic(clips[scenes - 1][n - 1].f, 1000));   // the face may be empty when it wakes: the picture a list shows is a finished one
+    if (fx.aod) clips.push([{ f: fx.aod, ms: fx.holdMs || dt }]);
     clips.forEach((c, i) => {
-      out.push(...c);
-      if (fadeN && (i + 1 < clips.length || fx.loop)) {
-        const nxt = clips[(i + 1) % clips.length];
-        for (let k = 1; k <= fadeN; k++) out.push(blend(c[c.length - 1], nxt[0], k / (fadeN + 1), Math.round((fx.fadeMs || 240) / fadeN)));   // the whole fade takes fadeMs, in however many steps fit
-      }
+      for (const x of c) out.push(pic(x.f, x.ms));
+      if (!fadeN || (i + 1 === clips.length && !fx.loop)) return;
+      for (let k = 1; k <= fadeN; k++) out.push({ idx: gifIndex(blend(c[c.length - 1].f, clips[(i + 1) % clips.length][0].f, k / (fadeN + 1)), P), ms: (fx.fadeMs || 240) / fadeN });   // the whole fade takes fadeMs, in however many steps fit
     });
     return out;
   };
-  let use = null, gif = null, delay = dt;
-  const enc = (n, fadeN, mask) => { use = assemble(n, fadeN, mask); gif = gifEncode(use, d.w, d.h, delay); return gif.length <= LIM; };
-  // What gives way first, in this order: some colours (down to 4 bits), then the length of each clip of a moving face (its first frames only, never a
-  // coarser step), then fade steps (3, 2, 1), then more colours, and the fade only last. The fade and the always-on frame are what was asked for.
-  let n = per, ok = enc(per, F, 0xFF);
-  for (const m of [0xF8, 0xF0]) if (!ok) ok = enc(per, F, m);
-  while (!ok && per > 1 && n > 10) { n = Math.max(10, Math.floor(n * 0.8)); ok = enc(n, F, 0xF0); }
-  for (const fn of [...new Set([Math.min(F, 2), Math.min(F, 1)])]) if (!ok && fn < F) ok = enc(n, fn, 0xF0);
-  for (const m of [0xE0, 0xC0]) if (!ok) ok = enc(n, Math.min(F, 1), m);
-  if (!ok) ok = enc(n, 0, 0xC0);
-  // the last resort (stills): drop every other frame (down to firstKeep), then keep dropping (down to 4)
-  while (gif.length > LIM && use.length > firstKeep) { use = use.filter((_, i) => i % 2 === 0); delay *= 2; gif = gifEncode(use, d.w, d.h, delay); }
-  while (gif.length > LIM && use.length > 4) { use = use.filter((_, i) => i % 2 === 0); delay *= 2; gif = gifEncode(use, d.w, d.h, delay); }
+  const cut = (k) => Math.max(1, Math.round(per * k)), two = Math.min(S, 2);
+  const tries = fx.wake
+    ? [[S, per, 0, 0], [S, per, 0, 8], [S, per, 0, 15], [S, per, 0, 20], [S, cut(0.89), 0, 22], [two, per, 0, 15], [two, per, 0, 20], [two, cut(0.89), 0, 20], [two, cut(0.89), 0, 26], [two, cut(0.7), 0, 28], [two, cut(0.5), 0, 34], [1, cut(0.7), 0, 34]]
+    : [[S, per, F, 0], [S, per, F, 8], [S, per, F, 15], [S, cut(0.8), F, 15], [S, cut(0.65), F, 20], [S, cut(0.5), F, 20], [S, cut(0.5), Math.min(F, 1), 26], [S, cut(0.5), 0, 34], [Math.ceil(S / 2), cut(0.5), 0, 34], [two, cut(0.5), 0, 34]];
+  // the first try that fits, by halves (each one is smaller than the one before); the last one is taken as it is
+  let gif = null, pics = null, used = null;
+  for (let lo = 0, hi = tries.length - 1; lo <= hi;) {
+    const mid = gif ? (lo + hi) >> 1 : 0, t = tries[mid], p = assemble(t[0], t[1], t[2]), g = gifEncode(p, d.w, d.h, P, t[3]), fits = g.length <= LIM;
+    if (fits || mid === tries.length - 1 || !gif) { gif = g; pics = p; used = t; }
+    if (fits) hi = mid - 1; else lo = mid + 1;
+  }
   let s = ''; for (let i = 0; i < gif.length; i += 0x8000) s += String.fromCharCode.apply(null, gif.subarray(i, i + 0x8000));
-  return { base64: btoa(s), frames: use.length, bytes: gif.length, delay, fade: F, aod: !!fx.aod };
+  return { base64: btoa(s), frames: pics.length, scenes: used[0], bytes: gif.length, delay: dt, fade: used[2], tol: used[3], aod: !!fx.aod };
 }
 
 // ---- showcase GIF: the face's features in a loop: times of day, dates, colour themes, languages, complication choices ----
@@ -2761,10 +2806,12 @@ function showcaseScenes() {
 }
 // The showcase: every scene (time of day, date, theme, language, complication choices, readings) runs the face's own code on its own virtual clock
 // and contributes a short smooth clip (about 13 fps, so motion reads as motion, not as a slideshow); a face that does not move contributes one still.
+// (the opening after a waking is the show of a face that plays a movie in its code: those give a few wakings, each from its first moment, at the movie's 16 fps)
 function captureShowcaseGif(sceneMs = 1500) {
-  const moving = faceMoves();
-  const dt = moving ? 75 : sceneMs, per = moving ? Math.round(sceneMs / dt) : 1, warm = moving ? 2000 : 0;
-  const scenes = showcaseScenes().map((view) => ({
+  const moving = faceMoves(), movie = faceWakes();
+  if (movie) sceneMs = 4500;
+  const dt = movie ? 62.5 : moving ? 75 : sceneMs, per = moving ? Math.round(sceneMs / dt) : 1, warm = moving && !movie ? 2000 : 0;
+  const scenes = showcaseScenes().filter((_, k) => !movie || (k < 8 && k % 2 === 0)).map((view) => ({
     start: new Date(view.date.year, view.date.month - 1, view.date.day, view.clock.h, view.clock.m, view.clock.s),
     warm, frames: per, dt, restart: true, view,
   }));
@@ -2772,7 +2819,7 @@ function captureShowcaseGif(sceneMs = 1500) {
   // a face with its own always-on design ends with it (the last scene's time and data), so the loop shows what the watch dims to
   const d = dev(), hasAod = elements().some((e) => e.visible !== false && (e.show === 'aod' || e.show === 'both'));
   const aod = hasAod ? composePreviewCanvas(true, { ...scenes[scenes.length - 1].view, state: 'aod' }).getContext('2d').getImageData(0, 0, d.w, d.h) : null;
-  return fitGif(frames, dt, scenes.length * per, per, { fade: 3, fadeMs: 240, aod, holdMs: sceneMs, loop: true });
+  return fitGif(frames, dt, per, { fade: movie ? 0 : 3, fadeMs: 240, aod, holdMs: 1500, loop: true, wake: movie });
 }
 
 // ----------------------------------------------------------------- layers --
@@ -8032,7 +8079,7 @@ function codeRunAnimate(e, cfg) {
   return 1;
 }
 // a watch widget as the code sees it, backed by a layer (or by nothing, for widgets the code makes itself)
-function codeRunStub(e) {
+function codeRunStub(e, ov) {
   const store = {};
   const apply = (k, v) => {
     if (k === 'MORE' && v && typeof v === 'object') { for (const key of Object.keys(v)) apply(key, v[key]); return; }
@@ -8062,7 +8109,7 @@ function codeRunStub(e) {
     addEventListener() {},
     removeEventListener() {},
     createWidget(type, opts) { return codeRunStub(null); },
-    __layer: e,
+    __layer: e, __ov: ov || null,
   };
   // anything else the code calls on a widget (a CANVAS's drawRect / drawPoly / clear / setPaint …) is accepted and does nothing here:
   // the editor does not draw widgets made in code, but the code must keep running past them
@@ -8083,9 +8130,11 @@ function codeRunCanvas(run, opts, guard) {
   const fillCol = (o, def) => codeRunHex(o.color != null ? o.color : def != null ? def : paint.color);     // an omitted colour is the setPaint brush (drawPoly: white), as on the watch
   const ell = (o, rx, ry) => { g.beginPath(); g.ellipse(o.center_x, o.center_y, Math.max(0, rx), Math.max(0, ry), 0, 0, Math.PI * 2); };
   const arc = (o, pie) => { const a0 = (+o.start_angle || 0) * Math.PI / 180, a1 = (+o.end_angle || 0) * Math.PI / 180; g.beginPath(); if (pie) g.moveTo(o.center_x, o.center_y); g.ellipse(o.center_x, o.center_y, Math.max(0, o.radius_x), Math.max(0, o.radius_y), 0, a0, a1); if (pie) g.closePath(); };
+  const edge = run.movie ? 1 : 0;   // the watch paints the last column and row of a rectangle too, and a movie counts on it
   const w = {
+    __ov: ov,
     setPaint: (p) => { paint = { ...paint, ...(p || {}) }; },
-    drawRect: done((o) => { g.fillStyle = fillCol(o); g.fillRect(o.x1, o.y1, o.x2 - o.x1, o.y2 - o.y1); }),
+    drawRect: done((o) => { g.fillStyle = fillCol(o); g.fillRect(o.x1, o.y1, o.x2 - o.x1 + edge, o.y2 - o.y1 + edge); }),
     strokeRect: done((o) => { g.strokeStyle = codeRunHex(o.color != null ? o.color : paint.color); g.lineWidth = paint.line_width; g.strokeRect(o.x1, o.y1, o.x2 - o.x1, o.y2 - o.y1); }),
     drawCircle: done((o) => { g.fillStyle = fillCol(o); g.beginPath(); g.arc(o.center_x, o.center_y, Math.max(0, o.radius), 0, Math.PI * 2); g.fill(); }),
     strokeCircle: done((o) => { g.strokeStyle = codeRunHex(o.color != null ? o.color : paint.color); g.lineWidth = paint.line_width; g.beginPath(); g.arc(o.center_x, o.center_y, Math.max(0, o.radius), 0, Math.PI * 2); g.stroke(); }),
@@ -8140,6 +8189,7 @@ function codeRunText(run, opts) {
 function codeRunOverlays(ctx, under, mode) {
   const run = codeRun; if (!run || !run.overlays || !run.overlays.length || (mode || previewMode) !== 'normal') return;
   for (const ov of run.overlays) {
+    if (ov.kind === 'layer') { if (!under && ov.e.visible !== false) { ctx.save(); try { drawElement(ctx, ov.e); } catch (err) { /* as for the layers */ } ctx.restore(); } continue; }
     if (!ov.visible || !!ov.under !== !!under) continue;
     if (ov.kind === 'canvas') { ctx.save(); ctx.globalAlpha = ov.alpha; ctx.drawImage(ov.c, ov.x, ov.y); ctx.restore(); continue; }
     ctx.save(); ctx.fillStyle = codeRunHex(ov.color); ctx.font = `${ov.size}px system-ui, sans-serif`; ctx.textBaseline = 'top';
@@ -8149,12 +8199,35 @@ function codeRunOverlays(ctx, under, mode) {
     ctx.restore();
   }
 }
+// beside a movie: a picture, time or date widget the code makes itself, as a layer that lies over what was made before it
+function codeRunWidget(type, o) {
+  const pic = (v) => String(v).replace(/^images\//, ''), at = (x, y) => ({ x: Math.round(+x || 0), y: Math.round(+y || 0), codeMade: true });
+  if (type === 'IMG' && o.src) return newElement('IMG', { ...at(o.x, o.y), src: pic(o.src) });
+  if (type === 'IMG_WEEK' && o.week_en) return newElement('IMG_WEEK', { ...at(o.x, o.y), images: o.week_en.map(pic) });
+  for (const part of type === 'IMG_TIME' ? ['hour', 'minute', 'second'] : type === 'IMG_DATE' ? ['day', 'month'] : []) {
+    const list = o[part + '_array'] || o[part + '_en_array'];
+    if (list) return newElement(type, { ...at(o[part + '_startX'], o[part + '_startY']), part, images: list.map(pic), zero: o[part + '_zero'] ? 1 : 0, space: +o[part + '_space'] || 0, alignH: 'LEFT' });
+  }
+  return null;
+}
+// the files of the package as the code reads them: loops/<name>.bin is the movie of the .loop file (core/loops.js watchLoopName)
+function codeRunFiles() {
+  const open = new Map(), nameOf = (r) => 'loops/' + r.name.replace(/\.loop$/i, '').replace(/[^\w-]+/g, '_') + '.bin';
+  let id = 0;
+  return {
+    openAssetsSync: ({ path }) => { const r = [...projectLoops.values()].find((x) => nameOf(x) === path); if (!r) return -1; open.set(++id, r.bytes); return id; },
+    readSync: ({ fd, buffer, options: o = {} }) => { const at = o.position || 0, b = open.get(fd).subarray(at, at + (o.length == null ? buffer.byteLength : o.length)); new Uint8Array(buffer, o.offset || 0, b.length).set(b); return b.length; },
+    closeSync: ({ fd }) => { open.delete(fd); return 0; },
+  };
+}
 // what a few watch modules give the code in the editor
 function codeRunModule(name) {
   const quiet = new Proxy(function () {}, { get: () => quiet, apply: () => 0, construct: () => quiet });
+  const real = !codeRun || !codeRun.movie ? null : name === '@zos/fs' ? codeRunFiles() : name === './loop-decoder' ? loopLib : null;
+  if (real) return new Proxy(real, { get: (t, k) => (k in t ? t[k] : quiet) });
   if (name === '@zos/sensor') {
     class Time {
-      getSeconds() { return new Date().getSeconds(); } getMinutes() { return new Date().getMinutes(); } getHours() { return new Date().getHours(); }
+      getSeconds() { return new Date().getSeconds(); } getMinutes() { return new Date().getMinutes(); } getHours() { return new Date().getHours(); } getFormatHour() { return new Date().getHours(); }
       getDate() { return new Date().getDate(); } getDay() { return new Date().getDay(); } getMonth() { return new Date().getMonth() + 1; } getFullYear() { return new Date().getFullYear(); }
       onPerMinute() {} onPerSecond() {} onPerDay() {}
     }
@@ -8184,12 +8257,13 @@ function codeLayout() {
   }
   return out;
 }
-function startCodeRun() {
+// A face that plays a .loop movie gets the real movie, and its preview-only layers are missing as on the watch; stand: it did not start, show those instead.
+function startCodeRun(stand) {
   if (!project || codeRun) return;
   const before = project.userCodeBefore || '', code = project.userCode || '';
   if (!code.trim() && !before.trim()) { status('There is no code to run: add some under Watchface ▸ Code of your own…', true); return; }
   // userCodeBefore runs first on the watch (before the layers), so what it makes is drawn under the layers here too
-  codeRun = { touched: new Map(), picks: new Map(), timers: new Set(), made: new Set(), buttons: [], raf: 0, phase: before.trim() ? 'before' : 'main' };
+  codeRun = { touched: new Map(), picks: new Map(), timers: new Set(), made: new Set(), buttons: [], raf: 0, phase: before.trim() ? 'before' : 'main', movie: stand !== true && loopRecords().length > 0 };
   const run = codeRun;
   const report = (where, e) => { status(`Code (${where}): ${e && e.message ? e.message : e}`, true); try { console.error('[code]', where, e); } catch (x) { /* no console */ } };
   const guard = (f, where) => (...a) => { if (codeRun !== run) return; try { return f(...a); } catch (e) { report(where, e); } };
@@ -8198,7 +8272,7 @@ function startCodeRun() {
   // a preview-only still of what the code draws would sit under the real thing: hide it while the code runs
   for (const e of elements()) if (e.previewOnly) codeRunSet(e, 'visible', false);
   for (const e of elements()) {
-    if (!/^[A-Za-z_$][\w$]*$/.test(e.handle || '') || ['W', 'F'].includes(e.handle)) continue;
+    if (!/^[A-Za-z_$][\w$]*$/.test(e.handle || '') || ['W', 'F'].includes(e.handle) || (run.movie && e.previewOnly)) continue;
     W[e.handle] = e.kind === 'CANVAS' ? codeRunCanvas(run, { x: e.x, y: e.y, w: e.w, h: e.h, layer: e }, guard) : codeRunStub(e);
     const v = variantList(e);
     if (v) F[e.handle] = v.map((n) => `images/${n}`);
@@ -8207,12 +8281,14 @@ function startCodeRun() {
     prop: names({ MORE: 'MORE' }), widget: names({}), align: names({}), show_level: names({}), anim_status: names({}),
     event: names({}), data_type: names({}), text_style: names({}), system_status: names({}), edit_type: names({}),
     createWidget(type, opts) {
+      if (type === 'WIDGET_DELEGATE' && opts && run.movie) { run.wake = opts; return codeRunStub(null); }
       if (type === 'WIDGET_DELEGATE' && opts) { setTimeout(guard(() => opts.resume_call && opts.resume_call(), 'resume_call'), 0); return codeRunStub(null); }
       // a tap zone / button: remember where it is, a click on the preview runs its click_func
       if (type === 'BUTTON' && opts && opts.click_func) { run.buttons.push({ x: +opts.x || 0, y: +opts.y || 0, w: +opts.w || 0, h: +opts.h || 0, fn: guard(opts.click_func, 'click_func') }); return codeRunStub(null); }
       // a CANVAS or TEXT the code makes itself is drawn on top of the preview (render ▸ codeRunOverlays), gone again on Stop
       if (type === 'CANVAS' && opts) return codeRunCanvas(run, opts, guard);
       if (type === 'TEXT' && opts) return codeRunText(run, opts);
+      if (run.movie) { const e = codeRunWidget(type, opts || {}); if (e) { const ov = { kind: 'layer', e }; (run.overlays = run.overlays || []).push(ov); codeRunRender(); return codeRunStub(e, ov); } }
       // a picture the code makes itself (a game's tiles and sprites) is drawn as a temporary layer on top, gone again on Stop
       if (type === 'IMG' && opts && opts.src) {
         const e = newElement('IMG', { name: 'Code picture', x: Math.round(+opts.x || 0), y: Math.round(+opts.y || 0), src: String(opts.src).replace(/^images\//, ''), codeMade: true });
@@ -8224,7 +8300,10 @@ function startCodeRun() {
       return codeRunStub(null);
     },
     deleteWidget(w) {
+      const ov = w && w.__ov;
+      if (ov) { run.overlays = (run.overlays || []).filter((x) => x !== ov); if (ov.layer) run.layerCanvases.delete(ov.layer); codeRunRender(); return; }
       const e = w && w.__layer;
+      if (e && run.movie) { codeRunSet(e, 'visible', false); return; }   // a layer of the face: back again on Stop
       if (!e || !run.made.has(e)) return;
       run.made.delete(e);
       const i = project.elements.indexOf(e);
@@ -8250,7 +8329,9 @@ function startCodeRun() {
     const body = '(function () {\n' + codeRunImports(project.userImports) + '\n' + (before.trim() ? before + '\n;__dcMain();\n' : '') + code + '\n})()';
     const fn = new Function('ui', 'px', 'pxv', 'A', 'W', 'F', 'LAYOUT', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout', '__mod', 'timer', 'hmUI', 'console', '__dcMain', body);
     fn(ui, px, pxv, A, W, F, LAYOUT, timers.setInterval, timers.setTimeout, timers.clearInterval, timers.clearTimeout, codeRunModule, undefined, undefined, codeConsole, () => { run.phase = 'main'; });
-  } catch (e) { report('start', e); }
+    // a movie starts as at a waking of the watch: out of view, then in view again
+    if (run.wake) { guard(() => run.wake.pause_call && run.wake.pause_call(), 'pause_call')(); guard(() => run.wake.resume_call && run.wake.resume_call(), 'resume_call')(); }
+  } catch (e) { report('start', e); if (run.movie) { stopCodeRun(); startCodeRun(true); return; } }
   syncRunButton();
   status('Code is running in the preview. Stop it to get your layers back as they were.');
 }
@@ -9132,9 +9213,10 @@ $('btnBuild').onclick = async () => {
   }
   try {   // the feature showcase: times of day, themes, languages, complications
     appendLog('Recording the showcase GIF…');
+    await new Promise((r) => setTimeout(r, 50));   // the line shows before the work begins
     const g = captureShowcaseGif();
     payload.showcaseBase64 = g.base64;
-    appendLog(`  ${g.frames} scenes, ${Math.round(g.bytes / 1024)} KB`);
+    appendLog(`  ${g.scenes} scenes, ${g.frames} pictures, ${Math.round(g.bytes / 1024)} KB`);
   } catch (err) { appendLog('  could not record the showcase: ' + (err && err.message ? err.message : err)); }
   const res = await API.buildZeus(payload);
   lastLogPath = res.outDir || null;

@@ -3096,6 +3096,24 @@ app.whenReady().then(async () => {
       const bin = fs.readFileSync(path.join(out, 'assets', 'bip-max', 'loops', 'lamp.bin')), want = loops.parseLoop(loops.presetFile('lamp')).movie;
       check('a living background is exported with its file and the decoder', js.includes("import { playLoop } from './loop-player'") && js.includes("file: 'loops/lamp.bin'") && bin.equals(want)
         && ['loop-player.js', 'loop-decoder.js'].every((f) => fs.existsSync(path.join(out, 'watchface', 'bip-max', f))), `${bin.length} bytes`);
+      // a face whose own code plays the movie: the preview and the showcase run it for real, the stand-in layer is for the editor only
+      const lc = path.join(SCRATCH, 'loops-code');
+      const m = await run(`
+        await createProject('Own movie', 'bip-max', 'blank');
+        await applyPreset('loop:lamp');
+        const e = elements().find((x) => x.kind === 'LOOP'); e.show = 'aod';
+        project.elements.push(newElement('FILL_RECT', { x: 0, y: 0, w: 50, h: 50, handle: 'stand', previewOnly: true }));
+        project.userImports = "import { openAssetsSync, readSync, closeSync } from '@zos/fs'\\nimport { createLoop, headOf, textOf } from './loop-decoder'";
+        project.userCode = "let c = null, t = null\\nconst file = { read(buffer, at, length) { const fd = openAssetsSync({ path: 'loops/lamp.bin', flag: 0 }); if (!(fd >= 0)) throw new Error('no file'); readSync({ fd, buffer, options: { offset: 0, length, position: at } }); closeSync({ fd }); return buffer } }\\nconst stop = () => { clearTimeout(t); if (c) ui.deleteWidget(c); c = null }\\nconst open = () => { if (W.stand) throw new Error('stand-in'); if (c) return; c = ui.createWidget(ui.widget.CANVAS, { x: 0, y: 0, w: 432, h: 514 }); const len = headOf(file.read(new ArrayBuffer(8), 0, 8)), loop = createLoop(file, textOf(file.read(new ArrayBuffer(len), 8, len)), 8 + len, c, { w: 432, h: 514 }, Math.random, { speed: 1, colour: -1 }); loop.begin(); const tick = () => { t = setTimeout(tick, loop.step()) }; tick() }\\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: open, pause_call: stop })\\nopen()";
+        const shot = () => composePreviewCanvas(false).getContext('2d').getImageData(0, 0, 432, 514).data;
+        const diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n++; return n; };
+        startCodeRun(); const canvases = (codeRun.overlays || []).length, one = shot(); await new Promise((r) => setTimeout(r, 700)); const moved = diff(one, shot()); stopCodeRun();
+        const g = captureShowcaseGif(), still = elements().every((x) => x.visible !== false);
+        const ex = await API.exportZeus({ project, images: await exportImagesPayload(), fonts: fontRecords(), loops: loopRecords(), previewBase64: composePreviewB64(), outDir: ${JSON.stringify(lc)} });
+        return { canvases, moved, still, scenes: g.scenes, pictures: g.frames, bytes: g.bytes, head: atob(g.base64.slice(0, 8)), err: ex.error };`);
+      check('own code plays its movie in the preview and in showcase.gif', m.canvases === 1 && m.moved > 500 && m.still && m.scenes >= 1 && m.pictures > 30 && m.bytes < 1e6 && m.head === 'GIF89a', JSON.stringify(m));
+      check('own code that reads a movie is exported with the decoder beside it', ['index.js', 'loop-decoder.js'].every((f) => fs.existsSync(path.join(lc, 'watchface', 'bip-max', f)))
+        && fs.existsSync(path.join(lc, 'assets', 'bip-max', 'loops', 'lamp.bin')), m.err || '');
       const c = await run(`
         const move = (n) => Array.from({ length: n }, (_, k) => { const p = new Uint8Array(LW * LH * 3).fill(20); const x = Math.round(180 + 120 * Math.sin(k / 6)); for (let y = 90; y < 150; y++) for (let i = x; i < x + 60; i++) { p[(y * LW + i) * 3] = 240; p[(y * LW + i) * 3 + 1] = 120; } return p; });
         const cv = document.createElement('canvas'); cv.width = 480; cv.height = 571; const still = new Uint8Array(await (await new Promise((ok) => cv.toBlob(ok, 'image/jpeg'))).arrayBuffer());

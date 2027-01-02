@@ -897,6 +897,10 @@ or installing stops the run first). It is your own code running in the editor, s
 else deserves a read before you press it. The final word is still the watch: the stand-in cannot tell you which calls the firmware
 accepts (for instance `MORE` does not move an animation there, `Y` does). Samples: `sample-watchfaces/bip-6/tetris-live`.
 
+A face with a living background file (`.loop`) whose code plays the movie itself gets the real thing: `@zos/fs` reads `loops/<name>.bin`, `./loop-decoder` is the
+watch's own file, pictures, time and date widgets the code makes are drawn in the order they were made, and its *Preview only* layers are missing from `W` as on the
+watch. It starts as at a waking (`pause_call`, then `resume_call`), and `showcase.gif` films a few of those wakings. If the code throws at the start, the stand-ins show.
+
 ## Updates
 
 The installed app checks `github.com/calinhoria/dialcraft` releases (electron-updater, `core/updater.js`) a few seconds after
