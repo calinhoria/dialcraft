@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec uv run -q --with numpy --with scipy --with pillow --with opencv-python-headless python "$@"

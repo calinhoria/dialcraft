@@ -1,0 +1,1418 @@
+{
+  "version": 1,
+  "name": "Pop-Up Book",
+  "device": "bip-max",
+  "appId": 2898934,
+  "vender": "dialcraft",
+  "description": "Folded paper digits spring up from the page of a pop-up book: four ways to unfold, other colours every time.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gDigits": "Paper digits",
+    "gLive": "Living digits",
+    "gShadows": "Shadows",
+    "gClouds": "Clouds",
+    "gDate": "Date",
+    "gAod": "Digits AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "elmyeeimwf24f",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_movie_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Movie (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "popup.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_page",
+      "kind": "IMG",
+      "name": "Page",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "page.png"
+    },
+    {
+      "id": "el_cloud_1",
+      "kind": "IMG",
+      "name": "Cloud 1",
+      "x": 0,
+      "y": 90,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 83,
+      "h": 68,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "cloud0",
+      "src": "cloud_0.png"
+    },
+    {
+      "id": "el_cloud_2",
+      "kind": "IMG",
+      "name": "Cloud 2",
+      "x": 341,
+      "y": 214,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClouds",
+      "alpha": 255,
+      "w": 75,
+      "h": 63,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "cloud1",
+      "src": "cloud_1.png"
+    },
+    {
+      "id": "el_shadow_1",
+      "kind": "IMG",
+      "name": "Shadow 1",
+      "x": 32,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gShadows",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "shade0",
+      "src": "shade_1_0.png"
+    },
+    {
+      "id": "el_shadow_2",
+      "kind": "IMG",
+      "name": "Shadow 2",
+      "x": 216,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gShadows",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "shade1",
+      "src": "shade_0_0.png"
+    },
+    {
+      "id": "el_shadow_3",
+      "kind": "IMG",
+      "name": "Shadow 3",
+      "x": 32,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gShadows",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "shade2",
+      "src": "shade_0_0.png"
+    },
+    {
+      "id": "el_shadow_4",
+      "kind": "IMG",
+      "name": "Shadow 4",
+      "x": 216,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gShadows",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "shade3",
+      "src": "shade_9_0.png"
+    },
+    {
+      "id": "el_paper_1",
+      "kind": "IMG",
+      "name": "Paper 1",
+      "x": 32,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit0",
+      "src": "paper_0_1.png"
+    },
+    {
+      "id": "el_paper_2",
+      "kind": "IMG",
+      "name": "Paper 2",
+      "x": 216,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit1",
+      "src": "paper_1_0.png"
+    },
+    {
+      "id": "el_paper_3",
+      "kind": "IMG",
+      "name": "Paper 3",
+      "x": 32,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit2",
+      "src": "paper_2_0.png"
+    },
+    {
+      "id": "el_paper_4",
+      "kind": "IMG",
+      "name": "Paper 4",
+      "x": 216,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit3",
+      "src": "paper_3_9.png"
+    },
+    {
+      "id": "el_hour_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Hour (preview only)",
+      "x": 32,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "preview_0__src.png",
+        "preview_1__src.png",
+        "preview_2__src.png",
+        "preview_3__src.png",
+        "preview_4__src.png",
+        "preview_5__src.png",
+        "preview_6__src.png",
+        "preview_7__src.png",
+        "preview_8__src.png",
+        "preview_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "hourPreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 32,
+      "y": 22,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Minute (preview only)",
+      "x": 32,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "preview_0__src.png",
+        "preview_1__src.png",
+        "preview_2__src.png",
+        "preview_3__src.png",
+        "preview_4__src.png",
+        "preview_5__src.png",
+        "preview_6__src.png",
+        "preview_7__src.png",
+        "preview_8__src.png",
+        "preview_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "minutePreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 32,
+      "y": 238,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_fold_1",
+      "kind": "CANVAS",
+      "name": "Fold 1",
+      "x": 32,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "fold0"
+    },
+    {
+      "id": "el_fold_2",
+      "kind": "CANVAS",
+      "name": "Fold 2",
+      "x": 216,
+      "y": 22,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "fold1"
+    },
+    {
+      "id": "el_fold_3",
+      "kind": "CANVAS",
+      "name": "Fold 3",
+      "x": 32,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "fold2"
+    },
+    {
+      "id": "el_fold_4",
+      "kind": "CANVAS",
+      "name": "Fold 4",
+      "x": 216,
+      "y": 238,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "fold3"
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 109,
+      "y": 459,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 239,
+      "y": 459,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 109,
+      "y": 459,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ]
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 239,
+      "y": 459,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    }
+  ],
+  "images": [
+    {
+      "name": "page.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "paper_0_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_0_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_1_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_2_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_3_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_4_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_5_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_6_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "paper_7_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_0_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_0_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_0_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_1_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_1_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_1_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_2_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_2_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_2_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_3_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_3_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_3_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_4_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_4_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_4_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_5_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_5_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_5_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_6_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_6_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_6_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_7_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_7_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_7_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_8_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_8_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_8_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_9_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_9_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "shade_9_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "cloud_0.png",
+      "width": 83,
+      "height": 68
+    },
+    {
+      "name": "cloud_1.png",
+      "width": 75,
+      "height": 63
+    },
+    {
+      "name": "aod_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_0__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_1__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_2__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_3__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_4__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_5__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_6__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_7__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_8__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_9__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "week_0.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_1.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_2.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_3.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_4.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_5.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_6.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "day_0.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_1.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_2.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_3.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_4.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_5.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_6.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_7.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_8.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_9.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 31,
+      "height": 42
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { Time as TfTime } from '@zos/sensor'\nimport { closeSync as tfClose, openAssetsSync as tfOpen, readSync as tfRead } from '@zos/fs'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction tfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = tfOpen({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = tfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { tfClose({ fd }) }\n    return buffer\n  } }\n}\n\n/**\n * Living digits with the colour as a variable: a .glow movie (tools/pack.py) holds for every digit some shows of five seconds, each with a quiet loop behind it, and one table of colours for every hue.\n * file: { read(buffer, at, length) }, c: four canvases, one for each digit, rnd: chance. No imports: the same file runs on the watch and in Node.\n */\nconst LG_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, LG_HOLE = { x: 0, y: 0, w: 0, h: 0 }\nfunction createGlow(file, set, start, hue, c, rnd) {\n  const each = set.show + set.loop, pieces = set.digits.length * set.shows * each, at = start + set.hues * 1024, data = at + (pieces + 1) * 4\n  const colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + hue * 1024, 1024)), stat = { rects: 0, spot: null }, white = set.white || 999, spot = { i: 0, x: 0, y: 0 }\n  const places = c.map((v) => ({ c: v, digit: null, show: -1, frame: 0, jump: 0, wait: 0, offs: null, bytes: null, colours }))\n  const wipe = (p) => { LG_HOLE.x = 0; LG_HOLE.y = 0; LG_HOLE.w = set.cell[0]; LG_HOLE.h = set.cell[1]; p.c.clear(LG_HOLE) }\n  return {\n    set, stat, places,\n    /** Another digit at a place: its picture is swept clean and one of its shows begins, never the one that another place plays or that was here before. */\n    show(i, digit, want, wait, from) { // want: the show it should play, if no other place with this digit has it, or a list of the only ones it may play; wait: pictures until it begins; from: the picture it begins with\n      const p = places[i]\n      if (p.digit === digit) return false\n      const free = []\n      for (let s = 0; s < set.shows; s++) if (!places.some((o) => o !== p && o.digit === digit && o.show === s)) free.push(s)\n      const may = Array.isArray(want) ? want.filter((s) => free.indexOf(s) >= 0) : null, s = may ? (may.length ? may[Math.floor(rnd() * may.length)] : want[0]) : free.indexOf(want) >= 0 ? want : free.length ? free[Math.floor(rnd() * free.length)] : 0, first = (set.digits.indexOf(digit) * set.shows + s) * each\n      p.digit = null; p.bytes = null; wipe(p)\n      const offs = new Uint32Array(file.read(new ArrayBuffer((each + 1) * 4), at + first * 4, (each + 1) * 4)), size = offs[each] - offs[0]\n      p.bytes = new Uint8Array(file.read(new ArrayBuffer(size), data + offs[0], size)); p.offs = offs; p.show = s; p.frame = from || 0; p.jump = 0; p.wait = wait || (may && !may.length ? 5 + i : 0); // the same show twice on the screen: not in step\n      p.digit = digit\n      return true\n    },\n    /** A place gets a colour of its own, whatever the others have. */\n    paint(i, h) { places[i].colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + h * 1024, 1024)) },\n    /** The next picture of every place. As few steps as possible: they are what costs time on the watch. */\n    step() {\n      const r = LG_RECT, h = LG_HOLE\n      stat.rects = 0; stat.spot = null\n      for (let i = 0; i < places.length; i++) {\n        const p = places[i]\n        if (p.digit === null || (p.wait > 0 && p.wait--)) continue\n        const D = p.bytes, v = p.c\n        let q = p.offs[p.frame] - p.offs[0], k = 0\n        const n = D[q] + D[q + 1] * 256\n        q += 2\n        for (const end = q + n * 5; q < end; q += 5) {\n          if ((k = D[q + 4]) === 255) { h.x = D[q]; h.y = D[q + 1]; h.w = D[q + 2] - h.x + 1; h.h = D[q + 3] - h.y + 1; v.clear(h) } else {\n            r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = p.colours[k]; v.drawRect(r)\n            if (k >= white && (!stat.spot || rnd() < 0.2)) { spot.i = i; spot.x = (r.x1 + r.x2) >> 1; spot.y = (r.y1 + r.y2) >> 1; stat.spot = spot } // a mirror that just flashed: a place for a star\n          }\n        }\n        stat.rects += n\n        if (++p.frame >= each) p.frame = set.show\n        if (p.jump) { p.frame = p.jump; p.jump = 0 } // over the empty pictures before its beginning\n      }\n      return 1000 / set.fps\n    },\n  }\n}\n",
+  "userCode": "// While the paper unfolds, the four canvases hold the whole digit: folds, light and shadow. When it stands, the movie sweeps its canvas clean and in the same moment the sharp paper picture W.digit0 .. W.digit3 shows. Every waking has other papers and another way to unfold. Anything that fails leaves the plain paper clock.\nconst puData = {\"movie\":\"popup.bin\",\"hues\":8,\"kinds\":4,\"end\":53,\"reds\":[0,5],\"x\":[32,216,32,216],\"y\":[22,22,238,238],\"w\":184,\"h\":216,\"clouds\":[[0,90,16],[341,214,16]]}, puClock = new TfTime(), puCell = { x: 0, y: 0, w: puData.w, h: puData.h }\nlet puPlay = null, puTimer = null, puOn = false, puDue = 0, puCount = 0, puLate = 0, puPace = 0, puHue = [-1, -1, -1, -1], puSeen = ['', '', '', ''], puKind = -1, puStep = [-1, -1, -1, -1], puSky = [-1, -1, -1, -1]\nconst puSay = (e) => console.log('pop-up: ' + ((e && e.message) || e))\nconst puPad = (n) => (n < 10 ? '0' + n : '' + n)\nconst puHour = () => { if (puClock.getFormatHour) return puClock.getFormatHour(); return puClock.getHours() } // 12 or 24 hours, as the watch is set\nconst puSee = (i, on) => W['digit' + i].setProperty(ui.prop.VISIBLE, on)\nconst puPick = (i) => { // a paper that no other digit has, not the one from before, and only one of coral and pink at a time\n  const free = []\n  for (let h = 0; h < puData.hues; h++) { let ok = h !== puHue[i]; for (let j = 0; j < 4; j++) if (j !== i && (puHue[j] === h || (puData.reds.indexOf(h) >= 0 && puData.reds.indexOf(puHue[j]) >= 0))) ok = false; if (ok) free.push(h) }\n  puHue[i] = free[Math.floor(Math.random() * free.length)]\n}\nconst puDigits = (all) => {\n  const s = puPad(puHour()) + puPad(puClock.getMinutes())\n  for (let i = 0; i < 4; i++) {\n    if (!all && puSeen[i] === s[i]) continue\n    if (!all) puPick(i) // at waking all four are already chosen\n    puSeen[i] = s[i]; W['digit' + i].setProperty(ui.prop.MORE, { x: puData.x[i], y: puData.y[i], src: 'images/paper_' + puHue[i] + '_' + s[i] + '.png' })\n    if (!puPlay) continue\n    puSee(i, false); W['shade' + i].setProperty(ui.prop.VISIBLE, false); puStep[i] = 0\n    puPlay.paint(i, puHue[i]); puPlay.show(i, s[i], [puKind], all ? i : 1) // at waking one after the other, a picture apart\n  }\n}\nconst puStand = () => { // the soft shadow comes in three steps while the paper settles; then the sharp paper, which has its own\n  for (let i = 0; i < 4; i++) {\n    if (puStep[i] > 3) continue\n    const f = puPlay.places[i].frame - 1, n = f >= puData.end ? 4 : Math.max(0, 4 - Math.ceil((puData.end - f) / 4))\n    if (n === puStep[i]) continue\n    const w = W['shade' + i]\n    if (n > 3) { puSee(i, true); w.setProperty(ui.prop.VISIBLE, false) } else { w.setProperty(ui.prop.MORE, { x: puData.x[i], y: puData.y[i], src: 'images/shade_' + puSeen[i] + '_' + (n - 1) + '.png' }); if (!puStep[i]) w.setProperty(ui.prop.VISIBLE, true) }\n    puStep[i] = n\n  }\n}\nconst puClouds = () => { // two paper clouds wander slowly to and fro\n  for (let j = 0; j < 2; j++) {\n    const a = puData.clouds[j], t = puCount / 16, x = Math.round(a[0] + a[2] * (1 - Math.cos(t / 3.2)) / 2), y = Math.round(a[1] + 3 * Math.sin(t * 1.3 + j * 2))\n    if (puSky[j] !== x || puSky[j + 2] !== y) { puSky[j] = x; puSky[j + 2] = y; W['cloud' + j].setProperty(ui.prop.MORE, { x, y }) }\n  }\n}\nconst puStop = () => { puOn = false; if (puTimer) clearTimeout(puTimer); puTimer = null }\nconst puPlain = () => { for (let i = 0; i < 4; i++) { puSee(i, true); W['shade' + i].setProperty(ui.prop.VISIBLE, false) } }\n// Out of view (screen off, an app open) the face holds nothing: the canvases and the movies go, an app that paints needs that memory.\nconst puRelease = () => { puStop(); puPlay = null; for (let i = 0; i < 4; i++) { const w = W['fold' + i]; W['fold' + i] = null; if (w) try { ui.deleteWidget(w) } catch (e) { puSay(e) } } }\nconst puTick = () => {\n  puTimer = null\n  if (!puOn) return\n  const now = Date.now()\n  let wait = 62\n  try {\n    if (puCount % 4 === 0) puDigits(false)\n    if (puPlay) { wait = puPlay.step(); puStand(); if (puCount % 2) puClouds() } else wait = 250\n  } catch (e) { puSay(e); puRelease(); puPlain(); puOn = true; wait = 250 }\n  puCount++\n  const late = now - puDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  puLate += ((late ? 1 : 0) - puLate) * 0.05\n  if (puLate > 0.3 && puPace < 125) { puPace += 4; puLate = 0 }\n  wait = Math.max(wait, puPace)\n  puDue = late ? now + wait : puDue + wait\n  puTimer = setTimeout(puTick, Math.max(1, puDue - Date.now()))\n}\nconst puOpen = () => {\n  if (W.hourPreview) { puPlain(); for (let i = 0; i < 4; i++) puSee(i, false); W.hourPreview.setProperty(ui.prop.VISIBLE, true); W.minutePreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie\n  if (puOn) return\n  try {\n    for (let i = 0; i < 4; i++) puPick(i)\n    puKind = puKind < 0 ? Math.floor(Math.random() * puData.kinds) : (puKind + 1 + Math.floor(Math.random() * (puData.kinds - 1))) % puData.kinds // never the same fold twice in a row\n    const c = []\n    for (let i = 0; i < 4; i++) {\n      const k = 'fold' + i\n      if (!W[k]) W[k] = ui.createWidget(ui.widget.CANVAS, { x: puData.x[i], y: puData.y[i], w: puData.w, h: puData.h, show_level: ui.show_level.ONLY_NORMAL })\n      W[k].clear(puCell); c.push(W[k])\n    }\n    const file = tfFile('loops/' + puData.movie), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    puPlay = createGlow(file, set, 8 + len, 0, c, Math.random)\n  } catch (e) { puSay(e); puRelease() }\n  puDigits(true); if (!puPlay) puPlain()\n  puOn = true; puCount = 0; puDue = Date.now(); puTimer = setTimeout(puTick, 1)\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: puOpen, pause_call: puRelease })\npuOpen()\n"
+}
