@@ -2,6 +2,7 @@
 import numpy as np, sys, os; from functools import lru_cache; from PIL import Image; from scipy.interpolate import PchipInterpolator, CubicSpline; from scipy.ndimage import map_coordinates, gaussian_filter1d as G1, median_filter
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../ink-windows/tools')); import paper
 CH, CW = 222, 184; X0, Y0, DW, DH = 12, 18, 160, 196
+if os.environ.get('WIDE'): CH, CW, X0, Y0 = 240, 240, 40, 32 # more room around the digit
 @lru_cache(None)
 def shape(c): o = np.zeros((CH, CW)); o[Y0 - 5:Y0 - 5 + 206, X0 - 8:X0 - 8 + 176] = paper.mask(c); return o
 ring = lambda x, y, a, b: [(x - a * np.cos(t), y - b * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 13)]

@@ -1,0 +1,900 @@
+{
+  "version": 1,
+  "name": "City Lights",
+  "device": "bip-max",
+  "appId": 2531958,
+  "vender": "dialcraft",
+  "description": "Every digit is a house at night: floor by floor the windows light up, never twice in the same way.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gDigits": "Digits",
+    "gLive": "Living digits",
+    "gDate": "Date",
+    "gAod": "Digits AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "elmyduu58n512",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_background",
+      "kind": "IMG",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "back",
+      "src": "back_0.png"
+    },
+    {
+      "id": "el_digit_1",
+      "kind": "IMG",
+      "name": "Digit 1",
+      "x": 44,
+      "y": 44,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 160,
+      "h": 196,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit0",
+      "src": "digit_0_1.png"
+    },
+    {
+      "id": "el_digit_2",
+      "kind": "IMG",
+      "name": "Digit 2",
+      "x": 228,
+      "y": 44,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 160,
+      "h": 196,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit1",
+      "src": "digit_0_0.png"
+    },
+    {
+      "id": "el_digit_3",
+      "kind": "IMG",
+      "name": "Digit 3",
+      "x": 44,
+      "y": 266,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 160,
+      "h": 196,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit2",
+      "src": "digit_0_0.png"
+    },
+    {
+      "id": "el_digit_4",
+      "kind": "IMG",
+      "name": "Digit 4",
+      "x": 228,
+      "y": 266,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 160,
+      "h": 196,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit3",
+      "src": "digit_0_9.png"
+    },
+    {
+      "id": "el_hour_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Hour (preview only)",
+      "x": 40,
+      "y": 40,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 16,
+      "images": [
+        "preview_0__src.png",
+        "preview_1__src.png",
+        "preview_2__src.png",
+        "preview_3__src.png",
+        "preview_4__src.png",
+        "preview_5__src.png",
+        "preview_6__src.png",
+        "preview_7__src.png",
+        "preview_8__src.png",
+        "preview_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "hourPreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 44,
+      "y": 44,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 24,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Minute (preview only)",
+      "x": 40,
+      "y": 262,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 16,
+      "images": [
+        "preview_0__src.png",
+        "preview_1__src.png",
+        "preview_2__src.png",
+        "preview_3__src.png",
+        "preview_4__src.png",
+        "preview_5__src.png",
+        "preview_6__src.png",
+        "preview_7__src.png",
+        "preview_8__src.png",
+        "preview_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "minutePreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 44,
+      "y": 266,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 24,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_live_digit_1",
+      "kind": "CANVAS",
+      "name": "Live digit 1",
+      "x": 40,
+      "y": 40,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "handle": "glow0"
+    },
+    {
+      "id": "el_live_digit_2",
+      "kind": "CANVAS",
+      "name": "Live digit 2",
+      "x": 224,
+      "y": 40,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "handle": "glow1"
+    },
+    {
+      "id": "el_live_digit_3",
+      "kind": "CANVAS",
+      "name": "Live digit 3",
+      "x": 40,
+      "y": 262,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "handle": "glow2"
+    },
+    {
+      "id": "el_live_digit_4",
+      "kind": "CANVAS",
+      "name": "Live digit 4",
+      "x": 224,
+      "y": 262,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "handle": "glow3"
+    },
+    {
+      "id": "el_cover_1",
+      "kind": "IMG",
+      "name": "Cover 1",
+      "x": 40,
+      "y": 40,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "cover0",
+      "src": "cover_1.png"
+    },
+    {
+      "id": "el_cover_2",
+      "kind": "IMG",
+      "name": "Cover 2",
+      "x": 224,
+      "y": 40,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "cover1",
+      "src": "cover_0.png"
+    },
+    {
+      "id": "el_cover_3",
+      "kind": "IMG",
+      "name": "Cover 3",
+      "x": 40,
+      "y": 262,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "cover2",
+      "src": "cover_0.png"
+    },
+    {
+      "id": "el_cover_4",
+      "kind": "IMG",
+      "name": "Cover 4",
+      "x": 224,
+      "y": 262,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 168,
+      "h": 204,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "cover3",
+      "src": "cover_9.png"
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 145,
+      "y": 473,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 233,
+      "y": 473,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 145,
+      "y": 473,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ]
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 233,
+      "y": 473,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    }
+  ],
+  "images": [
+    {
+      "name": "back_0.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "cover_0.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_0__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_0.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_1.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_1__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_1.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_2.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_2__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_2.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_3.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_3__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_3.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_4.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_4__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_4.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_5.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_5__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_5.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_6.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_6__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_6.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_7.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_7__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_7.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_8.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_8__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_8.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "cover_9.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "preview_9__src.png",
+      "width": 168,
+      "height": 204
+    },
+    {
+      "name": "digit_0_9.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "week_0.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "week_1.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "week_2.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "week_3.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "week_4.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "week_5.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "week_6.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "day_0.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_1.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_2.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_3.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_4.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_5.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_6.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_7.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_8.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_9.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 77,
+      "height": 30
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_0.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_1.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_2.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_3.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_4.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_5.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_6.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_7.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_8.png",
+      "width": 160,
+      "height": 196
+    },
+    {
+      "name": "aod_9.png",
+      "width": 160,
+      "height": 196
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { Time as TfTime } from '@zos/sensor'\nconst tfFile = null, headOf = null, textOf = null, createGlow = null // no movie in this face\n/**\n * Houses in the shape of digits: a window is one rectangle that changes its colour. No movie: which window lights up when, and in which colour, is chance. Same calls as createGlow, so the face code need not know.\n * d: { at: { digit: [window numbers] }, cols, pitch: [x, y], size: [w, h], from: [x, y], warm, tv, dark: [colours], floors }, c: four canvases, rnd: chance\n */\nconst LW_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, LW_HOLE = { x: 0, y: 0, w: 0, h: 0 }, LW_WHITE = 0xffeecc\nfunction createWindows(d, cell, c, rnd) {\n  const pick = (a) => a[Math.floor(rnd() * a.length)], stat = { rects: 0, spot: null }, END = 30, places = c.map((v) => ({ c: v, digit: null, frame: 0, jump: 0, at: null, lit: null, due: null, tv: null }))\n  const paint = (p, n, colour) => { const k = p.at[n], r = LW_RECT; r.x1 = d.from[0] + (k % d.cols) * d.pitch[0]; r.y1 = d.from[1] + Math.floor(k / d.cols) * d.pitch[1]; r.x2 = r.x1 + d.size[0] - 1; r.y2 = r.y1 + d.size[1] - 1; r.color = colour; p.c.drawRect(r); stat.rects++ }\n  return {\n    set: { fps: 16, show: 0 }, stat, places,\n    show(i, digit) { // a digit moves in: all windows dark, then floor by floor the lights go on\n      const p = places[i]\n      if (p.digit === digit) return false\n      const h = LW_HOLE, at = d.at[digit], due = []\n      h.w = cell[0]; h.h = cell[1]; p.c.clear(h); for (let f = 0; f <= END; f++) due.push([])\n      p.digit = digit; p.frame = 0; p.at = at; p.lit = []; p.tv = []; p.due = due\n      for (let n = 0; n < at.length; n++) {\n        const on = rnd() < 0.9, tv = on && rnd() < 0.06, f = Math.min(END - 2, 1 + Math.floor((d.floors - Math.floor(at[n] / d.cols)) * 1.15 + (i % 2) * 1.5 + rnd() * 4.2)), colour = tv ? pick(d.tv) : pick(d.warm)\n        due[0].push(n, pick(d.dark)); p.lit.push(on)\n        if (on) { due[f].push(n, LW_WHITE); due[f + 2].push(n, colour) }\n        if (tv) p.tv.push(n)\n      }\n      return true\n    },\n    step() {\n      stat.rects = 0\n      const who = Math.floor(rnd() * 4)\n      for (let i = 0; i < places.length; i++) {\n        const p = places[i]\n        if (p.digit === null) continue\n        if (p.frame <= END) { const q = p.due[p.frame]; for (let k = 0; k < q.length; k += 2) paint(p, q[k], q[k + 1]); if (p.frame === END) p.due = null; p.frame++; continue }\n        if (p.tv.length && rnd() < 0.3) { const n = pick(p.tv); if (p.lit[n]) paint(p, n, pick(d.tv)) } // a television flickers\n        if (i === who && rnd() < 0.35) { const n = Math.floor(rnd() * p.at.length); if (!p.lit[n]) { p.lit[n] = true; paint(p, n, pick(d.warm)) } else if (rnd() < 0.11) { p.lit[n] = false; paint(p, n, pick(d.dark)) } } // somebody comes home, somebody goes to bed\n      }\n      return 62.5\n    },\n  }\n}\n",
+  "userCode": "// The digits live: W.glow0 .. W.glow3 (the four Canvas layers) lie over the plain digits W.digit0 .. W.digit3. Every waking begins a new show by chance, in another colour if the face has more than one. Anything that fails here leaves the plain clock.\nconst lgData = {\"x\":[40,224,40,224],\"y\":[40,40,262,262],\"w\":168,\"h\":204,\"dx\":[4,4,4,4],\"dy\":[4,4,4,4],\"mirror\":1,\"lead\":[0,0,0,0],\"hues\":1,\"live\":{\"at\":{\"0\":[3,4,5,6,7,8,15,16,17,18,19,20,21,22,27,28,29,30,31,32,33,34,35,36,39,40,41,42,43,44,45,46,47,48,49,50,52,53,54,55,56,59,60,61,62,63,65,66,67,68,69,73,74,75,76,78,79,80,81,86,87,88,89,91,92,93,94,95,99,100,101,102,104,105,106,107,108,111,112,113,114,115,117,118,119,120,121,122,123,124,125,126,127,128,131,132,133,134,135,136,137,138,139,140,145,146,147,148,149,150,151,152,153,159,160,161,162,163,164],\"1\":[2,3,4,5,6,7,8,9,15,16,17,18,19,20,21,22,28,29,30,31,32,33,34,35,42,43,44,45,46,47,48,57,58,59,60,61,70,71,72,73,74,83,84,85,86,87,96,97,98,99,100,109,110,111,112,113,122,123,124,125,126,135,136,137,138,139,148,149,150,151,152,161,162,163,164,165],\"2\":[3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,44,45,46,47,48,49,50,54,55,59,60,61,62,63,71,72,73,74,75,76,83,84,85,86,87,88,95,96,97,98,99,100,107,108,109,110,111,112,119,120,121,122,123,124,125,126,127,128,131,132,133,134,135,136,137,138,139,140,141,143,144,145,146,147,148,149,150,151,152,153,154,156,157,158,159,160,161,162,163,164,165,166,167],\"3\":[1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,26,27,28,29,30,31,32,33,34,35,36,37,40,41,42,43,44,45,46,47,48,49,56,57,58,59,60,61,69,70,71,72,73,74,75,81,82,83,84,85,86,87,88,89,95,96,97,98,99,100,101,102,111,112,113,114,115,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,134,135,136,137,138,139,140,141,143,144,145,146,147,148,149,150,151,152,153,158,159,160,161,162,163,164,165],\"4\":[6,7,8,9,18,19,20,21,30,31,32,33,42,43,44,45,46,55,56,57,58,67,68,69,70,72,73,74,79,80,81,82,85,86,87,91,92,93,94,95,96,97,98,99,100,101,102,104,105,106,107,108,109,110,111,112,113,114,115,117,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,134,135,136,137,138,139,140,141,150,151,152,163,164,165],\"5\":[2,3,4,5,6,7,8,9,10,11,14,15,16,17,18,19,20,21,22,23,24,27,28,29,30,31,32,33,34,35,36,37,40,41,42,43,44,45,46,47,48,49,53,54,55,56,57,58,59,60,66,67,68,69,70,71,72,73,74,75,79,80,81,82,83,84,85,86,87,88,89,92,93,94,95,96,97,98,99,100,101,102,111,112,113,114,115,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,134,135,136,137,138,139,140,141,143,144,145,146,147,148,149,150,151,152,153,158,159,160,161,162,163,164,165],\"6\":[4,5,6,7,8,9,10,15,16,17,18,19,20,21,22,23,24,27,28,29,30,31,32,33,34,35,36,40,41,42,43,44,45,46,47,48,49,52,53,54,55,56,57,58,59,60,65,66,67,68,69,70,71,72,73,74,75,78,79,80,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100,101,102,104,105,106,107,108,112,113,114,115,117,118,119,120,121,124,125,126,127,128,131,132,133,134,135,136,137,138,139,140,141,145,146,147,148,149,150,151,152,153,159,160,161,162,163,164,165],\"7\":[0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,26,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,44,45,46,47,48,49,50,52,53,54,55,58,59,60,61,62,65,66,67,68,71,72,73,74,75,83,84,85,86,87,96,97,98,99,100,108,109,110,111,112,121,122,123,124,125,133,134,135,136,137,146,147,148,149,150,158,159,160,161,162],\"8\":[3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,46,47,48,49,50,52,53,54,55,56,59,60,61,62,63,66,67,68,69,70,71,72,73,74,75,79,80,81,82,83,84,85,86,87,88,91,92,93,94,95,96,97,98,99,100,101,102,104,105,106,107,108,112,113,114,115,117,118,119,120,121,124,125,126,127,128,130,131,132,133,134,135,136,137,138,139,140,141,144,145,146,147,148,149,150,151,152,153,158,159,160,161,162,163,164,165],\"9\":[3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,26,27,28,29,30,31,32,33,34,35,36,39,40,41,42,43,46,47,48,49,50,52,53,54,55,56,59,60,61,62,63,65,66,67,68,69,70,71,72,73,74,75,76,78,79,80,81,82,83,84,85,86,87,88,89,92,93,94,95,96,97,98,99,100,101,102,107,108,109,110,111,112,113,114,115,118,119,120,122,123,124,125,126,127,128,131,132,133,134,135,136,137,138,139,140,143,144,145,146,147,148,149,150,151,152,157,158,159,160,161,162,163]},\"cols\":13,\"floors\":13,\"pitch\":[13,15],\"size\":[10,11],\"from\":[6,6],\"warm\":[16764006,16755268,16768409,16759637,16772795,16750916,15645542,15636804,15649928,15641173,14535850,15632435],\"tv\":[7842559,10079487,5605563,7838139],\"dark\":[2236979,3355460,1118498]}}, lgClock = new TfTime(), lgCell = { x: 0, y: 0, w: lgData.w, h: lgData.h }\nlet lgPlay = null, lgTimer = null, lgOn = false, lgDue = 0, lgCount = 0, lgLate = 0, lgPace = 0, lgHue = 0, lgBag = [], lgSide = 0, lgSeen = ['', '', '', '']\nconst lgSay = (e) => console.log('glow: ' + ((e && e.message) || e))\nconst lgPad = (n) => (n < 10 ? '0' + n : '' + n)\nconst lgHour = () => { if (lgClock.getFormatHour) return lgClock.getFormatHour(); return lgClock.getHours() } // 12 or 24 hours, as the watch is set\nconst lgBare = (on) => { if (lgData.metal || lgData.mirror) for (let i = 0; i < 4; i++) W['digit' + i].setProperty(ui.prop.VISIBLE, on) } // the metal rises out of an empty floor: the finished digits show only where a digit changed, or without the movie\nconst lgCover = (i) => ({ x: lgData.x[i], y: lgData.y[i], src: 'images/cover_' + lgSeen[i] + '.png' }), lgStars = [] // mirrors: the joints over the canvas, and small stars on mirrors that flash\nconst lgTwinkle = () => { // one star a picture at most begins, grows, shrinks and goes\n  const spot = lgPlay.stat.spot\n  for (let j = 0; j < lgData.stars; j++) {\n    const a = lgStars[j], k = lgCount % 2 === 0 ? 1 : 0\n    if (a.t < 0) { if (spot && --a.rest < 0 && lgCount % lgData.stars === j) { a.t = 0; a.x = lgData.x[spot.i] + spot.x - 21; a.y = lgData.y[spot.i] + spot.y - 21; a.rest = 2 + Math.floor(Math.random() * 6) } else continue } else { if (!k) continue; a.t++ }\n    const w = W['star' + j]\n    if (a.t > 4) { a.t = -1; w.setProperty(ui.prop.VISIBLE, false); continue }\n    w.setProperty(ui.prop.MORE, { x: a.x, y: a.y, src: 'images/star_' + (a.t > 2 ? 4 - a.t : a.t) + '.png' }); if (!a.t) w.setProperty(ui.prop.VISIBLE, true)\n  }\n}\nconst lgDigits = (all) => { // the plain digits: of this time, in this colour\n  const s = lgPad(lgHour()) + lgPad(lgClock.getMinutes())\n  if (!all && lgData.metal && lgPlay && lgPlay.places[0].frame < lgData.metal) return // the blob still climbs: a new minute waits until it stands\n  for (let i = 0; i < 4; i++) {\n    if (!all && lgSeen[i] === s[i]) continue\n    lgSeen[i] = s[i]; W['digit' + i].setProperty(ui.prop.MORE, { x: lgData.x[i] + (lgData.swap || lgData.mirror ? lgData.dx[i] : lgData.dx), y: lgData.y[i] + (lgData.swap || lgData.mirror ? lgData.dy[i] : lgData.dy), src: 'images/digit_' + (lgData.swap || lgData.mirror ? 0 : lgHue) + (lgData.metal && !lgData.swap ? '_p' + i : '') + '_' + s[i] + '.png' })\n    if (lgData.mirror) { W['cover' + i].setProperty(ui.prop.MORE, lgCover(i)); if (lgPlay && lgPlay.show(i, s[i], [i], 0, 0) && !all) lgPlay.places[i].jump = lgData.lead[i]; continue } // the joints of the new digit; its wave of light comes at once\n    if (lgPlay && lgData.metal) { if (!all && !lgData.swap) W['digit' + i].setProperty(ui.prop.VISIBLE, true); lgPlay.show(i, s[i], [all || !lgData.swap ? i : i + lgData.swap], 0, all || lgData.swap ? 0 : lgPlay.set.show); continue } // every place has its own movie of a digit; swap: and a second one that paints it finished\n    if (lgPlay && lgData.erupt) { lgPlay.show(i, s[i], all && i === lgSide ? [i ? 1 : 2] : [0, 3]); continue } // one of the two hour digits erupts at waking, to its outer side\n    if (lgPlay) lgData.sweep && all ? lgPlay.show(i, s[i], lgSide, lgSide === 2 ? (i < 2 ? 6 + i : 0) : i % 2 === lgSide ? 0 : 6 + (i >> 1)) : lgPlay.show(i, s[i]) // a sweep runs over the screen from one side: left, right or below; no two late digits begin in the same picture, a first picture is the heaviest\n  }\n}\nconst lgNext = () => { // every colour once before one comes again, and never the same twice in a row\n  if (lgData.hues < 2) return\n  if (!lgBag.length) { for (let i = 0; i < lgData.hues; i++) lgBag.push(i); for (let i = lgBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = lgBag[i]; lgBag[i] = lgBag[j]; lgBag[j] = t } if (lgBag[lgBag.length - 1] === lgHue) lgBag.unshift(lgBag.pop()) }\n  lgHue = lgBag.pop(); W.back.setProperty(ui.prop.MORE, { x: 0, y: 0, src: 'images/back_' + lgHue + '.png' })\n}\nconst lgStop = () => { lgOn = false; if (lgTimer) clearTimeout(lgTimer); lgTimer = null }\n// Out of view (screen off, an app open) the face holds nothing: the canvases and the movies go, an app that paints needs that memory.\nconst lgRelease = () => { lgStop(); lgPlay = null; for (let i = 0; i < 4; i++) { const w = W['glow' + i]; W['glow' + i] = null; if (w) try { ui.deleteWidget(w) } catch (e) { lgSay(e) } } }\nconst lgTick = () => {\n  lgTimer = null\n  if (!lgOn) return\n  const now = Date.now()\n  let wait = 62\n  try {\n    if (lgCount++ % 4 === 0) lgDigits(false)\n    if (lgPlay) wait = lgPlay.step(); else wait = 250\n    if (lgPlay && lgData.stars) lgTwinkle()\n  } catch (e) { lgSay(e); lgRelease(); lgBare(true); for (let j = 0; j < (lgData.stars || 0); j++) W['star' + j].setProperty(ui.prop.VISIBLE, false); lgOn = true; wait = 250 } // without the movie the plain clock goes on\n  const late = now - lgDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  lgLate += ((late ? 1 : 0) - lgLate) * 0.05\n  if (lgLate > 0.3 && lgPace < 125) { lgPace += 4; lgLate = 0 }\n  wait = Math.max(wait, lgPace)\n  lgDue = late ? now + wait : lgDue + wait\n  lgTimer = setTimeout(lgTick, Math.max(1, lgDue - Date.now()))\n}\nconst lgOpen = () => {\n  if (W.hourPreview) { if (lgData.mirror) { for (let i = 0; i < 4; i++) W['cover' + i].setProperty(ui.prop.VISIBLE, false); for (let j = 0; j < lgData.stars; j++) W['star' + j].setProperty(ui.prop.VISIBLE, false) } for (let i = 0; i < 4; i++) W['digit' + i].setProperty(ui.prop.VISIBLE, false); W.hourPreview.setProperty(ui.prop.VISIBLE, true); W.minutePreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie, still pictures show instead\n  if (lgOn) return\n  try {\n    lgSide = Math.floor(Math.random() * (lgData.erupt ? 2 : 3)); lgNext(); lgBare(false); lgDigits(true)\n    const c = [], over = lgData.cover && !W.glow0, fresh = lgData.mirror && !W.glow0\n    for (let i = 0; i < 4; i++) {\n      const k = 'glow' + i\n      if (!W[k]) W[k] = ui.createWidget(ui.widget.CANVAS, { x: lgData.x[i], y: lgData.y[i], w: lgData.w, h: lgData.h, show_level: ui.show_level.ONLY_NORMAL })\n      W[k].clear(lgCell); c.push(W[k])\n    }\n    if (over) { if (W.cover) ui.deleteWidget(W.cover); W.cover = ui.createWidget(ui.widget.IMG, { x: 0, y: 0, src: 'images/' + lgData.cover, show_level: ui.show_level.ONLY_NORMAL }) } // what lies over the canvases has to be made after them\n    if (fresh) { // the same for the joints and the stars\n      const put = (k, o) => { if (W[k]) ui.deleteWidget(W[k]); o.show_level = ui.show_level.ONLY_NORMAL; W[k] = ui.createWidget(ui.widget.IMG, o) }\n      for (let i = 0; i < 4; i++) put('cover' + i, lgCover(i))\n      for (let j = 0; j < lgData.stars; j++) { put('star' + j, { x: 0, y: 0, src: 'images/star_0.png' }); W['star' + j].setProperty(ui.prop.VISIBLE, false); lgStars[j] = { t: -1, rest: 2 + j * 3, x: 0, y: 0 } }\n    }\n    if (lgData.live) lgPlay = createWindows(lgData.live, [lgData.w, lgData.h], c, Math.random)\n    else { const file = tfFile('loops/' + lgData.movie), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    lgPlay = createGlow(file, set, 8 + len, lgHue, c, Math.random) }\n    lgDigits(true)\n  } catch (e) { lgSay(e); lgRelease(); lgBare(true) }\n  lgOn = true; lgCount = 0; lgDue = Date.now(); lgTimer = setTimeout(lgTick, 1)\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: lgOpen, pause_call: lgRelease })\nlgOpen()\n"
+}

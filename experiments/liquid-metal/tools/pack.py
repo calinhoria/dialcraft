@@ -1,0 +1,10 @@
+"""pack.py: build/cells/*.npy -> build/metal.glow, the format of square-digits/tools/pack.py: here 'show' 0..3 is the place on the screen; a digit that cannot stand at a place has empty pictures there."""
+import sys; sys.argv = ['metal-pack.py']
+import cells, json, struct, time, zlib, numpy as np; from cells import rects, OUT, HERE, AT, JOBS, SHOW, LOOP, limits
+t0 = time.time(); rects.B = HERE + '/build/enc-pack'; L = limits(); first = np.load(OUT + 'first.npy'); n = SHOW + LOOP; clips = {}
+for p, c in JOBS: x, y = AT[p]; a = np.load(OUT + f'{p}{c}.npy'); clips[f'{p}{c}'] = dict(plate=first[y:y + 240, x:x + 216] / 255, pics=(q.astype('float32') / 255 for q in a), calls=82, ming=60, k=3, plan=L[p])
+enc = rects.encode(clips); used = sorted({r[4] for f in enc.values() for p in f for r in p if r[4]}); ix = {q: i for i, q in enumerate(used)}; assert len(used) <= 255; T = np.r_[[int(r) << 16 | int(g) << 8 | int(b) for r, g, b in used], np.zeros(256 - len(used), int)].astype('<u4').tobytes(); pieces = []
+for c in '0123456789':
+    for p in range(4): f = enc.get(f'{p}{c}'); pieces += [struct.pack('<H', len(q)) + b''.join(bytes((x, y, x2 - 1, y2 - 1, 255 if k is None else ix[k])) for x, y, x2, y2, k in q) for q in f] if f else [b'\0\0'] * n
+assert len(pieces) == 40 * n; j = json.dumps(dict(v=1, fps=16, show=SHOW, loop=LOOP, shows=4, hues=1, cell=[216, 240], digits='0123456789')).encode(); j += b' ' * (-len(j) % 4); o = np.cumsum([0] + [len(p) for p in pieces]).astype('<u4').tobytes(); b = b'GLOW' + struct.pack('<I', len(j)) + j + T + o + b''.join(pieces); open(HERE + '/build/metal.glow', 'wb').write(b)
+R = {k: np.array([len(q) for q in f]) for k, f in enc.items()}; worst = sum(np.max([R[f'{p}{c}'] for c in cells.CAN[p]], 0) for p in range(4)); print(len(b) // 1024, 'KB, zipped', len(zlib.compress(b)) // 1024, 'KB; heaviest picture any time can have:', worst[1:].max(), 'rectangles =', round(28 + .076 * worst[1:].max()), 'of 62 ms, first', worst[0], ';', round(time.time() - t0), 's')
