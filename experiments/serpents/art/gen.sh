@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# gen.sh [names]: the source pictures -> art/ground.png, art/heads.png (GPT Image through codex)
+cd "$(dirname "$0")"; GEN="$PWD/../../square-digits/tools/gen.sh"; B="$PWD/../build"; P="$PWD/../../phobias/art/68-serpents.png"; ONLY=" $* "
+one() { [ "$ONLY" != "  " ] && [[ "$ONLY" != *" $1 "* ]] && return; n=$1; mkdir -p "$B/$n"; bash "$GEN" "$B/$n" "$2" "${@:3}" && cp "$B/$n/out.png" "$n.png"; }
+one ground "Edit the attached picture: remove all four snakes, the snake head and the text completely. Only the empty, very dark wet jungle floor stays, with the few dark leaves at the edges, out of focus, calm and almost black in the middle. Keep the portrait format, full bleed, no animals, no text." "$P" &
+one heads "Four separate illustrations in a 2 by 2 grid on one flat pure magenta (#FF00FF) background, all four with exactly the same size and pose, each centred in its quarter with wide magenta space around it: the head of a large python seen from the front and slightly from above, like the yellow head in the attached picture, staring at the viewer, mouth closed, NO tongue, photorealistic glossy scales, symmetrical, cut off cleanly behind the jaw, no neck, no body, no shadow on the background. Top left: emerald green with lime yellow markings. Top right: coral red with black and cream bands. Bottom left: golden yellow and cream. Bottom right: electric blue with black markings. No text, no lines between the quarters." "$P" &
+wait
