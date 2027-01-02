@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# gen.sh: the source pictures -> art/stages.png hedge.png garden.png (GPT Image through codex)
+cd "$(dirname "$0")"; GEN="$PWD/../../square-digits/tools/gen.sh"; B="$PWD/../build"
+one() { mkdir -p "$B/$1"; bash "$GEN" "$B/$1" "$2" && cp "$B/$1/out.png" "$1.png"; }
+one stages "Sheet of six separate photographs in a strict grid, 3 columns and 2 rows, equal square cells, on one flat pure magenta #FF00FF background without panels, borders, text or shadows on the background. Every cell shows the same small white garden blossom with five broad rounded petals and a small yellow centre, seen exactly from straight above, centred in its cell, even soft daylight, soft grey shading inside and between the petals, no glare. From left to right, top row first, it opens: 1 a tight round closed bud, white with a little green; 2 the bud just loosening, petals still wrapped; 3 petals a quarter open, like a small cup; 4 half open; 5 almost open; 6 fully open and flat, petals touching each other. The size grows from cell to cell, the fully open blossom fills 85 percent of its cell, the closed bud 35 percent." &
+one hedge "Seamless close photograph of a dense neatly clipped boxwood hedge seen straight from the front, small fresh green leaves filling the whole picture evenly, even soft daylight, no flowers, no gaps, no sky, no text, square." &
+one garden "Background picture for a smartwatch face, portrait, aspect 432:514, full bleed: a calm dark green garden wall of leaves far out of focus, very soft, evenly dark deep green, slightly lighter in the middle, a little darker at the lower edge, no flowers, no light spots, no text, no objects, no frame." &
+wait

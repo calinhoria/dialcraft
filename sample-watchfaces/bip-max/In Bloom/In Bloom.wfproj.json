@@ -1,0 +1,1558 @@
+{
+  "version": 1,
+  "name": "In Bloom",
+  "device": "bip-max",
+  "appId": 2739773,
+  "vender": "dialcraft",
+  "description": "Hedge digits on which blossoms open, one here and one there, until the time stands in flowers; other colours every time.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gDigits": "Flowers",
+    "gLive": "Living digits",
+    "gPetals": "Petals",
+    "gDate": "Date",
+    "gAod": "Digits AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "elmyeczc8e7ce",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_movie_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Movie (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "bloom.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_garden",
+      "kind": "IMG",
+      "name": "Garden",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "garden.png"
+    },
+    {
+      "id": "el_flowers_1",
+      "kind": "IMG",
+      "name": "Flowers 1",
+      "x": 32,
+      "y": 24,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit0",
+      "src": "flower_0_1.png"
+    },
+    {
+      "id": "el_flowers_2",
+      "kind": "IMG",
+      "name": "Flowers 2",
+      "x": 216,
+      "y": 24,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit1",
+      "src": "flower_1_0.png"
+    },
+    {
+      "id": "el_flowers_3",
+      "kind": "IMG",
+      "name": "Flowers 3",
+      "x": 32,
+      "y": 240,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit2",
+      "src": "flower_2_0.png"
+    },
+    {
+      "id": "el_flowers_4",
+      "kind": "IMG",
+      "name": "Flowers 4",
+      "x": 216,
+      "y": 240,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit3",
+      "src": "flower_3_9.png"
+    },
+    {
+      "id": "el_hour_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Hour (preview only)",
+      "x": 32,
+      "y": 24,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "preview_0__src.png",
+        "preview_1__src.png",
+        "preview_2__src.png",
+        "preview_3__src.png",
+        "preview_4__src.png",
+        "preview_5__src.png",
+        "preview_6__src.png",
+        "preview_7__src.png",
+        "preview_8__src.png",
+        "preview_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "hourPreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 32,
+      "y": 24,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Minute (preview only)",
+      "x": 32,
+      "y": 240,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "preview_0__src.png",
+        "preview_1__src.png",
+        "preview_2__src.png",
+        "preview_3__src.png",
+        "preview_4__src.png",
+        "preview_5__src.png",
+        "preview_6__src.png",
+        "preview_7__src.png",
+        "preview_8__src.png",
+        "preview_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "minutePreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 32,
+      "y": 240,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hedge_1",
+      "kind": "CANVAS",
+      "name": "Hedge 1",
+      "x": 32,
+      "y": 24,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "hedge0"
+    },
+    {
+      "id": "el_hedge_2",
+      "kind": "CANVAS",
+      "name": "Hedge 2",
+      "x": 216,
+      "y": 24,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "hedge1"
+    },
+    {
+      "id": "el_hedge_3",
+      "kind": "CANVAS",
+      "name": "Hedge 3",
+      "x": 32,
+      "y": 240,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "hedge2"
+    },
+    {
+      "id": "el_hedge_4",
+      "kind": "CANVAS",
+      "name": "Hedge 4",
+      "x": 216,
+      "y": 240,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 184,
+      "h": 216,
+      "handle": "hedge3"
+    },
+    {
+      "id": "el_petal_1",
+      "kind": "IMG",
+      "name": "Petal 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gPetals",
+      "alpha": 255,
+      "w": 22,
+      "h": 22,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "petal0",
+      "src": "petal_0_0.png"
+    },
+    {
+      "id": "el_petal_2",
+      "kind": "IMG",
+      "name": "Petal 2",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gPetals",
+      "alpha": 255,
+      "w": 22,
+      "h": 22,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "petal1",
+      "src": "petal_0_0.png"
+    },
+    {
+      "id": "el_petal_3",
+      "kind": "IMG",
+      "name": "Petal 3",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gPetals",
+      "alpha": 255,
+      "w": 22,
+      "h": 22,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "petal2",
+      "src": "petal_0_0.png"
+    },
+    {
+      "id": "el_petal_4",
+      "kind": "IMG",
+      "name": "Petal 4",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gPetals",
+      "alpha": 255,
+      "w": 22,
+      "h": 22,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "petal3",
+      "src": "petal_0_0.png"
+    },
+    {
+      "id": "el_petal_5",
+      "kind": "IMG",
+      "name": "Petal 5",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gPetals",
+      "alpha": 255,
+      "w": 22,
+      "h": 22,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "petal4",
+      "src": "petal_0_0.png"
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 109,
+      "y": 459,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 239,
+      "y": 459,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 109,
+      "y": 459,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ]
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 239,
+      "y": 459,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    }
+  ],
+  "images": [
+    {
+      "name": "garden.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "flower_0_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_0_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_1_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_2_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_3_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_4_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_5_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_6_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "flower_7_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "petal_0_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_0_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_1_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_2_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_3_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_4_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_5_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_6_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_0.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_1.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_2.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_3.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_4.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_5.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_6.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "petal_7_7.png",
+      "width": 22,
+      "height": 22
+    },
+    {
+      "name": "aod_0.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_1.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_2.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_3.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_4.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_5.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_6.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_7.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_8.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "aod_9.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_0__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_1__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_2__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_3__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_4__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_5__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_6__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_7__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_8__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "preview_9__src.png",
+      "width": 184,
+      "height": 216
+    },
+    {
+      "name": "week_0.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_1.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_2.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_3.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_4.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_5.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "week_6.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "day_0.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_1.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_2.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_3.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_4.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_5.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_6.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_7.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_8.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "day_9.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 118,
+      "height": 42
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 31,
+      "height": 42
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 31,
+      "height": 42
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { Time as TfTime } from '@zos/sensor'\nimport { closeSync as tfClose, openAssetsSync as tfOpen, readSync as tfRead } from '@zos/fs'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction tfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = tfOpen({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = tfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { tfClose({ fd }) }\n    return buffer\n  } }\n}\n\n/**\n * Living digits with the colour as a variable: a .glow movie (tools/pack.py) holds for every digit some shows of five seconds, each with a quiet loop behind it, and one table of colours for every hue.\n * file: { read(buffer, at, length) }, c: four canvases, one for each digit, rnd: chance. No imports: the same file runs on the watch and in Node.\n */\nconst LG_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, LG_HOLE = { x: 0, y: 0, w: 0, h: 0 }\nfunction createGlow(file, set, start, hue, c, rnd) {\n  const each = set.show + set.loop, pieces = set.digits.length * set.shows * each, at = start + set.hues * 1024, data = at + (pieces + 1) * 4\n  const colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + hue * 1024, 1024)), stat = { rects: 0, spot: null }, white = set.white || 999, spot = { i: 0, x: 0, y: 0 }\n  const places = c.map((v) => ({ c: v, digit: null, show: -1, frame: 0, jump: 0, wait: 0, offs: null, bytes: null }))\n  const wipe = (p) => { LG_HOLE.x = 0; LG_HOLE.y = 0; LG_HOLE.w = set.cell[0]; LG_HOLE.h = set.cell[1]; p.c.clear(LG_HOLE) }\n  return {\n    set, stat, places,\n    /** Another digit at a place: its picture is swept clean and one of its shows begins, never the one that another place plays or that was here before. */\n    show(i, digit, want, wait, from) { // want: the show it should play, if no other place with this digit has it, or a list of the only ones it may play; wait: pictures until it begins; from: the picture it begins with\n      const p = places[i]\n      if (p.digit === digit) return false\n      const free = []\n      for (let s = 0; s < set.shows; s++) if (!places.some((o) => o !== p && o.digit === digit && o.show === s)) free.push(s)\n      const may = Array.isArray(want) ? want.filter((s) => free.indexOf(s) >= 0) : null, s = may ? (may.length ? may[Math.floor(rnd() * may.length)] : want[0]) : free.indexOf(want) >= 0 ? want : free.length ? free[Math.floor(rnd() * free.length)] : 0, first = (set.digits.indexOf(digit) * set.shows + s) * each\n      p.digit = null; p.bytes = null; wipe(p)\n      const offs = new Uint32Array(file.read(new ArrayBuffer((each + 1) * 4), at + first * 4, (each + 1) * 4)), size = offs[each] - offs[0]\n      p.bytes = new Uint8Array(file.read(new ArrayBuffer(size), data + offs[0], size)); p.offs = offs; p.show = s; p.frame = from || 0; p.jump = 0; p.wait = wait || (may && !may.length ? 5 + i : 0); // the same show twice on the screen: not in step\n      p.digit = digit\n      return true\n    },\n    /** The next picture of every place. As few steps as possible: they are what costs time on the watch. */\n    step() {\n      const r = LG_RECT, h = LG_HOLE\n      stat.rects = 0; stat.spot = null\n      for (let i = 0; i < places.length; i++) {\n        const p = places[i]\n        if (p.digit === null || (p.wait > 0 && p.wait--)) continue\n        const D = p.bytes, v = p.c\n        let q = p.offs[p.frame] - p.offs[0], k = 0\n        const n = D[q] + D[q + 1] * 256\n        q += 2\n        for (const end = q + n * 5; q < end; q += 5) {\n          if ((k = D[q + 4]) === 255) { h.x = D[q]; h.y = D[q + 1]; h.w = D[q + 2] - h.x + 1; h.h = D[q + 3] - h.y + 1; v.clear(h) } else {\n            r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = colours[k]; v.drawRect(r)\n            if (k >= white && (!stat.spot || rnd() < 0.2)) { spot.i = i; spot.x = (r.x1 + r.x2) >> 1; spot.y = (r.y1 + r.y2) >> 1; stat.spot = spot } // a mirror that just flashed: a place for a star\n          }\n        }\n        stat.rects += n\n        if (++p.frame >= each) p.frame = set.show\n        if (p.jump) { p.frame = p.jump; p.jump = 0 } // over the empty pictures before its beginning\n      }\n      return 1000 / set.fps\n    },\n  }\n}\n",
+  "userCode": "// The flower digits W.digit0 .. W.digit3 are sharp pictures; the four canvases over them hold the hedge, and its holes grow: that is how the blossoms open. Every waking has other colours and another order. Anything that fails leaves the plain flower clock.\nconst bmData = {\"movie\":\"bloom.bin\",\"hues\":8,\"reds\":[0,5,7],\"x\":[32,216,32,216],\"y\":[24,24,240,240],\"w\":184,\"h\":216,\"petals\":5}, bmClock = new TfTime(), bmCell = { x: 0, y: 0, w: bmData.w, h: bmData.h }\nlet bmPlay = null, bmTimer = null, bmOn = false, bmDue = 0, bmCount = 0, bmLate = 0, bmPace = 0, bmHue = [-1, -1, -1, -1], bmSeen = ['', '', '', ''], bmLeaf = []\nconst bmSay = (e) => console.log('bloom: ' + ((e && e.message) || e))\nconst bmPad = (n) => (n < 10 ? '0' + n : '' + n)\nconst bmHour = () => { if (bmClock.getFormatHour) return bmClock.getFormatHour(); return bmClock.getHours() } // 12 or 24 hours, as the watch is set\nconst bmSee = (on) => { for (let i = 0; i < 4; i++) W['digit' + i].setProperty(ui.prop.VISIBLE, on) }\nconst bmPick = (i) => { // a colour that no other digit has, not the one from before, and only one of pink, red and rose at a time\n  const free = []\n  for (let h = 0; h < bmData.hues; h++) { let ok = h !== bmHue[i]; for (let j = 0; j < 4; j++) if (j !== i && (bmHue[j] === h || (bmData.reds.indexOf(h) >= 0 && bmData.reds.indexOf(bmHue[j]) >= 0))) ok = false; if (ok) free.push(h) }\n  bmHue[i] = free[Math.floor(Math.random() * free.length)]\n}\nconst bmDigits = (all) => {\n  const s = bmPad(bmHour()) + bmPad(bmClock.getMinutes())\n  for (let i = 0; i < 4; i++) {\n    if (!all && bmSeen[i] === s[i]) continue\n    if (!all) bmPick(i) // at waking all four are already chosen\n    bmSeen[i] = s[i]; W['digit' + i].setProperty(ui.prop.MORE, { x: bmData.x[i], y: bmData.y[i], src: 'images/flower_' + bmHue[i] + '_' + s[i] + '.png' })\n    if (bmPlay) bmPlay.show(i, s[i])\n  }\n}\nconst bmWind = () => { // loose petals: each begins on a digit of its colour, sways down and comes again after a while\n  for (let j = bmCount % 2; j < bmData.petals; j += 2) {\n    const a = bmLeaf[j], w = W['petal' + j]\n    if (a.t < 0) { if (++a.t < 0) continue; const i = Math.floor(Math.random() * 4); a.hue = bmHue[i]; a.x = bmData.x[i] + 30 + Math.random() * 110; a.y = bmData.y[i] + 20 + Math.random() * 120; a.p = Math.random() * 6; a.v = 48 + Math.random() * 20; a.d = Math.random() < 0.5 ? -1 : 1 } else a.t++\n    const u = a.t / 8, x = Math.round(a.x + 16 * (Math.sin(u * 2.2 + a.p) - Math.sin(a.p)) + a.d * 12 * u), y = Math.round(a.y + a.v * u)\n    if (y > 492 || x < 2 || x > 408) { a.t = -4 - Math.floor(Math.random() * 20); w.setProperty(ui.prop.VISIBLE, false); continue }\n    w.setProperty(ui.prop.MORE, { x, y, src: 'images/petal_' + a.hue + '_' + (Math.floor(u * 2.5 + a.p) % 8) + '.png' }); if (!a.t) w.setProperty(ui.prop.VISIBLE, true)\n  }\n}\nconst bmStop = () => { bmOn = false; if (bmTimer) clearTimeout(bmTimer); bmTimer = null }\n// Out of view (screen off, an app open) the face holds nothing: the canvases and the movies go, an app that paints needs that memory.\nconst bmRelease = () => { bmStop(); bmPlay = null; for (let i = 0; i < 4; i++) { const w = W['hedge' + i]; W['hedge' + i] = null; if (w) try { ui.deleteWidget(w) } catch (e) { bmSay(e) } } }\nconst bmTick = () => {\n  bmTimer = null\n  if (!bmOn) return\n  const now = Date.now()\n  let wait = 62\n  try {\n    if (bmCount % 4 === 0) bmDigits(false)\n    if (bmPlay) { wait = bmPlay.step(); if (!bmCount) bmSee(true); bmWind() } else wait = 250\n  } catch (e) { bmSay(e); bmRelease(); bmSee(true); bmOn = true; wait = 250 }\n  bmCount++\n  const late = now - bmDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  bmLate += ((late ? 1 : 0) - bmLate) * 0.05\n  if (bmLate > 0.3 && bmPace < 125) { bmPace += 4; bmLate = 0 }\n  wait = Math.max(wait, bmPace)\n  bmDue = late ? now + wait : bmDue + wait\n  bmTimer = setTimeout(bmTick, Math.max(1, bmDue - Date.now()))\n}\nconst bmOpen = () => {\n  if (W.hourPreview) { bmSee(false); for (let j = 0; j < bmData.petals; j++) W['petal' + j].setProperty(ui.prop.VISIBLE, false); W.hourPreview.setProperty(ui.prop.VISIBLE, true); W.minutePreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie\n  if (bmOn) return\n  try {\n    for (let i = 0; i < 4; i++) bmPick(i)\n    const c = []\n    for (let i = 0; i < 4; i++) {\n      const k = 'hedge' + i\n      if (!W[k]) W[k] = ui.createWidget(ui.widget.CANVAS, { x: bmData.x[i], y: bmData.y[i], w: bmData.w, h: bmData.h, show_level: ui.show_level.ONLY_NORMAL })\n      W[k].clear(bmCell); c.push(W[k])\n    }\n    for (let j = 0; j < bmData.petals; j++) { // what lies over the canvases has to be made after them\n      const k = 'petal' + j\n      if (W[k]) ui.deleteWidget(W[k])\n      W[k] = ui.createWidget(ui.widget.IMG, { x: 0, y: 0, src: 'images/petal_0_0.png', show_level: ui.show_level.ONLY_NORMAL }); W[k].setProperty(ui.prop.VISIBLE, false); bmLeaf[j] = { t: -15 - j * 5, x: 0, y: 0, p: 0, v: 0, d: 0, hue: 0 }\n    }\n    const file = tfFile('loops/' + bmData.movie), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    bmPlay = createGlow(file, set, 8 + len, 0, c, Math.random)\n  } catch (e) { bmSay(e); bmRelease() }\n  bmDigits(true); bmSee(!bmPlay) // the flowers show together with the hedge over them, never before it\n  bmOn = true; bmCount = 0; bmDue = Date.now(); bmTimer = setTimeout(bmTick, 1)\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: bmOpen, pause_call: bmRelease })\nbmOpen()\n"
+}
