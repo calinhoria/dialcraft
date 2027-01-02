@@ -1,0 +1,2159 @@
+{
+  "version": 1,
+  "name": "Tide Pools",
+  "device": "bip-max",
+  "appId": 2325035,
+  "vender": "dialcraft",
+  "description": "Digits dug into the sand of a beach, full of clear moving water in which small fish swim.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gWater": "Water",
+    "gFish": "Fish",
+    "gDigits": "Digits",
+    "gDate": "Date",
+    "gAod": "Digits AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "elmydf2zyc5x3",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#f1a765",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_beach",
+      "kind": "IMG",
+      "name": "Beach",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "beach.png"
+    },
+    {
+      "id": "el_water_1",
+      "kind": "IMG",
+      "name": "Water 1",
+      "x": 40,
+      "y": 58,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gWater",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "water0",
+      "src": "water_0.png"
+    },
+    {
+      "id": "el_water_2",
+      "kind": "IMG",
+      "name": "Water 2",
+      "x": 224,
+      "y": 58,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gWater",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "water1",
+      "src": "water_12.png"
+    },
+    {
+      "id": "el_water_3",
+      "kind": "IMG",
+      "name": "Water 3",
+      "x": 40,
+      "y": 280,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gWater",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "water2",
+      "src": "water_24.png"
+    },
+    {
+      "id": "el_water_4",
+      "kind": "IMG",
+      "name": "Water 4",
+      "x": 224,
+      "y": 280,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gWater",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "water3",
+      "src": "water_36.png"
+    },
+    {
+      "id": "el_fish_movie_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Fish movie (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gFish",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "fish.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_fish_preview_only_",
+      "kind": "IMG_ANIM",
+      "name": "Fish (preview only)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFish",
+      "alpha": 255,
+      "frames": [
+        "preview_fish_0__src.png",
+        "preview_fish_1__src.png",
+        "preview_fish_2__src.png",
+        "preview_fish_3__src.png",
+        "preview_fish_4__src.png",
+        "preview_fish_5__src.png",
+        "preview_fish_6__src.png",
+        "preview_fish_7__src.png",
+        "preview_fish_8__src.png",
+        "preview_fish_9__src.png",
+        "preview_fish_10__src.png",
+        "preview_fish_11__src.png",
+        "preview_fish_12__src.png",
+        "preview_fish_13__src.png",
+        "preview_fish_14__src.png",
+        "preview_fish_15__src.png",
+        "preview_fish_16__src.png",
+        "preview_fish_17__src.png",
+        "preview_fish_18__src.png",
+        "preview_fish_19__src.png",
+        "preview_fish_20__src.png",
+        "preview_fish_21__src.png",
+        "preview_fish_22__src.png",
+        "preview_fish_23__src.png",
+        "preview_fish_24__src.png",
+        "preview_fish_25__src.png",
+        "preview_fish_26__src.png",
+        "preview_fish_27__src.png",
+        "preview_fish_28__src.png",
+        "preview_fish_29__src.png",
+        "preview_fish_30__src.png",
+        "preview_fish_31__src.png",
+        "preview_fish_32__src.png",
+        "preview_fish_33__src.png",
+        "preview_fish_34__src.png",
+        "preview_fish_35__src.png",
+        "preview_fish_36__src.png",
+        "preview_fish_37__src.png",
+        "preview_fish_38__src.png",
+        "preview_fish_39__src.png",
+        "preview_fish_40__src.png",
+        "preview_fish_41__src.png",
+        "preview_fish_42__src.png",
+        "preview_fish_43__src.png",
+        "preview_fish_44__src.png",
+        "preview_fish_45__src.png",
+        "preview_fish_46__src.png",
+        "preview_fish_47__src.png",
+        "preview_fish_48__src.png",
+        "preview_fish_49__src.png",
+        "preview_fish_50__src.png",
+        "preview_fish_51__src.png",
+        "preview_fish_52__src.png",
+        "preview_fish_53__src.png",
+        "preview_fish_54__src.png",
+        "preview_fish_55__src.png",
+        "preview_fish_56__src.png",
+        "preview_fish_57__src.png",
+        "preview_fish_58__src.png",
+        "preview_fish_59__src.png",
+        "preview_fish_60__src.png",
+        "preview_fish_61__src.png",
+        "preview_fish_62__src.png",
+        "preview_fish_63__src.png",
+        "preview_fish_64__src.png",
+        "preview_fish_65__src.png",
+        "preview_fish_66__src.png",
+        "preview_fish_67__src.png",
+        "preview_fish_68__src.png",
+        "preview_fish_69__src.png",
+        "preview_fish_70__src.png",
+        "preview_fish_71__src.png",
+        "preview_fish_72__src.png",
+        "preview_fish_73__src.png",
+        "preview_fish_74__src.png",
+        "preview_fish_75__src.png",
+        "preview_fish_76__src.png",
+        "preview_fish_77__src.png",
+        "preview_fish_78__src.png",
+        "preview_fish_79__src.png",
+        "preview_fish_80__src.png",
+        "preview_fish_81__src.png",
+        "preview_fish_82__src.png",
+        "preview_fish_83__src.png",
+        "preview_fish_84__src.png",
+        "preview_fish_85__src.png",
+        "preview_fish_86__src.png",
+        "preview_fish_87__src.png",
+        "preview_fish_88__src.png",
+        "preview_fish_89__src.png",
+        "preview_fish_90__src.png",
+        "preview_fish_91__src.png",
+        "preview_fish_92__src.png",
+        "preview_fish_93__src.png",
+        "preview_fish_94__src.png",
+        "preview_fish_95__src.png",
+        "preview_fish_96__src.png",
+        "preview_fish_97__src.png",
+        "preview_fish_98__src.png",
+        "preview_fish_99__src.png",
+        "preview_fish_100__src.png",
+        "preview_fish_101__src.png",
+        "preview_fish_102__src.png",
+        "preview_fish_103__src.png",
+        "preview_fish_104__src.png",
+        "preview_fish_105__src.png",
+        "preview_fish_106__src.png",
+        "preview_fish_107__src.png",
+        "preview_fish_108__src.png",
+        "preview_fish_109__src.png",
+        "preview_fish_110__src.png",
+        "preview_fish_111__src.png",
+        "preview_fish_112__src.png",
+        "preview_fish_113__src.png",
+        "preview_fish_114__src.png",
+        "preview_fish_115__src.png",
+        "preview_fish_116__src.png",
+        "preview_fish_117__src.png",
+        "preview_fish_118__src.png",
+        "preview_fish_119__src.png",
+        "preview_fish_120__src.png",
+        "preview_fish_121__src.png",
+        "preview_fish_122__src.png",
+        "preview_fish_123__src.png",
+        "preview_fish_124__src.png",
+        "preview_fish_125__src.png",
+        "preview_fish_126__src.png",
+        "preview_fish_127__src.png",
+        "preview_fish_128__src.png",
+        "preview_fish_129__src.png",
+        "preview_fish_130__src.png",
+        "preview_fish_131__src.png",
+        "preview_fish_132__src.png",
+        "preview_fish_133__src.png",
+        "preview_fish_134__src.png",
+        "preview_fish_135__src.png",
+        "preview_fish_136__src.png",
+        "preview_fish_137__src.png",
+        "preview_fish_138__src.png",
+        "preview_fish_139__src.png",
+        "preview_fish_140__src.png",
+        "preview_fish_141__src.png",
+        "preview_fish_142__src.png",
+        "preview_fish_143__src.png",
+        "preview_fish_144__src.png",
+        "preview_fish_145__src.png",
+        "preview_fish_146__src.png",
+        "preview_fish_147__src.png",
+        "preview_fish_148__src.png",
+        "preview_fish_149__src.png",
+        "preview_fish_150__src.png",
+        "preview_fish_151__src.png",
+        "preview_fish_152__src.png",
+        "preview_fish_153__src.png",
+        "preview_fish_154__src.png",
+        "preview_fish_155__src.png",
+        "preview_fish_156__src.png",
+        "preview_fish_157__src.png",
+        "preview_fish_158__src.png",
+        "preview_fish_159__src.png",
+        "preview_fish_160__src.png",
+        "preview_fish_161__src.png",
+        "preview_fish_162__src.png",
+        "preview_fish_163__src.png",
+        "preview_fish_164__src.png",
+        "preview_fish_165__src.png",
+        "preview_fish_166__src.png",
+        "preview_fish_167__src.png",
+        "preview_fish_168__src.png",
+        "preview_fish_169__src.png",
+        "preview_fish_170__src.png",
+        "preview_fish_171__src.png",
+        "preview_fish_172__src.png",
+        "preview_fish_173__src.png",
+        "preview_fish_174__src.png",
+        "preview_fish_175__src.png",
+        "preview_fish_176__src.png",
+        "preview_fish_177__src.png",
+        "preview_fish_178__src.png",
+        "preview_fish_179__src.png",
+        "preview_fish_180__src.png",
+        "preview_fish_181__src.png",
+        "preview_fish_182__src.png",
+        "preview_fish_183__src.png",
+        "preview_fish_184__src.png",
+        "preview_fish_185__src.png",
+        "preview_fish_186__src.png",
+        "preview_fish_187__src.png",
+        "preview_fish_188__src.png",
+        "preview_fish_189__src.png",
+        "preview_fish_190__src.png",
+        "preview_fish_191__src.png"
+      ],
+      "fps": 16,
+      "repeat": 0,
+      "step": 1,
+      "animPrefix": "",
+      "handle": "fishPreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_fish_1",
+      "kind": "CANVAS",
+      "name": "Fish 1",
+      "x": 40,
+      "y": 58,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFish",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "handle": "fish0"
+    },
+    {
+      "id": "el_fish_2",
+      "kind": "CANVAS",
+      "name": "Fish 2",
+      "x": 224,
+      "y": 58,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFish",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "handle": "fish1"
+    },
+    {
+      "id": "el_fish_3",
+      "kind": "CANVAS",
+      "name": "Fish 3",
+      "x": 40,
+      "y": 280,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFish",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "handle": "fish2"
+    },
+    {
+      "id": "el_fish_4",
+      "kind": "CANVAS",
+      "name": "Fish 4",
+      "x": 224,
+      "y": 280,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFish",
+      "alpha": 255,
+      "w": 168,
+      "h": 206,
+      "handle": "fish3"
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 40,
+      "y": 58,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 16,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 40,
+      "y": 280,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 16,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_digit_1",
+      "kind": "IMG",
+      "name": "Digit 1",
+      "x": 29,
+      "y": 48,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 190,
+      "h": 226,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sand0",
+      "src": "sand_1.png"
+    },
+    {
+      "id": "el_digit_2",
+      "kind": "IMG",
+      "name": "Digit 2",
+      "x": 213,
+      "y": 48,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 190,
+      "h": 226,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sand1",
+      "src": "sand_0.png"
+    },
+    {
+      "id": "el_digit_3",
+      "kind": "IMG",
+      "name": "Digit 3",
+      "x": 29,
+      "y": 270,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 190,
+      "h": 226,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sand2",
+      "src": "sand_0.png"
+    },
+    {
+      "id": "el_digit_4",
+      "kind": "IMG",
+      "name": "Digit 4",
+      "x": 213,
+      "y": 270,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 190,
+      "h": 226,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "sand3",
+      "src": "sand_9.png"
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 106,
+      "y": 10,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 239,
+      "y": 10,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 106,
+      "y": 10,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ],
+      "handle": "week"
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 239,
+      "y": 10,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false,
+      "handle": "day"
+    }
+  ],
+  "images": [
+    {
+      "name": "beach.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "sand_0.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_1.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_2.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_3.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_4.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_5.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_6.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_7.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_8.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "sand_9.png",
+      "width": 190,
+      "height": 226
+    },
+    {
+      "name": "water_0.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_1.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_2.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_3.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_4.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_5.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_6.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_7.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_8.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_9.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_10.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_11.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_12.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_13.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_14.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_15.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_16.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_17.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_18.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_19.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_20.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_21.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_22.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_23.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_24.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_25.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_26.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_27.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_28.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_29.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_30.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_31.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_32.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_33.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_34.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_35.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_36.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_37.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_38.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_39.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_40.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_41.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_42.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_43.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_44.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_45.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_46.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "water_47.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_0.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_1.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_2.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_3.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_4.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_5.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_6.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_7.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_8.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "aod_9.png",
+      "width": 168,
+      "height": 206
+    },
+    {
+      "name": "week_0.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "week_1.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "week_2.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "week_3.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "week_4.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "week_5.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "week_6.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "day_0.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_1.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_2.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_3.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_4.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_5.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_6.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_7.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_8.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "day_9.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 124,
+      "height": 40
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "name": "preview_fish_0__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_1__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_2__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_3__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_4__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_5__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_6__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_7__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_8__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_9__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_10__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_11__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_12__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_13__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_14__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_15__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_16__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_17__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_18__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_19__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_20__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_21__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_22__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_23__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_24__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_25__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_26__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_27__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_28__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_29__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_30__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_31__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_32__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_33__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_34__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_35__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_36__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_37__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_38__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_39__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_40__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_41__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_42__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_43__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_44__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_45__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_46__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_47__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_48__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_49__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_50__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_51__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_52__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_53__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_54__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_55__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_56__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_57__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_58__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_59__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_60__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_61__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_62__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_63__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_64__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_65__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_66__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_67__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_68__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_69__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_70__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_71__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_72__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_73__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_74__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_75__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_76__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_77__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_78__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_79__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_80__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_81__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_82__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_83__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_84__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_85__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_86__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_87__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_88__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_89__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_90__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_91__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_92__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_93__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_94__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_95__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_96__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_97__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_98__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_99__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_100__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_101__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_102__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_103__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_104__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_105__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_106__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_107__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_108__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_109__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_110__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_111__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_112__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_113__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_114__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_115__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_116__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_117__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_118__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_119__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_120__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_121__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_122__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_123__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_124__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_125__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_126__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_127__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_128__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_129__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_130__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_131__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_132__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_133__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_134__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_135__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_136__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_137__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_138__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_139__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_140__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_141__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_142__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_143__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_144__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_145__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_146__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_147__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_148__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_149__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_150__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_151__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_152__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_153__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_154__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_155__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_156__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_157__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_158__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_159__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_160__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_161__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_162__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_163__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_164__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_165__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_166__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_167__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_168__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_169__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_170__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_171__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_172__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_173__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_174__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_175__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_176__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_177__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_178__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_179__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_180__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_181__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_182__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_183__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_184__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_185__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_186__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_187__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_188__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_189__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_190__src.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "preview_fish_191__src.png",
+      "width": 432,
+      "height": 514
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { closeSync as tfClose, openAssetsSync as tfOpen, readSync as tfRead } from '@zos/fs'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction tfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = tfOpen({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = tfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { tfClose({ fd }) }\n    return buffer\n  } }\n}\nimport { Time as CTime } from '@zos/sensor'\n\n/**\n * Living digits: a .loop file whose variable is the digit (or ':'). Every place shows one digit and plays that digit's own branches by chance.\n * No imports: the same file runs on the watch and in Node. tools/digits.py makes the files.\n * file: { read(buffer, at, length) }, set: its settings, start: where the colours begin, c: a canvas over all places, places: [{ x, y, c }] of the cells on it (c: a canvas of its own, if it has one).\n */\nconst DG_WIDE = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 160, 432], DG_HIGH = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 144, 240]\nconst DG_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, DG_HOLE = { x: 0, y: 0, w: 0, h: 0 }\n\nfunction createDigits(file, set, start, c, places, rnd) {\n  const total = set.n.reduce((a, b) => a + b, 0) + 1, cols = set.cell[0], rows = set.rows, high = set.cell[1]\n  const colours = new Uint32Array(file.read(new ArrayBuffer(1024), start, 1024)), offs = new Uint32Array(file.read(new ArrayBuffer((total + 1) * 4), start + 1024, (total + 1) * 4)), data = start + 1024 + (total + 1) * 4\n  const firsts = []\n  for (let i = 0, a = 1; i < set.n.length; i++) { firsts.push(a); a += set.n[i] }\n  const loaded = {}, stat = { rects: 0 }\n  const all = places.map((p) => ({\n    c: p.c || c,\n    X: Array.from({ length: cols + 1 }, (_, i) => p.x + i), Y: Array.from({ length: rows + 1 }, (_, i) => p.y + Math.round((i * high) / rows)),\n    digit: null, film: null, branch: -1, frame: 0, wait: 0,\n  }))\n  function film(d) { // only the digits that are on show are in memory\n    if (loaded[d]) return loaded[d]\n    const g = set.digits[d]\n    if (!g) return null\n    const last = g.next[g.next.length - 1], from = offs[g.first], to = offs[firsts[last] + set.n[last]]\n    return (loaded[d] = { from, words: new (set.ready ? Uint8Array : Uint16Array)(file.read(new ArrayBuffer(to - from), data + from, to - from)) })\n  }\n  function wipe(p) { DG_HOLE.x = p.X[0]; DG_HOLE.y = p.Y[0]; DG_HOLE.w = cols; DG_HOLE.h = high; p.c.clear(DG_HOLE) }\n  /** Ready rectangles (set.ready): five bytes each, in points of the cell; the place has a canvas of its own. As few steps as possible: they are what costs time on the watch. */\n  function paintReady(p, piece) {\n    const D = p.film.words, c = p.c, r = DG_RECT, h = DG_HOLE, col = colours\n    let q = offs[piece] - p.film.from\n    const n = D[q] + D[q + 1] * 256\n    q += 2\n    for (let end = q + n * 5, k = 0; q < end; q += 5) {\n      if ((k = D[q + 4]) === 255) { h.x = D[q]; h.y = D[q + 1]; h.w = D[q + 2] - h.x + 1; h.h = D[q + 3] - h.y + 1; c.clear(h) } else {\n        r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = col[k]; c.drawRect(r)\n      }\n    }\n    stat.rects += n\n  }\n  function paint(p, piece) {\n    if (set.ready) return paintReady(p, piece)\n    const D = p.film.words, c = p.c, X = p.X, Y = p.Y, r = DG_RECT\n    let q = (offs[piece] - p.film.from) >> 1, y = 0\n    const n = D[q++], end = q + n * 2\n    for (; q < end; q += 2) {\n      const v = D[q], b = D[q + 1], d = (v / 432) | 0, x = v - d * 432\n      y += d\n      if (y >= 240) y -= 240\n      if (b >= 0xff00 || x >= cols || y >= rows) continue\n      const x2 = Math.min(cols, x + DG_WIDE[b >> 12]), y2 = Math.min(rows, y + DG_HIGH[(b >> 8) & 15])\n      r.x1 = X[x]; r.x2 = X[x2] - 1; r.y1 = Y[y]; r.y2 = Y[y2] - 1\n      if ((b & 255) === 255) { DG_HOLE.x = r.x1; DG_HOLE.y = r.y1; DG_HOLE.w = r.x2 - r.x1 + 1; DG_HOLE.h = r.y2 - r.y1 + 1; c.clear(DG_HOLE); continue }\n      r.color = colours[b & 255]\n      c.drawRect(r)\n    }\n    stat.rects += n\n  }\n  function choose(p) { // by chance: not the same branch again, and not one that another place plays with the same digit\n    const next = set.digits[p.digit].next\n    let free = next.filter((b) => b !== p.branch && !all.some((o) => o !== p && o.digit === p.digit && o.branch === b))\n    if (!free.length) free = next.filter((b) => b !== p.branch)\n    if (!free.length) free = next\n    p.branch = free[Math.floor(rnd() * free.length)]; p.frame = 0\n  }\n  return {\n    set, stat, places: all,\n    /** The digit of a place; null: nothing. Gives true when it changed: it then arrives (catches fire) after `wait` pictures. */\n    show(i, digit, wait) {\n      const p = all[i]\n      if (p.digit === digit) return false\n      p.digit = null; wipe(p)\n      for (const k in loaded) if (!all.some((o) => o.digit === k)) delete loaded[k]\n      if (digit === null) return true\n      p.film = film(digit)\n      if (!p.film) return true\n      p.digit = digit; p.branch = set.digits[digit].arrive; p.frame = 0; p.wait = wait || 0\n      return true\n    },\n    /** All bare again. */\n    clear() { for (const p of all) { p.digit = null; wipe(p) } },\n    /** The next picture of every place; gives the milliseconds until the one after it. */\n    step(from, to) { // from, to: only these places\n      stat.rects = 0\n      for (let i = from || 0; i < (to || all.length); i++) {\n        const p = all[i]\n        if (p.digit === null) continue\n        if (p.wait > 0) { p.wait--; continue }\n        paint(p, firsts[p.branch] + p.frame)\n        if (++p.frame >= set.n[p.branch]) choose(p)\n      }\n      return 1000 / set.fps\n    },\n  }\n}\n",
+  "userCode": "// Tide Pools. From below: the beach, W.water0 .. 3 (small pictures of real water), W.fish0 .. 3 (canvases), W.sand0 .. 3 (the digits: sand with a groove through which the water shows), the date.\nconst tpTime = new CTime(), tpData = {\"at\":[[29,48],[213,48],[29,270],[213,270]],\"pool\":[[40,58],[224,58],[40,280],[224,280]],\"size\":[168,206],\"sand\":[\"images/sand_0.png\",\"images/sand_1.png\",\"images/sand_2.png\",\"images/sand_3.png\",\"images/sand_4.png\",\"images/sand_5.png\",\"images/sand_6.png\",\"images/sand_7.png\",\"images/sand_8.png\",\"images/sand_9.png\"],\"water\":[\"images/water_0.png\",\"images/water_1.png\",\"images/water_2.png\",\"images/water_3.png\",\"images/water_4.png\",\"images/water_5.png\",\"images/water_6.png\",\"images/water_7.png\",\"images/water_8.png\",\"images/water_9.png\",\"images/water_10.png\",\"images/water_11.png\",\"images/water_12.png\",\"images/water_13.png\",\"images/water_14.png\",\"images/water_15.png\",\"images/water_16.png\",\"images/water_17.png\",\"images/water_18.png\",\"images/water_19.png\",\"images/water_20.png\",\"images/water_21.png\",\"images/water_22.png\",\"images/water_23.png\",\"images/water_24.png\",\"images/water_25.png\",\"images/water_26.png\",\"images/water_27.png\",\"images/water_28.png\",\"images/water_29.png\",\"images/water_30.png\",\"images/water_31.png\",\"images/water_32.png\",\"images/water_33.png\",\"images/water_34.png\",\"images/water_35.png\",\"images/water_36.png\",\"images/water_37.png\",\"images/water_38.png\",\"images/water_39.png\",\"images/water_40.png\",\"images/water_41.png\",\"images/water_42.png\",\"images/water_43.png\",\"images/water_44.png\",\"images/water_45.png\",\"images/water_46.png\",\"images/water_47.png\"],\"apart\":12,\"week\":{\"x\":106,\"y\":10,\"week_en\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"],\"week_tc\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"],\"week_sc\":[\"images/week_0.png\",\"images/week_1.png\",\"images/week_2.png\",\"images/week_3.png\",\"images/week_4.png\",\"images/week_5.png\",\"images/week_6.png\"]},\"day\":{\"day_startX\":239,\"day_startY\":10,\"day_zero\":1,\"day_space\":0,\"day_en_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_sc_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_tc_array\":[\"images/day_0.png\",\"images/day_1.png\",\"images/day_2.png\",\"images/day_3.png\",\"images/day_4.png\",\"images/day_5.png\",\"images/day_6.png\",\"images/day_7.png\",\"images/day_8.png\",\"images/day_9.png\"],\"day_follow\":0,\"day_is_character\":false}}, tpWatch = typeof tpTime.getFormatHour === 'function'\nlet tpFilm = null, tpTimer = null, tpOn = false, tpDue = 0, tpLate = 0, tpPace = 0, tpN = 0, tpShown = ['', '', '', '']\nconst tpSay = (e) => console.log('pools: ' + ((e && e.message) || e))\nconst tpDelete = (w) => { if (w) try { ui.deleteWidget(w) } catch (e) { tpSay(e) } }\nconst tpFishGo = () => { tpFilm = null; for (let i = 0; i < 4; i++) { const w = W['fish' + i]; W['fish' + i] = null; tpDelete(w) } }\nconst tpWave = (i) => tpData.water[((tpN >> 1) + i * tpData.apart) % tpData.water.length]\n// The orange fish swims out of a digit, under the sand, and comes up in the digit beside it: both play movies of the same length, in step with one beat. The minutes are a little ahead of the hours.\nlet tpBeat = 0, tpHaste = 0\nconst tpSwim = (i) => tpFilm.show(i, 'ab'[i & 1] + tpShown[i], 0)\nconst tpBehind = (i) => {\n  const p = tpFilm.places[i], s = tpFilm.set, g = s.digits[p.digit]\n  if (!g) return 0\n  const a = s.n[g.arrive], all = s.n[g.next[0]]\n  return (tpBeat + (i > 1 ? 40 : 0) - (p.branch === g.arrive ? p.frame : p.frame + a) + all * 2) % all\n}\nconst tpPlay = () => {\n  let wait = 62, extra = true\n  if (tpHaste > 0) tpHaste--\n  for (let i = 0; i < 4; i++) { // a digit that has just come hurries or dawdles until it is in step again\n    const b = tpBehind(i)\n    if (b > 96 && tpN % 2) continue\n    wait = tpFilm.step(i, i + 1)\n    if (b > 0 && b <= 96 && extra) { tpFilm.step(i, i + 1); extra = false; tpHaste = 2 } // one digit at a time\n  }\n  tpBeat++\n  return wait\n}\nconst tpDigits = () => {\n  const h = tpWatch ? tpTime.getFormatHour() : tpTime.getHours(), m = tpTime.getMinutes(), s = (h < 10 ? '0' : '') + h + (m < 10 ? '0' : '') + m, fresh = []\n  for (let i = 0; i < 4; i++) if (tpShown[i] !== s[i]) { tpShown[i] = s[i]; W['sand' + i].setProperty(ui.prop.SRC, tpData.sand[+s[i]]); fresh.push(i) }\n  if (tpFilm && fresh.length) try { fresh.forEach(tpSwim) } catch (e) { tpSay(e); tpFishGo() }\n}\nconst tpStop = () => { tpOn = false; if (tpTimer) clearTimeout(tpTimer); tpTimer = null }\n// Out of view (screen off, an app open) the face holds nothing: canvases, movie and water go, an app that paints needs that memory.\nconst tpRelease = () => { tpStop(); tpFishGo(); for (let i = 0; i < 4; i++) { const w = W['water' + i]; W['water' + i] = null; tpDelete(w) } }\nconst tpTick = () => {\n  tpTimer = null\n  if (!tpOn) return\n  const now = Date.now()\n  let wait = 62\n  if (tpN % 8 === 0) tpDigits()\n  for (let i = 0; i < 4; i++) if ((i === 0 || i === 3) === (tpN % 2 === 0) && W['water' + i]) W['water' + i].setProperty(ui.prop.SRC, tpWave(i)) // two places now, two in the next picture\n  if (tpFilm) try { wait = tpPlay() } catch (e) { tpSay(e); tpFishGo() }\n  tpN++\n  const late = now - tpDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  if (!tpHaste) tpLate += ((late ? 1 : 0) - tpLate) * 0.05 // the extra work of a digit that hurries says nothing about the watch\n  if (tpLate > 0.3 && tpPace < 125) { tpPace = Math.max(tpPace, 62) + 4; tpLate = 0 }\n  wait = Math.max(wait, tpPace)\n  tpDue = late ? now + wait : tpDue + wait\n  tpTimer = setTimeout(tpTick, Math.max(1, tpDue - Date.now()))\n}\nconst tpOpen = () => {\n  tpDigits()\n  if (W.fishPreview) { W.fishPreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie, this layer shows fish instead\n  if (tpFilm) return\n  let fresh = false\n  try {\n    for (let i = 0; i < 4; i++) if (!W['water' + i]) { W['water' + i] = ui.createWidget(ui.widget.IMG, { x: tpData.pool[i][0], y: tpData.pool[i][1], src: tpWave(i), show_level: ui.show_level.ONLY_NORMAL }); fresh = true }\n  } catch (e) { tpSay(e) }\n  try {\n    const places = []\n    for (let i = 0; i < 4; i++) {\n      const k = 'fish' + i\n      if (!W[k]) { W[k] = ui.createWidget(ui.widget.CANVAS, { x: tpData.pool[i][0], y: tpData.pool[i][1], w: tpData.size[0], h: tpData.size[1], show_level: ui.show_level.ONLY_NORMAL }); fresh = true }\n      W[k].clear({ x: 0, y: 0, w: tpData.size[0], h: tpData.size[1] }); places.push({ x: 0, y: 0, c: W[k] })\n    }\n    const file = tfFile('loops/fish.bin'), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    tpFilm = createDigits(file, set, 8 + len, null, places, Math.random)\n    tpBeat = 0\n    for (let i = 0; i < 4; i++) tpSwim(i)\n  } catch (e) { tpSay(e); tpFishGo() }\n  if (!fresh) return // new widgets lie on top of everything: sand and date are laid over them again, and only then the old ones go\n  for (let i = 0; i < 4; i++) { const k = 'sand' + i, old = W[k]; W[k] = ui.createWidget(ui.widget.IMG, { x: tpData.at[i][0], y: tpData.at[i][1], src: tpData.sand[+tpShown[i]], show_level: ui.show_level.ONLY_NORMAL }); tpDelete(old) }\n  let old = W.week; W.week = ui.createWidget(ui.widget.IMG_WEEK, { ...tpData.week, show_level: ui.show_level.ONLY_NORMAL }); tpDelete(old)\n  old = W.day; W.day = ui.createWidget(ui.widget.IMG_DATE, { ...tpData.day, day_align: ui.align.LEFT, show_level: ui.show_level.ONLY_NORMAL }); tpDelete(old)\n}\nconst tpStart = () => { if (tpOn) return; tpOn = true; tpDue = Date.now(); tpTimer = setTimeout(tpTick, 1) }\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: () => { tpOpen(); tpStart() }, pause_call: tpRelease })\ntpOpen()\ntpStart()\n"
+}

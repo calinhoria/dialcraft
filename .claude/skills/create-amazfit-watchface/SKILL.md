@@ -97,6 +97,11 @@ recipe, previews and output in a scratch folder (not in the repo).
   - **Write the prompts for the owner to paste:** take them from [references/asset-prompts.md](references/asset-prompts.md) (scene, digits, digit
     state variants, colon, props, effect sheets, billboards), fill in the face's own words, and give **each prompt in its own code block**, with
     a line saying which image to attach and what the image is for.
+- **Movie effects (rectangle encoder, `.loop` files): make the missing artwork, look for real footage.** When a moving effect (fire, water, smoke,
+  ink, lightning …) needs pictures, make them with ChatGPT images (the `gpt-image-bridge` skill) without asking how the assets are made; give the
+  image model a guide drawing when the result has to lie on exact positions. For realistic movement, search online for real footage and use it as
+  the source or as the reference for a simulation. Before downloading a clip, show the owner its page and its licence. Footage whose terms forbid
+  passing it on (Mixkit, for example) may not go into presets that ship with Dialcraft; use a simulation or CC0 material there.
 - **Group related components and name the group.** The clock (hour, colon, minute), the date row (weekday, day,
   month), a reading with its icon, the fish slots, a scene's decor … each become one named group
   (`Clock`, `Date`, `Steps`, …), not loose layers. In a recipe, add a `script` step after the layers exist:

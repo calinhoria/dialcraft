@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "name": "Burning Timber",
+  "device": "bip-max",
+  "appId": 2315256,
+  "vender": "dialcraft",
+  "description": "The digits are blocks of charred timber, and they are on fire.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gClock": "Clock",
+    "gAod": "Clock AOD",
+    "gDate": "Date",
+    "gDateAod": "Date AOD",
+    "gFire": "Fire"
+  },
+  "elements": [
+    {
+      "id": "elmydkpncq4yy",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_fire_movie_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Fire movie (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "timber-fire.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 36,
+      "y": 226,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 36,
+      "y": 12,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "aod_0.png",
+        "aod_1.png",
+        "aod_2.png",
+        "aod_3.png",
+        "aod_4.png",
+        "aod_5.png",
+        "aod_6.png",
+        "aod_7.png",
+        "aod_8.png",
+        "aod_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute",
+      "kind": "IMG_TIME",
+      "name": "Minute",
+      "x": 36,
+      "y": 226,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "timber_0.png",
+        "timber_1.png",
+        "timber_2.png",
+        "timber_3.png",
+        "timber_4.png",
+        "timber_5.png",
+        "timber_6.png",
+        "timber_7.png",
+        "timber_8.png",
+        "timber_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_hour",
+      "kind": "IMG_TIME",
+      "name": "Hour",
+      "x": 36,
+      "y": 12,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gClock",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "timber_0.png",
+        "timber_1.png",
+        "timber_2.png",
+        "timber_3.png",
+        "timber_4.png",
+        "timber_5.png",
+        "timber_6.png",
+        "timber_7.png",
+        "timber_8.png",
+        "timber_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 124,
+      "y": 447,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 238,
+      "y": 447,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 124,
+      "y": 447,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ]
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 238,
+      "y": 447,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_flames_1",
+      "kind": "CANVAS",
+      "name": "Flames 1",
+      "x": 36,
+      "y": 12,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "w": 180,
+      "h": 214,
+      "handle": "fire0"
+    },
+    {
+      "id": "el_flames_2",
+      "kind": "CANVAS",
+      "name": "Flames 2",
+      "x": 216,
+      "y": 12,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "w": 180,
+      "h": 214,
+      "handle": "fire1"
+    },
+    {
+      "id": "el_flames_3",
+      "kind": "CANVAS",
+      "name": "Flames 3",
+      "x": 36,
+      "y": 226,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "w": 180,
+      "h": 214,
+      "handle": "fire2"
+    },
+    {
+      "id": "el_flames_4",
+      "kind": "CANVAS",
+      "name": "Flames 4",
+      "x": 216,
+      "y": 226,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "w": 180,
+      "h": 214,
+      "handle": "fire3"
+    },
+    {
+      "id": "el_minute_flames_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Minute flames (preview only)",
+      "x": 36,
+      "y": 226,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "preview_fire_0__src.png",
+        "preview_fire_1__src.png",
+        "preview_fire_2__src.png",
+        "preview_fire_3__src.png",
+        "preview_fire_4__src.png",
+        "preview_fire_5__src.png",
+        "preview_fire_6__src.png",
+        "preview_fire_7__src.png",
+        "preview_fire_8__src.png",
+        "preview_fire_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "minutePreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_hour_flames_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Hour flames (preview only)",
+      "x": 36,
+      "y": 12,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gFire",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "images": [
+        "preview_fire_0__src.png",
+        "preview_fire_1__src.png",
+        "preview_fire_2__src.png",
+        "preview_fire_3__src.png",
+        "preview_fire_4__src.png",
+        "preview_fire_5__src.png",
+        "preview_fire_6__src.png",
+        "preview_fire_7__src.png",
+        "preview_fire_8__src.png",
+        "preview_fire_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "hourPreview",
+      "previewOnly": true
+    }
+  ],
+  "images": [
+    {
+      "name": "timber_0.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_1.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_2.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_3.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_4.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_5.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_6.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_7.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_8.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "timber_9.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_0.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_1.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_2.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_3.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_4.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_5.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_6.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_7.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_8.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "aod_9.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "week_0.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "week_1.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "week_2.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "week_3.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "week_4.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "week_5.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "week_6.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "day_0.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_1.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_2.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_3.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_4.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_5.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_6.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_7.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_8.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "day_9.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 25,
+      "height": 34
+    },
+    {
+      "name": "preview_fire_0__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_1__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_2__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_3__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_4__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_5__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_6__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_7__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_8__src.png",
+      "width": 180,
+      "height": 214
+    },
+    {
+      "name": "preview_fire_9__src.png",
+      "width": 180,
+      "height": 214
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { Time as TfTime } from '@zos/sensor'\nimport { closeSync as tfClose, openAssetsSync as tfOpen, readSync as tfRead } from '@zos/fs'\nimport { createDrops, headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction tfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = tfOpen({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = tfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { tfClose({ fd }) }\n    return buffer\n  } }\n}\nfunction tfGlow(p) { return (t) => { const f = (s) => { const u = (p[0] >> s) & 255; return Math.round(u + (((p[1] >> s) & 255) - u) * t) << s }; return f(16) | f(8) | f(0) } }\n\n/**\n * Living digits: a .loop file whose variable is the digit (or ':'). Every place shows one digit and plays that digit's own branches by chance.\n * No imports: the same file runs on the watch and in Node. tools/digits.py makes the files.\n * file: { read(buffer, at, length) }, set: its settings, start: where the colours begin, c: a canvas over all places, places: [{ x, y, c }] of the cells on it (c: a canvas of its own, if it has one).\n */\nconst DG_WIDE = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 160, 432], DG_HIGH = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 23, 32, 48, 80, 144, 240]\nconst DG_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, DG_HOLE = { x: 0, y: 0, w: 0, h: 0 }\n\nfunction createDigits(file, set, start, c, places, rnd) {\n  const total = set.n.reduce((a, b) => a + b, 0) + 1, cols = set.cell[0], rows = set.rows, high = set.cell[1]\n  const colours = new Uint32Array(file.read(new ArrayBuffer(1024), start, 1024)), offs = new Uint32Array(file.read(new ArrayBuffer((total + 1) * 4), start + 1024, (total + 1) * 4)), data = start + 1024 + (total + 1) * 4\n  const firsts = []\n  for (let i = 0, a = 1; i < set.n.length; i++) { firsts.push(a); a += set.n[i] }\n  const loaded = {}, stat = { rects: 0 }\n  const all = places.map((p) => ({\n    c: p.c || c,\n    X: Array.from({ length: cols + 1 }, (_, i) => p.x + i), Y: Array.from({ length: rows + 1 }, (_, i) => p.y + Math.round((i * high) / rows)),\n    digit: null, film: null, branch: -1, frame: 0, wait: 0,\n  }))\n  function film(d) { // only the digits that are on show are in memory\n    if (loaded[d]) return loaded[d]\n    const g = set.digits[d]\n    if (!g) return null\n    const last = g.next[g.next.length - 1], from = offs[g.first], to = offs[firsts[last] + set.n[last]]\n    return (loaded[d] = { from, words: new (set.ready ? Uint8Array : Uint16Array)(file.read(new ArrayBuffer(to - from), data + from, to - from)) })\n  }\n  function wipe(p) { DG_HOLE.x = p.X[0]; DG_HOLE.y = p.Y[0]; DG_HOLE.w = cols; DG_HOLE.h = high; p.c.clear(DG_HOLE) }\n  /** Ready rectangles (set.ready): five bytes each, in points of the cell; the place has a canvas of its own. As few steps as possible: they are what costs time on the watch. */\n  function paintReady(p, piece) {\n    const D = p.film.words, c = p.c, r = DG_RECT, h = DG_HOLE, col = colours\n    let q = offs[piece] - p.film.from\n    const n = D[q] + D[q + 1] * 256\n    q += 2\n    for (let end = q + n * 5, k = 0; q < end; q += 5) {\n      if ((k = D[q + 4]) === 255) { h.x = D[q]; h.y = D[q + 1]; h.w = D[q + 2] - h.x + 1; h.h = D[q + 3] - h.y + 1; c.clear(h) } else {\n        r.x1 = D[q]; r.y1 = D[q + 1]; r.x2 = D[q + 2]; r.y2 = D[q + 3]; r.color = col[k]; c.drawRect(r)\n      }\n    }\n    stat.rects += n\n  }\n  function paint(p, piece) {\n    if (set.ready) return paintReady(p, piece)\n    const D = p.film.words, c = p.c, X = p.X, Y = p.Y, r = DG_RECT\n    let q = (offs[piece] - p.film.from) >> 1, y = 0\n    const n = D[q++], end = q + n * 2\n    for (; q < end; q += 2) {\n      const v = D[q], b = D[q + 1], d = (v / 432) | 0, x = v - d * 432\n      y += d\n      if (y >= 240) y -= 240\n      if (b >= 0xff00 || x >= cols || y >= rows) continue\n      const x2 = Math.min(cols, x + DG_WIDE[b >> 12]), y2 = Math.min(rows, y + DG_HIGH[(b >> 8) & 15])\n      r.x1 = X[x]; r.x2 = X[x2] - 1; r.y1 = Y[y]; r.y2 = Y[y2] - 1\n      if ((b & 255) === 255) { DG_HOLE.x = r.x1; DG_HOLE.y = r.y1; DG_HOLE.w = r.x2 - r.x1 + 1; DG_HOLE.h = r.y2 - r.y1 + 1; c.clear(DG_HOLE); continue }\n      r.color = colours[b & 255]\n      c.drawRect(r)\n    }\n    stat.rects += n\n  }\n  function choose(p) { // by chance: not the same branch again, and not one that another place plays with the same digit\n    const next = set.digits[p.digit].next\n    let free = next.filter((b) => b !== p.branch && !all.some((o) => o !== p && o.digit === p.digit && o.branch === b))\n    if (!free.length) free = next.filter((b) => b !== p.branch)\n    if (!free.length) free = next\n    p.branch = free[Math.floor(rnd() * free.length)]; p.frame = 0\n  }\n  return {\n    set, stat, places: all,\n    /** The digit of a place; null: nothing. Gives true when it changed: it then arrives (catches fire) after `wait` pictures. */\n    show(i, digit, wait) {\n      const p = all[i]\n      if (p.digit === digit) return false\n      p.digit = null; wipe(p)\n      for (const k in loaded) if (!all.some((o) => o.digit === k)) delete loaded[k]\n      if (digit === null) return true\n      p.film = film(digit)\n      if (!p.film) return true\n      p.digit = digit; p.branch = set.digits[digit].arrive; p.frame = 0; p.wait = wait || 0\n      return true\n    },\n    /** All bare again. */\n    clear() { for (const p of all) { p.digit = null; wipe(p) } },\n    /** The next picture of every place; gives the milliseconds until the one after it. */\n    step(from, to) { // from, to: only these places\n      stat.rects = 0\n      for (let i = from || 0; i < (to || all.length); i++) {\n        const p = all[i]\n        if (p.digit === null) continue\n        if (p.wait > 0) { p.wait--; continue }\n        paint(p, firsts[p.branch] + p.frame)\n        if (++p.frame >= set.n[p.branch]) choose(p)\n      }\n      return 1000 / set.fps\n    },\n  }\n}\n",
+  "userCode": "// The fire over the time: a canvas for each digit, W.fire0 .. W.fire3 (the four Canvas layers). Anything that fails here leaves the plain timber clock.\nconst tfClock = new TfTime(), tfCell = { x: 0, y: 0, w: 180, h: 214 }\nlet tfDigits = null, tfTimer = null, tfOn = false, tfDue = 0, tfCount = 0, tfLate = 0, tfPace = 0\nconst tfPad = (n) => (n < 10 ? '0' + n : '' + n)\nconst tfShow = () => { // the hour in the format of the watch (12 or 24), like the time pictures under the fire\n  const s = tfPad(tfClock.getFormatHour()) + tfPad(tfClock.getMinutes())\n  for (let i = 0; i < 4; i++) tfDigits.show(i, s[i], 0) // all at once and in full flames\n}\nconst tfStop = () => { tfOn = false; if (tfTimer) clearTimeout(tfTimer); tfTimer = null }\nconst tfTick = () => {\n  tfTimer = null\n  if (!tfOn) return\n  const now = Date.now()\n  let wait = 62\n  try {\n    if (tfCount++ % 4 === 0) tfShow()\n    wait = tfDigits.step()\n  } catch (e) { console.log('fire: ' + ((e && e.message) || e)); tfRelease(); return }\n  const late = now - tfDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  tfLate += ((late ? 1 : 0) - tfLate) * 0.05\n  if (tfLate > 0.3 && tfPace < 125) { tfPace += 4; tfLate = 0 }\n  wait = Math.max(wait, tfPace)\n  tfDue = late ? now + wait : tfDue + wait\n  tfTimer = setTimeout(tfTick, Math.max(1, tfDue - Date.now()))\n}\nconst tfStart = () => { if (tfOn || !tfDigits) return; tfOn = true; tfCount = 0; tfDue = Date.now(); tfTimer = setTimeout(tfTick, 1) }\n// Out of view (screen off, an app open) the face holds nothing: the canvases and the fire data go, an app that paints needs that memory. In view again they are made anew and the clock burns from the first picture on.\nconst tfDrop = (k) => { const w = W[k]; W[k] = null; if (w) try { ui.deleteWidget(w) } catch (e) { console.log('fire: ' + ((e && e.message) || e)) } }\nconst tfRelease = () => { tfStop(); tfDigits = null; for (let i = 0; i < 4; i++) tfDrop('fire' + i) }\nconst tfOpenFire = () => {\n  if (W.hourPreview) { W.hourPreview.setProperty(ui.prop.VISIBLE, true); W.minutePreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie, still flames show instead\n  if (tfDigits) return\n  try {\n    const places = []\n    for (let i = 0; i < 4; i++) {\n      const k = 'fire' + i\n      if (!W[k]) W[k] = ui.createWidget(ui.widget.CANVAS, { x: i % 2 ? 216 : 36, y: i > 1 ? 226 : 12, w: 180, h: 214, show_level: ui.show_level.ONLY_NORMAL })\n      W[k].clear(tfCell); places.push({ x: 0, y: 0, c: W[k] })\n    }\n    const file = tfFile('loops/timber-fire.bin'), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    tfDigits = createDigits(file, set, 8 + len, null, places, Math.random)\n  } catch (e) { console.log('fire: ' + ((e && e.message) || e)); tfRelease() }\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: () => { tfOpenFire(); tfStart() }, pause_call: tfRelease })\ntfOpenFire()\ntfStart()\n"
+}
