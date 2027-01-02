@@ -1,0 +1,1142 @@
+{
+  "version": 1,
+  "name": "Balloon Digits",
+  "device": "bip-max",
+  "appId": 2514489,
+  "vender": "dialcraft",
+  "description": "Party balloons come up from below, fill and float as the time, on strings tied to two gifts: other colours, dots and stars at every waking.",
+  "font": "Open Sans",
+  "language": "en-US",
+  "i18n": {
+    "languages": [],
+    "names": {},
+    "strings": {},
+    "meta": {}
+  },
+  "fonts": [],
+  "groups": {
+    "gDigits": "Balloons standing still",
+    "gLive": "Living balloons",
+    "gDate": "Date",
+    "gAod": "Digits AOD",
+    "gDateAod": "Date AOD"
+  },
+  "elements": [
+    {
+      "id": "elmyeahv8nuf",
+      "kind": "FILL_RECT",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "show": "both",
+      "visible": true,
+      "locked": true,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "color": "#000000",
+      "radius": 0,
+      "angle": 0
+    },
+    {
+      "id": "el_movie_played_by_the_code_",
+      "kind": "LOOP",
+      "name": "Movie (played by the code)",
+      "x": 0,
+      "y": 0,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "loop": "balloons.loop",
+      "src": "",
+      "speed": 1,
+      "colour": -1,
+      "extras": true
+    },
+    {
+      "id": "el_party_wall",
+      "kind": "IMG",
+      "name": "Party wall",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": null,
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "back",
+      "src": "back.png"
+    },
+    {
+      "id": "el_strings_preview_only_",
+      "kind": "IMG",
+      "name": "Strings (preview only)",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 432,
+      "h": 514,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "src": "strings__src.png",
+      "previewOnly": true
+    },
+    {
+      "id": "el_digit_1",
+      "kind": "IMG",
+      "name": "Digit 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 216,
+      "h": 240,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit0",
+      "src": "digit_p0_1.png"
+    },
+    {
+      "id": "el_digit_2",
+      "kind": "IMG",
+      "name": "Digit 2",
+      "x": 216,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 216,
+      "h": 240,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit1",
+      "src": "digit_p1_0.png"
+    },
+    {
+      "id": "el_digit_3",
+      "kind": "IMG",
+      "name": "Digit 3",
+      "x": 0,
+      "y": 212,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 216,
+      "h": 302,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit2",
+      "src": "digit_p2_0.png"
+    },
+    {
+      "id": "el_digit_4",
+      "kind": "IMG",
+      "name": "Digit 4",
+      "x": 216,
+      "y": 212,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDigits",
+      "alpha": 255,
+      "w": 216,
+      "h": 302,
+      "angle": 0,
+      "posX": 0,
+      "posY": 0,
+      "handle": "digit3",
+      "src": "digit_p3_9.png"
+    },
+    {
+      "id": "el_hour_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Hour (preview only)",
+      "x": 38,
+      "y": 18,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 20,
+      "images": [
+        "preview_hour_0__src.png",
+        "preview_hour_1__src.png",
+        "preview_hour_2__src.png",
+        "preview_hour_3__src.png",
+        "preview_hour_4__src.png",
+        "preview_hour_5__src.png",
+        "preview_hour_6__src.png",
+        "preview_hour_7__src.png",
+        "preview_hour_8__src.png",
+        "preview_hour_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "hourPreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_hour_aod",
+      "kind": "IMG_TIME",
+      "name": "Hour AOD",
+      "x": 38,
+      "y": 18,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "hour",
+      "zero": 1,
+      "follow": 0,
+      "space": 20,
+      "images": [
+        "aod_hour_0.png",
+        "aod_hour_1.png",
+        "aod_hour_2.png",
+        "aod_hour_3.png",
+        "aod_hour_4.png",
+        "aod_hour_5.png",
+        "aod_hour_6.png",
+        "aod_hour_7.png",
+        "aod_hour_8.png",
+        "aod_hour_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_minute_preview_only_",
+      "kind": "IMG_TIME",
+      "name": "Minute (preview only)",
+      "x": 38,
+      "y": 222,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 20,
+      "images": [
+        "preview_minute_0__src.png",
+        "preview_minute_1__src.png",
+        "preview_minute_2__src.png",
+        "preview_minute_3__src.png",
+        "preview_minute_4__src.png",
+        "preview_minute_5__src.png",
+        "preview_minute_6__src.png",
+        "preview_minute_7__src.png",
+        "preview_minute_8__src.png",
+        "preview_minute_9__src.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0,
+      "handle": "minutePreview",
+      "previewOnly": true
+    },
+    {
+      "id": "el_minute_aod",
+      "kind": "IMG_TIME",
+      "name": "Minute AOD",
+      "x": 38,
+      "y": 222,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gAod",
+      "alpha": 255,
+      "part": "minute",
+      "zero": 1,
+      "follow": 0,
+      "space": 20,
+      "images": [
+        "aod_minute_0.png",
+        "aod_minute_1.png",
+        "aod_minute_2.png",
+        "aod_minute_3.png",
+        "aod_minute_4.png",
+        "aod_minute_5.png",
+        "aod_minute_6.png",
+        "aod_minute_7.png",
+        "aod_minute_8.png",
+        "aod_minute_9.png"
+      ],
+      "unit": "",
+      "am": "",
+      "pm": "",
+      "amX": 0,
+      "amY": 0,
+      "pmX": 0,
+      "pmY": 0
+    },
+    {
+      "id": "el_balloon_1",
+      "kind": "CANVAS",
+      "name": "Balloon 1",
+      "x": 0,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 216,
+      "h": 514,
+      "handle": "sky0"
+    },
+    {
+      "id": "el_balloon_2",
+      "kind": "CANVAS",
+      "name": "Balloon 2",
+      "x": 216,
+      "y": 0,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 216,
+      "h": 514,
+      "handle": "sky1"
+    },
+    {
+      "id": "el_balloon_3",
+      "kind": "CANVAS",
+      "name": "Balloon 3",
+      "x": 0,
+      "y": 212,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 216,
+      "h": 302,
+      "handle": "sky2"
+    },
+    {
+      "id": "el_balloon_4",
+      "kind": "CANVAS",
+      "name": "Balloon 4",
+      "x": 216,
+      "y": 212,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gLive",
+      "alpha": 255,
+      "w": 216,
+      "h": 302,
+      "handle": "sky3"
+    },
+    {
+      "id": "el_weekday_aod",
+      "kind": "IMG_WEEK",
+      "name": "Weekday AOD",
+      "x": 145,
+      "y": 474,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_week_0.png",
+        "aod_week_1.png",
+        "aod_week_2.png",
+        "aod_week_3.png",
+        "aod_week_4.png",
+        "aod_week_5.png",
+        "aod_week_6.png"
+      ]
+    },
+    {
+      "id": "el_day_aod",
+      "kind": "IMG_DATE",
+      "name": "Day AOD",
+      "x": 229,
+      "y": 474,
+      "show": "aod",
+      "visible": true,
+      "locked": false,
+      "group": "gDateAod",
+      "alpha": 255,
+      "images": [
+        "aod_day_0.png",
+        "aod_day_1.png",
+        "aod_day_2.png",
+        "aod_day_3.png",
+        "aod_day_4.png",
+        "aod_day_5.png",
+        "aod_day_6.png",
+        "aod_day_7.png",
+        "aod_day_8.png",
+        "aod_day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    },
+    {
+      "id": "el_weekday",
+      "kind": "IMG_WEEK",
+      "name": "Weekday",
+      "x": 145,
+      "y": 474,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "week_0.png",
+        "week_1.png",
+        "week_2.png",
+        "week_3.png",
+        "week_4.png",
+        "week_5.png",
+        "week_6.png"
+      ]
+    },
+    {
+      "id": "el_day",
+      "kind": "IMG_DATE",
+      "name": "Day",
+      "x": 229,
+      "y": 474,
+      "show": "normal",
+      "visible": true,
+      "locked": false,
+      "group": "gDate",
+      "alpha": 255,
+      "images": [
+        "day_0.png",
+        "day_1.png",
+        "day_2.png",
+        "day_3.png",
+        "day_4.png",
+        "day_5.png",
+        "day_6.png",
+        "day_7.png",
+        "day_8.png",
+        "day_9.png"
+      ],
+      "part": "day",
+      "zero": 1,
+      "follow": 0,
+      "space": 0,
+      "unit": "",
+      "isCharacter": false
+    }
+  ],
+  "images": [
+    {
+      "name": "back.png",
+      "width": 432,
+      "height": 514
+    },
+    {
+      "name": "digit_p0_0.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p0_1.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p0_2.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_0.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_1.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_2.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_3.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_4.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_5.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_6.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_7.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_8.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p1_9.png",
+      "width": 216,
+      "height": 240
+    },
+    {
+      "name": "digit_p2_0.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p2_1.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p2_2.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p2_3.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p2_4.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p2_5.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_0.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_1.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_2.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_3.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_4.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_5.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_6.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_7.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_8.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "digit_p3_9.png",
+      "width": 216,
+      "height": 302
+    },
+    {
+      "name": "preview_hour_0__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_1__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_2__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_3__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_4__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_5__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_6__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_7__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_8__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_hour_9__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_0__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_1__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_2__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_3__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_4__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_5__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_6__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_7__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_8__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "preview_minute_9__src.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_0.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_1.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_2.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_3.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_4.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_5.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_6.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_7.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_8.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_hour_9.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_0.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_1.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_2.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_3.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_4.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_5.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_6.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_7.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_8.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "aod_minute_9.png",
+      "width": 168,
+      "height": 200
+    },
+    {
+      "name": "week_0.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "week_1.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "week_2.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "week_3.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "week_4.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "week_5.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "week_6.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "day_0.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_1.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_2.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_3.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_4.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_5.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_6.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_7.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_8.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "day_9.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_week_0.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_week_1.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_week_2.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_week_3.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_week_4.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_week_5.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_week_6.png",
+      "width": 75,
+      "height": 30
+    },
+    {
+      "name": "aod_day_0.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_1.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_2.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_3.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_4.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_5.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_6.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_7.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_8.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "aod_day_9.png",
+      "width": 19,
+      "height": 30
+    },
+    {
+      "name": "confetti_0_0.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_0_1.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_0_2.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_1_0.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_1_1.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_1_2.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_2_0.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_2_1.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_2_2.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_3_0.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_3_1.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_3_2.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_4_0.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_4_1.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_4_2.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_5_0.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_5_1.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "confetti_5_2.png",
+      "width": 14,
+      "height": 14
+    },
+    {
+      "name": "mini_0.png",
+      "width": 34,
+      "height": 76
+    },
+    {
+      "name": "mini_1.png",
+      "width": 34,
+      "height": 76
+    },
+    {
+      "name": "mini_2.png",
+      "width": 34,
+      "height": 76
+    },
+    {
+      "name": "mini_3.png",
+      "width": 34,
+      "height": 76
+    },
+    {
+      "name": "mini_4.png",
+      "width": 34,
+      "height": 76
+    },
+    {
+      "name": "star_0.png",
+      "width": 27,
+      "height": 27
+    },
+    {
+      "name": "star_1.png",
+      "width": 27,
+      "height": 27
+    },
+    {
+      "name": "star_2.png",
+      "width": 27,
+      "height": 27
+    },
+    {
+      "name": "strings__src.png",
+      "width": 432,
+      "height": 514
+    }
+  ],
+  "savePath": null,
+  "userImports": "import { Time as TfTime } from '@zos/sensor'\nimport { closeSync as tfClose, openAssetsSync as tfOpen, readSync as tfRead } from '@zos/fs'\nimport { headOf, textOf } from './loop-decoder'\n// a file of the assets, open only while something is read from it\nfunction tfFile(path) {\n  return { read(buffer, at, length) {\n    const fd = tfOpen({ path, flag: 0 })\n    if (!(fd >= 0)) throw new Error('no file ' + path)\n    try { const n = tfRead({ fd, buffer, options: { offset: 0, length, position: at } }); if (typeof n === 'number' && n < length) throw new Error('read ' + n + ' of ' + length) } finally { tfClose({ fd }) }\n    return buffer\n  } }\n}\n\n/**\n * Plays build/balloons.bin: balloons that come up from below and float. A movie for every digit at every place, cut into tiles that lie one below the other on the canvas of that place; every place has its own table of colours, so each balloon can have any colour, plain or printed.\n * file: { read(buffer, at, length) }, c: four canvases. No imports: the same file runs on the watch and in Node.\n */\nconst BL_RECT = { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }, BL_HOLE = { x: 0, y: 0, w: 0, h: 0 }\nfunction createBalloons(file, set, start, c, sizes) {\n  const N = set.show + set.loop, T = set.tiles.length, at = start + set.tables * 1024, data = at + (set.digits.length * T * N + 1) * 4\n  const places = c.map((v, i) => {\n    const own = set.tiles.map((t, k) => (t[0] === i ? k : -1)).filter((k) => k >= 0)\n    return { c: v, h: sizes[i][1], w: sizes[i][0], first: own[0], tiles: own.map((k) => set.tiles[k][1]), home: 0, digit: null, frame: 0, wait: 0, offs: null, bytes: null, colours: null }\n  })\n  return {\n    places, rects: 0,\n    /** Another balloon at a place: the old one goes, the new one comes up. late: it waits for its turn as at waking, otherwise it comes after wait pictures. */\n    show(i, digit, table, late, wait) {\n      const p = places[i], n = p.tiles.length * N, one = (set.digits.indexOf(digit) * T + p.first) * N\n      p.digit = null; p.bytes = null\n      BL_HOLE.x = 0; BL_HOLE.y = 0; BL_HOLE.w = p.w; BL_HOLE.h = p.h; p.c.clear(BL_HOLE)\n      p.colours = new Uint32Array(file.read(new ArrayBuffer(1024), start + table * 1024, 1024))\n      p.offs = new Uint32Array(file.read(new ArrayBuffer((n + 1) * 4), at + one * 4, (n + 1) * 4))\n      const size = p.offs[n] - p.offs[0]\n      p.bytes = new Uint8Array(file.read(new ArrayBuffer(size), data + p.offs[0], size))\n      p.frame = late ? 0 : set.lead[i]; p.wait = wait || 0; p.digit = digit\n    },\n    /** The next picture of every place. As few steps as possible: they are what costs time on the watch. */\n    step() {\n      const r = BL_RECT, h = BL_HOLE\n      this.rects = 0\n      for (let i = 0; i < 4; i++) {\n        const p = places[i]\n        if (p.digit === null || (p.wait > 0 && p.wait--)) continue\n        const D = p.bytes, v = p.c, C = p.colours, parts = p.frame < set.show ? p.tiles.length : 1 // once it floats, only the first tile lives\n        for (let t = 0; t < parts; t++) {\n          const y = p.tiles[t]\n          let q = p.offs[t * N + p.frame] - p.offs[0], k = 0\n          const n = D[q] + D[q + 1] * 256\n          q += 2\n          for (const end = q + n * 5; q < end; q += 5) {\n            if ((k = D[q + 4]) === 255) { h.x = D[q]; h.y = D[q + 1] + y; h.w = D[q + 2] - D[q] + 1; h.h = D[q + 3] - D[q + 1] + 1; v.clear(h) } else { r.x1 = D[q]; r.y1 = D[q + 1] + y; r.x2 = D[q + 2]; r.y2 = D[q + 3] + y; r.color = C[k]; v.drawRect(r) }\n          }\n          this.rects += n\n        }\n        if (++p.frame >= N) p.frame = set.show\n      }\n      return 1000 / set.fps\n    },\n  }\n}\n",
+  "userCode": "// Balloon digits. The four Canvas layers W.sky0 .. W.sky3 show the balloons, W.digit0 .. W.digit3 are still balloons that stand in if the movie cannot be read. Every waking: other colours, other balloons printed, another small show.\nconst blData = {\"x\":[0,216,0,216],\"y\":[0,0,212,212],\"w\":216,\"h\":[514,514,302,302],\"left\":[42,230,42,230],\"top\":[22,22,226,226],\"hues\":8,\"red\":7,\"pink\":0,\"fx\":10,\"party\":32,\"confetti\":6,\"minis\":5,\"gifts\":[109,426,304],\"spots\":{\"0\":[51,15,32,27,103,129,17,51,85,142,74,10,135,38,55,128,114,102],\"1\":[38,9,60,10,85,10,120,12,81,111,81,81,80,136,86,32,84,59],\"2\":[37,17,18,29,93,82,75,98,58,113,40,128,23,143,63,10,134,30],\"3\":[18,9,24,128,102,134,65,68,81,141,50,10,77,11,99,11,139,93],\"4\":[83,10,70,28,57,47,44,65,98,80,31,83,98,102,16,105,78,112],\"5\":[31,9,23,130,102,133,81,141,53,11,94,9,139,90,139,10,99,73],\"6\":[53,18,34,30,107,135,21,48,80,10,86,145,84,71,137,89,105,10],\"7\":[9,9,77,97,65,122,89,72,54,143,31,11,92,10,61,10,121,10],\"8\":[40,17,23,31,101,68,106,136,19,98,64,10,86,146,80,75,136,32],\"9\":[37,17,20,31,102,72,96,131,29,136,76,141,61,10,83,84,134,35]},\"prints\":[true,true,true,true]}, blClock = new TfTime(), blSeen = ['', '', '', ''], blHue = [-1, -1, -1, -1], blFx = []\nlet blPlay = null, blTimer = null, blOn = false, blDue = 0, blCount = 0, blLate = 0, blPace = 0, blShow = -1\nconst blSay = (e) => console.log('balloons: ' + ((e && e.message) || e))\nconst blPad = (n) => (n < 10 ? '0' + n : '' + n)\nconst blHour = () => { if (blClock.getFormatHour) return blClock.getFormatHour(); return blClock.getHours() } // 12 or 24 hours, as the watch is set\nconst blAny = (n) => Math.floor(Math.random() * n)\nconst blStill = (on) => { for (let i = 0; i < 4; i++) W['digit' + i].setProperty(ui.prop.VISIBLE, on) }\nconst blText = () => blPad(blHour()) + blPad(blClock.getMinutes())\n/** A colour for place i: none that another balloon has, not the one this place had, and not red beside pink. */\nconst blColour = (i) => {\n  const a = []\n  for (let h = 0; h < blData.hues; h++) { let ok = h !== blHue[i]; for (let j = 0; j < 4; j++) if (j !== i && (blHue[j] === h || (h === blData.red && blHue[j] === blData.pink) || (h === blData.pink && blHue[j] === blData.red))) ok = false; if (ok) a.push(h) }\n  return a[blAny(a.length)]\n}\n// ---- the small shows: ten little pictures over the balloons, moved by the code\nconst blHide = (a, w) => { a.on = false; w.setProperty(ui.prop.VISIBLE, false) }\nconst blPut = (j, src, w, h, x, y, vx, vy, g, wait, kind) => { const a = blFx[j]; a.src = src; a.w = w; a.h = h; a.x = x; a.y = y; a.vx = vx; a.vy = vy; a.g = g; a.wait = wait; a.kind = kind; a.age = 0; a.ph = Math.random() * 6; a.on = true; a.seen = false }\nconst blBurst = (from, n, x, y, up) => { for (let k = 0; k < n; k++) blPut(from + k, 'confetti_' + ((from + k) % blData.confetti) + '_0', 14, 14, x, y, (Math.random() - 0.5) * 15, -up * (0.6 + Math.random() * 0.45), 1.25, k >> 2, 0) }\nconst blParty = () => { // another one than last time\n  blShow = blShow < 0 ? blAny(3) : (blShow + 1 + blAny(2)) % 3\n  if (blShow === 0) { blBurst(0, 5, blData.gifts[0], blData.gifts[1], 27); blBurst(5, 5, blData.gifts[2], blData.gifts[1], 27) } // the gifts throw confetti\n  if (blShow === 1) for (let k = 0, s = blAny(5); k < 4; k++) blPut(k, 'mini_' + ((s + k) % blData.minis), 34, 76, [18, 200, 384, 196][k], 520, 0, -(14 + Math.random() * 3), 0, [0, 3, 6, 11][k], 1) // little balloons got away\n  if (blShow === 2) for (let k = 0; k < 8; k++) { const i = k & 3, s = blData.spots[blSeen[i]], n = blAny(s.length / 2) * 2; blPut(k, 'star_0', 27, 27, blData.left[i] + s[n] - 13, blData.top[i] + s[n + 1] - 13, 0, 0, 0, k * 4 + blAny(3), 2) } // the balloons sparkle\n}\nconst blMove = () => {\n  for (let j = 0; j < blFx.length; j++) {\n    const a = blFx[j], w = W['fx' + j]\n    if (!a.on) continue\n    if (a.wait > 0) { a.wait--; continue }\n    a.age++\n    if (a.kind === 0) { a.vy = Math.min(a.vy + a.g, 10); a.vx *= 0.97; a.x += a.vx + Math.sin(a.age * 0.5 + a.ph) * 1.2; a.y += a.vy } else if (a.kind === 1) { a.y += a.vy; a.x += Math.sin(a.age * 0.17 + a.ph) * 0.9 }\n    if (a.y > 520 || a.y < -a.h || (a.kind === 2 && a.age > 9)) { blHide(a, w); continue }\n    if (a.kind === 0 && a.seen && ((j ^ blCount) & 1)) continue // confetti moves by turns: half of it in every picture\n    const src = a.kind === 0 ? a.src.slice(0, -1) + (((a.age >> 1) + j) % 3) : a.kind === 2 ? 'star_' + [0, 1, 2, 2, 2, 1, 1, 0, 0][a.age - 1] : a.src\n    w.setProperty(ui.prop.MORE, { x: Math.round(a.x), y: Math.round(a.y), w: a.w, h: a.h, src: 'images/' + src + '.png' })\n    if (!a.seen) { a.seen = true; w.setProperty(ui.prop.VISIBLE, true) }\n  }\n}\n/** Balloons of this time. all: at waking, every one comes up; otherwise only those whose digit has changed. */\nconst blDigits = (all) => {\n  const s = blText()\n  let n = 0, turn = 0\n  for (let i = 0; i < 4; i++) if (blSeen[i] !== s[i]) n++\n  if (n === 4) all = true // a new hour like 10:00: as at waking\n  for (let i = 0; i < 4; i++) {\n    if (!all && blSeen[i] === s[i]) continue\n    blSeen[i] = s[i]\n    W['digit' + i].setProperty(ui.prop.MORE, { x: blData.x[i], y: blData.y[i], src: 'images/digit_p' + i + '_' + s[i] + '.png' })\n    if (!blPlay) continue\n    blHue[i] = blColour(i)\n    const printed = all ? blData.prints[i] : Math.random() < 0.5\n    blPlay.show(i, s[i], blHue[i] * 2 + (printed ? 1 : 0), all, all ? 0 : 13 * turn++) // one after the other: two that rise together are too much work\n    if (!all && blFx.length) { blBurst((i & 1) * 5, 5, blData.left[i] + 73, blData.top[i] + 80, 9) } // the old balloon goes off in confetti\n  }\n}\nconst blStop = () => { blOn = false; if (blTimer) clearTimeout(blTimer); blTimer = null }\n// Out of view (screen off, an app open) the face holds nothing: the canvases and the movies go, an app that paints needs that memory.\nconst blRelease = () => { blStop(); blPlay = null; for (let i = 0; i < 4; i++) { const w = W['sky' + i]; W['sky' + i] = null; if (w) try { ui.deleteWidget(w) } catch (e) { blSay(e) } } }\nconst blQuiet = () => { for (let j = 0; j < blFx.length; j++) blHide(blFx[j], W['fx' + j]) }\nconst blTick = () => {\n  blTimer = null\n  if (!blOn) return\n  const now = Date.now()\n  let wait = 250\n  try {\n    if (blCount++ % 4 === 0) blDigits(false)\n    if (blPlay) { wait = blPlay.step(); if (blCount === blData.party) blParty(); blMove() }\n  } catch (e) { blSay(e); blRelease(); blQuiet(); blStill(true); blOn = true; wait = 250 } // without the movie the still balloons go on\n  const late = now - blDue > 12 // an even pace: nothing is rushed to catch up, and a watch that is always late gets a slower rhythm\n  blLate += ((late ? 1 : 0) - blLate) * 0.05\n  if (blLate > 0.3 && blPace < 125) { blPace += 4; blLate = 0 }\n  wait = Math.max(wait, blPace)\n  blDue = late ? now + wait : blDue + wait\n  blTimer = setTimeout(blTick, Math.max(1, blDue - Date.now()))\n}\nconst blOpen = () => {\n  if (W.hourPreview) { blStill(false); W.hourPreview.setProperty(ui.prop.VISIBLE, true); W.minutePreview.setProperty(ui.prop.VISIBLE, true); return } // only in the preview of Dialcraft: it cannot read the movie, still balloons show instead\n  if (blOn) return\n  try {\n    const c = [], sizes = []\n    blStill(false)\n    for (let i = 0; i < 4; i++) {\n      const k = 'sky' + i\n      if (W[k]) ui.deleteWidget(W[k])\n      W[k] = ui.createWidget(ui.widget.CANVAS, { x: blData.x[i], y: blData.y[i], w: blData.w, h: blData.h[i], show_level: ui.show_level.ONLY_NORMAL })\n      c.push(W[k]); sizes.push([blData.w, blData.h[i]])\n    }\n    for (let j = 0; j < blData.fx; j++) { const k = 'fx' + j; if (W[k]) ui.deleteWidget(W[k]); W[k] = ui.createWidget(ui.widget.IMG, { x: 0, y: 0, w: 27, h: 27, src: 'images/star_0.png', show_level: ui.show_level.ONLY_NORMAL }); blFx[j] = {}; blHide(blFx[j], W[k]) } // what lies over the canvases has to be made after them\n    const file = tfFile('loops/balloons.bin'), len = headOf(file.read(new ArrayBuffer(8), 0, 8)), set = textOf(file.read(new ArrayBuffer(len), 8, len))\n    blPlay = createBalloons(file, set, 8 + len, c, sizes)\n    const a = blAny(4), b = (a + 1 + blAny(3)) % 4, more = blAny(3) === 0 ? blAny(4) : a; blData.prints = [0, 1, 2, 3].map((i) => i === a || i === b || i === more) // two balloons printed, sometimes three\n    blDigits(true)\n  } catch (e) { blSay(e); blRelease(); blStill(true); blDigits(true) }\n  blOn = true; blCount = 0; blDue = Date.now(); blTimer = setTimeout(blTick, 1)\n}\nui.createWidget(ui.widget.WIDGET_DELEGATE, { resume_call: blOpen, pause_call: blRelease })\nblOpen()\n"
+}
